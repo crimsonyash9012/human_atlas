@@ -1,0 +1,24 @@
+# Runs the Human Atlas API on the Azure VM. Invoked by deploy.sh via:
+#   docker compose -f docker-compose.vm.yml up -d --build
+#
+# Build context is this directory (server/), matching server/README.md's
+# documented security boundary. The compiled ontology artifacts must already
+# be staged at ./ontology/compiled before `up --build` runs (deploy.sh does
+# this); server/Dockerfile bakes them into the image.
+services:
+  api:
+    build: .
+    container_name: human-atlas-api
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    env_file: .env
+    environment:
+      - NODE_ENV=production
+      - ONTOLOGY_COMPILED_DIR=/app/ontology/compiled
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/health').then((r) => { if (!r.ok) process.exit(1); }).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3

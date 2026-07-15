@@ -2177,7 +2177,6 @@
           "enum": [
             "graph",
             "cluster",
-            "timeline",
             "session",
             "export",
             "inspector"
@@ -2280,4 +2279,3 @@
     }
   }
 }
-

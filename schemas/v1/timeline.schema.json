@@ -1,7 +1,0 @@
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.humanatlas.ai/v1/timeline.schema.json",
-  "title": "Human Atlas Timeline",
-  "$ref": "bundle.schema.json#/$defs/Timeline"
-}
-

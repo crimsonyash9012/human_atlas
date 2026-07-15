@@ -81,6 +81,7 @@ export interface AppConfig {
     nodeExpansion: string;
   };
   rateLimit: RateLimitConfig;
+  ontologyCompiledDir: string;
   production: ProductionConfig | null;
 }
 
@@ -144,6 +145,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
       windowSeconds: integerFromEnv(env.RATE_LIMIT_WINDOW_SECONDS, 60, 1, 86_400, "RATE_LIMIT_WINDOW_SECONDS"),
       failOpen: booleanFromEnv(env.RATE_LIMIT_FAIL_OPEN, adapterMode === "demo", "RATE_LIMIT_FAIL_OPEN"),
     },
+    ontologyCompiledDir: optional(env.ONTOLOGY_COMPILED_DIR) ?? "./ontology/compiled",
     production: null,
   };
 

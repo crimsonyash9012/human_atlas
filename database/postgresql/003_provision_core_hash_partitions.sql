@@ -57,8 +57,6 @@ BEGIN
     'memory.knowledge_current'::regclass,
     'memory.knowledge_dependency'::regclass,
     'memory.knowledge_revision'::regclass,
-    'graph.saved_graph'::regclass,
-    'graph.saved_reference'::regclass,
     'reasoning.chat_session'::regclass,
     'reasoning.chat_turn'::regclass,
     'search.document'::regclass,

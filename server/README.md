@@ -36,6 +36,12 @@ docker build --pull --tag human-atlas-api:local .
 
 The image uses the repository-pinned Node release, contains production dependencies plus compiled output only, runs as a non-root user, and exposes port 4000. Inject runtime configuration through the deployment secret manager; never use build arguments for credentials. See `../docs/DEPLOYMENT.md` before promoting an image.
 
+### Ontology mapping
+
+`ontology_concept_ids` is populated by a deterministic dictionary + pre-computed embedding-distance lookup (`src/infrastructure/ontology-index.ts`), never a model call. It reads two JSON artifacts produced offline by [`ontology/scripts/build_embeddings.py`](../ontology/scripts/build_embeddings.py) from `ONTOLOGY_COMPILED_DIR` (default `./ontology/compiled`). If those artifacts are absent, the server starts normally and `ontology_concept_ids` stays `[]`.
+
+Because the Docker build context is intentionally scoped to `server/` (see above), the compiled artifacts must be staged at `server/ontology/compiled/` before running `docker build`; [`deploy.sh`](./deploy.sh) does this automatically. `server/ontology/compiled/` is gitignored except for a `.gitkeep` placeholder, so a plain `docker build` always succeeds even without the artifacts.
+
 ## Demo identity and data
 
 Demo requests default to `user_demo` in `workspace_demo`. The optional `X-Demo-User-Id` and `X-Workspace-Id` headers let local clients exercise identity/workspace mapping. Cross-workspace reads are rejected.
@@ -105,7 +111,6 @@ Patch review accepts per-operation decisions: `accept`, `edit_and_accept`, `reje
 - `GET /health/live`, `GET /health/ready`, `GET /health`, `GET /v1/health`, `GET /v1/workspace`
 - `GET /v1/graphs`, `POST /v1/graphs`, `GET /v1/graphs/:graphId`
 - `GET /v1/graphs/:graphId/neighborhood` (hard maximum two hops and 100 nodes)
-- `GET /v1/graphs/:graphId/timeline`, `GET /v1/graphs/:graphId/outline`
 - `GET /v1/graphs/:graphId/inspector/:objectId`
 - `POST /v1/graphs/:graphId/commands`
 - `POST /v1/graphs/:graphId/expansions`, `POST /v1/graphs/:graphId/questions`
@@ -113,13 +118,9 @@ Patch review accepts per-operation decisions: `accept`, `edit_and_accept`, `reje
 - `GET /v1/graphs/:graphId/patches/:patchId`
 - `POST /v1/graphs/:graphId/patches/:patchId/reviews`
 - `GET /v1/graphs/:graphId/versions`, `POST /v1/graphs/:graphId/restore`
-- `GET|POST /v1/saved-graphs`, `DELETE /v1/saved-graphs/:savedGraphId`
-- `GET|POST /v1/saved-references`, `DELETE /v1/saved-references/:savedReferenceId`
 - `GET /v1/search?q=...`
 
 List and projection routes use opaque cursor pagination. Errors use one safe envelope with a stable code, request ID, retryability, field issues, and current version on conflicts. Source text, prompts, provider details, secrets, and stack traces are never returned.
-
-The timeline endpoint returns `{ "timeline": <canonical Timeline>, "next_cursor": ... }`; the envelope keeps pagination metadata outside the strict public Timeline schema.
 
 ## Adapter boundaries
 

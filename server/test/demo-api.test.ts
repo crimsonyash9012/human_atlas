@@ -184,18 +184,10 @@ test("node detail skips Layer 2 and restore creates a compensating version", asy
   assert.match(restored.warnings[0] ?? "", /compensating version/i);
 });
 
-test("saved resources and lexical search are deterministic", async () => {
+test("lexical search is deterministic", async () => {
   const repository = new DemoAtlasRepository();
   const search = await repository.search(identity, { query: "counterexample", limit: 20 });
   assert.ok(search.items.some((item) => item.resource_id === "node_peer_counterexample"));
-
-  const saved = await repository.createSavedReference(identity, {
-    target: { resource_type: "node", resource_id: "node_goal_curious_reply", version: 1 },
-    reference_type: "bookmark",
-    label: "Curiosity goal",
-  }, "idem-saved-ref-1");
-  assert.equal(saved.access_scope, "private");
-  assert.ok((await repository.listSavedReferences(identity, { limit: 20 })).items.some((item) => item.id === saved.id));
 });
 
 test("initial graph creation preserves exact source evidence and is idempotent", async () => {
@@ -223,10 +215,11 @@ test("initial graph creation preserves exact source evidence and is idempotent",
     include_archived: false,
   });
   const observation = neighborhood.nodes.find((node) => node.node_type === "experience");
-  assert.equal(observation?.description, "I stayed quiet even though I disagreed.");
+  const expected = "I stayed quiet even though I disagreed.\nLater context remains unchanged.";
+  assert.equal(observation?.description, expected);
   assert.equal(observation?.provenance.evidence[0]?.start_offset, 2);
-  assert.equal(observation?.provenance.evidence[0]?.end_offset, 41);
-  assert.equal(source.slice(2, 41), observation?.provenance.evidence[0]?.excerpt);
+  assert.equal(observation?.provenance.evidence[0]?.end_offset, 2 + expected.length);
+  assert.equal(source.slice(2, 2 + expected.length), observation?.provenance.evidence[0]?.excerpt);
 });
 
 test("HTTP graph creation stores a source and returns the created atlas", async () => {

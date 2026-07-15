@@ -20,6 +20,7 @@ import type {
 } from "../domain/types.js";
 import { makeMetadata, makeProvenance } from "./demo-data.js";
 import { DemoAtlasRepository } from "./demo-repository.js";
+import type { OntologyIndex } from "./ontology-index.js";
 
 export class DemoIdentityProvider implements IdentityProvider {
   constructor(
@@ -114,6 +115,10 @@ export class DeterministicModelGateway implements ModelGateway {
   async respond(input: { jobId: string; committedObjectIds: string[] }): Promise<Record<string, unknown>> {
     return { fixture: "grounded_brief", job_id: input.jobId, cited_object_ids: input.committedObjectIds };
   }
+
+  async checkHealth(): Promise<void> {
+    // Deterministic in-memory gateway has no external dependency to probe.
+  }
 }
 
 export class DemoWorkflowEngine implements DurableWorkflowEngine {
@@ -122,6 +127,7 @@ export class DemoWorkflowEngine implements DurableWorkflowEngine {
   constructor(
     private readonly repository: DemoAtlasRepository,
     private readonly models: ModelGateway = new DeterministicModelGateway(),
+    private readonly ontologyIndex: OntologyIndex | null = null,
   ) {}
 
   async startExpansion(identity: IdentityContext, input: ExpansionRequest): Promise<{ job: AtlasJob; patch: GraphPatch }> {
@@ -262,20 +268,21 @@ export class DemoWorkflowEngine implements DurableWorkflowEngine {
       }
     }
     const evidence = target.provenance.evidence[0]?.excerpt;
+    const description = truncate(proposal.proposition, 1000);
     return {
       id,
       graph_id: input.graph_id,
       node_type: proposal.nodeType,
       label: proposal.label,
-      description: proposal.proposition,
+      description,
       epistemic_payload: {
         subject_ref: null,
-        proposition: proposal.proposition,
+        proposition: truncate(proposal.proposition, 2000),
         polarity: input.expansion_type === "question" ? "uncertain" : "affirmed",
-        context: `Expansion of ${target.label}`,
+        context: truncate(`Expansion of ${targetMeaning(target)}`, 1000),
       },
       temporal: null,
-      ontology_concept_ids: [],
+      ontology_concept_ids: this.ontologyIndex?.mapQueryToConcepts(proposal.proposition) ?? [],
       attributes: {
         expansion_type: input.expansion_type,
         open_questions: input.expansion_type === "causal" ? ["What evidence would distinguish this from a situational explanation?"] : [],
@@ -349,18 +356,29 @@ function proposalCopy(
     };
   }
   const mappings: Record<Exclude<ExpansionRequest["expansion_type"], "question">, { nodeType: NodeType; label: string; proposition: string }> = {
-    initial_graph: { nodeType: "experience", label: "Initial bounded observation", proposition: `A grounded observation connected to ${target.label}.` },
-    story_append: { nodeType: "experience", label: "Additional story context", proposition: `Additional narrative context may refine ${target.label}.` },
-    node_detail: { nodeType: "experience", label: `Detail: ${truncate(target.label, 70)}`, proposition: `A more specific, reviewable detail about ${target.label}.` },
-    causal: { nodeType: "pattern", label: "Alternative contributing factor", proposition: `${target.label} may have multiple contributing explanations; this is one tentative alternative, not a causal conclusion.` },
-    temporal: { nodeType: "event", label: "Earlier context to place", proposition: `An earlier context may help place ${target.label} on the timeline.` },
-    pattern: { nodeType: "pattern", label: "Possible recurrence to test", proposition: `${target.label} may recur in a bounded context, subject to counterexample search.` },
-    contrast: { nodeType: "experience", label: "Possible counterexample", proposition: `A contrasting experience could narrow or complicate ${target.label}.` },
-    need_value: { nodeType: "need_value", label: "Possible underlying value", proposition: `A possible value related to ${target.label} is offered for individual review.` },
-    goal_blocker: { nodeType: "strategy", label: "Small next-step strategy", proposition: `A small, user-governed next step could reduce the blocker around ${target.label}.` },
-    cross_graph: { nodeType: "concept", label: "Cross-graph link candidate", proposition: `${target.label} may connect to an explicitly authorized graph reference.` },
+    initial_graph: { nodeType: "experience", label: "Initial bounded observation", proposition: `A grounded observation connected to ${targetMeaning(target)}.` },
+    story_append: { nodeType: "experience", label: "Additional story context", proposition: `Additional narrative context may refine ${targetMeaning(target)}.` },
+    node_detail: {
+      nodeType: "experience",
+      label: `Detail: ${truncate(target.label, 70)}`,
+      proposition: `A more specific, reviewable detail about ${targetMeaning(target)}.`,
+    },
+    causal: { nodeType: "pattern", label: "Alternative contributing factor", proposition: `${targetMeaning(target)} may have multiple contributing explanations; this is one tentative alternative, not a causal conclusion.` },
+    temporal: { nodeType: "event", label: "Earlier context to place", proposition: `An earlier context may help situate ${targetMeaning(target)} temporally.` },
+    pattern: { nodeType: "pattern", label: "Possible recurrence to test", proposition: `${targetMeaning(target)} may recur in a bounded context, subject to counterexample search.` },
+    contrast: { nodeType: "experience", label: "Possible counterexample", proposition: `A contrasting experience could narrow or complicate ${targetMeaning(target)}.` },
+    need_value: { nodeType: "need_value", label: "Possible underlying value", proposition: `A possible value related to ${targetMeaning(target)} is offered for individual review.` },
+    goal_blocker: { nodeType: "strategy", label: "Small next-step strategy", proposition: `A small, user-governed next step could reduce the blocker around ${targetMeaning(target)}.` },
+    cross_graph: { nodeType: "concept", label: "Cross-graph link candidate", proposition: `${targetMeaning(target)} may connect to an explicitly authorized graph reference.` },
   };
   return mappings[input.expansion_type];
+}
+
+function targetMeaning(target: AtlasNode): string {
+  const candidates = [target.description, target.epistemic_payload.proposition, target.label]
+    .map((value) => value?.trim())
+    .filter((value): value is string => Boolean(value));
+  return candidates.sort((a, b) => b.length - a.length)[0] ?? target.label;
 }
 
 function firstHeader(value: string | string[] | undefined): string | null {
@@ -383,7 +401,7 @@ function stableStringify(value: unknown): string {
 
 export function extractFirstMeaningfulString(obj: unknown): string | null {
   if (isRecord(obj)) {
-    for (const key of ["proposition", "text", "hypothesis", "observation", "summary", "content", "label", "description"]) {
+    for (const key of ["proposition", "text", "hypothesis", "observation", "summary", "content", "label", "description", "answer", "response", "result"]) {
       if (typeof obj[key] === "string" && (obj[key] as string).length > 5) {
         return obj[key] as string;
       }

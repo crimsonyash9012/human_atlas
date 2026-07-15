@@ -12,14 +12,10 @@ import type {
   JobEvent,
   Neighborhood,
   NeighborhoodQuery,
-  OutlineProjection,
   Page,
   PatchReviewRequest,
   PatchReviewResult,
-  SavedGraph,
-  SavedReference,
   SearchResult,
-  TimelinePage,
   VersionRecord,
 } from "../domain/types.js";
 
@@ -29,8 +25,6 @@ export interface AtlasRepository {
   listGraphs(identity: IdentityContext, options: { limit: number; cursor?: string }): Promise<Page<GraphListItem>>;
   getGraphMetadata(identity: IdentityContext, graphId: string): Promise<GraphMetadataView>;
   getNeighborhood(identity: IdentityContext, graphId: string, query: NeighborhoodQuery): Promise<Neighborhood>;
-  getTimeline(identity: IdentityContext, graphId: string, options: { limit: number; cursor?: string }): Promise<TimelinePage>;
-  getOutline(identity: IdentityContext, graphId: string, options: { limit: number; cursor?: string }): Promise<OutlineProjection>;
   getInspector(identity: IdentityContext, graphId: string, objectId: string): Promise<InspectorProjection>;
   executeCommand(
     identity: IdentityContext,
@@ -57,12 +51,6 @@ export interface AtlasRepository {
     input: { restore_id: string; base_graph_version: number; target_version: number },
     idempotencyKey: string,
   ): Promise<CommandResult>;
-  listSavedGraphs(identity: IdentityContext, options: { limit: number; cursor?: string }): Promise<Page<SavedGraph>>;
-  createSavedGraph(identity: IdentityContext, input: Record<string, unknown>, idempotencyKey: string): Promise<SavedGraph>;
-  deleteSavedGraph(identity: IdentityContext, savedGraphId: string): Promise<void>;
-  listSavedReferences(identity: IdentityContext, options: { limit: number; cursor?: string }): Promise<Page<SavedReference>>;
-  createSavedReference(identity: IdentityContext, input: Record<string, unknown>, idempotencyKey: string): Promise<SavedReference>;
-  deleteSavedReference(identity: IdentityContext, savedReferenceId: string): Promise<void>;
   search(
     identity: IdentityContext,
     options: { query: string; graphId?: string; resourceTypes?: string[]; limit: number; cursor?: string },
@@ -109,6 +97,7 @@ export interface ModelGateway {
   }): Promise<Record<string, unknown>>;
   respond(input: { jobId: string; committedObjectIds: string[]; context?: Record<string, unknown> }): Promise<Record<string, unknown>>;
   expand?(input: { jobId: string; graphId: string; targetIds: string[]; context?: Record<string, unknown> }): Promise<Record<string, unknown>>;
+  checkHealth(): Promise<void>;
 }
 
 export type DependencyName = "canonical_store" | "workflow_engine" | "cache" | "object_store" | "identity" | "model_gateway";

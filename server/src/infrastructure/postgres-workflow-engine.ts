@@ -17,6 +17,7 @@ import {
 } from "./demo-adapters.js";
 import { makeMetadata, makeProvenance } from "./demo-data.js";
 import type { DemoAtlasRepository } from "./demo-repository.js";
+import type { OntologyIndex } from "./ontology-index.js";
 import { PostgresAtlasRepository } from "./postgres-atlas-repository.js";
 
 /**
@@ -32,6 +33,7 @@ export class PostgresWorkflowEngine implements DurableWorkflowEngine {
   constructor(
     private readonly repository: PostgresAtlasRepository,
     private readonly models: ModelGateway,
+    private readonly ontologyIndex: OntologyIndex | null = null,
   ) {}
 
   async startExpansion(identity: IdentityContext, input: ExpansionRequest): Promise<{ job: AtlasJob; patch: GraphPatch }> {
@@ -49,7 +51,7 @@ export class PostgresWorkflowEngine implements DurableWorkflowEngine {
       return this.repository.saveWorkflowProposal(identity, generated.patch, generated.job, { key, fingerprint });
     }
 
-    const generated = await new DemoWorkflowEngine(snapshot, this.models).startExpansion(identity, input);
+    const generated = await new DemoWorkflowEngine(snapshot, this.models, this.ontologyIndex).startExpansion(identity, input);
     generated.patch.generator = {
       ...generated.patch.generator,
       provider: "configured-gateway",
@@ -193,7 +195,7 @@ export class PostgresWorkflowEngine implements DurableWorkflowEngine {
         context: `Answer to “${truncate(question, 120)}” grounded only in ${target.label}`,
       },
       temporal: null,
-      ontology_concept_ids: [],
+      ontology_concept_ids: this.ontologyIndex?.mapQueryToConcepts(answer) ?? [],
       attributes: {
         expansion_type: "question",
         source_question: question,

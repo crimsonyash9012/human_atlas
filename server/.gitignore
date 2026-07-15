@@ -12,3 +12,8 @@ coverage/
 *.key
 *.p12
 *.pfx
+
+# Compiled ontology artifacts staged for the Docker build by deploy.sh; see
+# ontology/scripts/build_embeddings.py for the source of truth.
+ontology/compiled/*
+!ontology/compiled/.gitkeep

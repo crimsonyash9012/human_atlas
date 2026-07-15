@@ -1,6 +1,7 @@
 import { buildApp } from "./app.js";
 import { loadConfig } from "./config.js";
 import { ApplicationCipher } from "./infrastructure/encryption.js";
+import { OntologyIndex } from "./infrastructure/ontology-index.js";
 import { PostgresAtlasRepository } from "./infrastructure/postgres-atlas-repository.js";
 import { PostgresIdentityDirectory } from "./infrastructure/postgres-identity-directory.js";
 import { PostgresWorkflowEngine } from "./infrastructure/postgres-workflow-engine.js";
@@ -29,12 +30,20 @@ async function buildProductionApp() {
 
   const cipher = new ApplicationCipher(config.production.encryption);
   const atlas = new PostgresAtlasRepository({ pool, cipher });
+  const ontologyIndex = await OntologyIndex.load(config.ontologyCompiledDir).catch((error) => {
+    console.warn(`[ontology] compiled artifacts not loaded from ${config.ontologyCompiledDir}; ontology_concept_ids will be empty (${error instanceof Error ? error.message : "unknown error"})`);
+    return null;
+  });
+  if (ontologyIndex) {
+    console.log(`[ontology] Loaded ${ontologyIndex.conceptCount} concepts, ${ontologyIndex.tier1ConceptCount} Tier-1 embeddings`);
+  }
   const models = new ProviderModelGateway({
     ...config.production.models,
     models: config.modelAliases,
     fallbackModels: config.fallbackModelAliases,
+    ontologyIndex,
   });
-  const workflows = new PostgresWorkflowEngine(atlas, models);
+  const workflows = new PostgresWorkflowEngine(atlas, models, ontologyIndex);
   const directory = new PostgresIdentityDirectory(pool);
 
   const dependencies = createProductionDependencies(config, {

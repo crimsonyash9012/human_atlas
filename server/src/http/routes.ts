@@ -206,24 +206,6 @@ export async function registerRoutes(app: FastifyInstance, context: RouteContext
     },
   );
 
-  app.get<{ Params: { graphId: string }; Querystring: Record<string, unknown> }>(
-    "/v1/graphs/:graphId/timeline",
-    { schema: { params: idParamSchema } },
-    async (request) => dependencies.atlas.getTimeline(await authenticate(request, dependencies, "read"), request.params.graphId, {
-      limit: queryInteger(request.query.limit, 50, 1, 100, "limit"),
-      cursor: queryString(request.query.cursor),
-    }),
-  );
-
-  app.get<{ Params: { graphId: string }; Querystring: Record<string, unknown> }>(
-    "/v1/graphs/:graphId/outline",
-    { schema: { params: idParamSchema } },
-    async (request) => dependencies.atlas.getOutline(await authenticate(request, dependencies, "read"), request.params.graphId, {
-      limit: queryInteger(request.query.limit, 100, 1, 100, "limit"),
-      cursor: queryString(request.query.cursor),
-    }),
-  );
-
   const inspectorHandler = async (request: FastifyRequest<{ Params: { graphId: string; objectId: string } }>) =>
     dependencies.atlas.getInspector(await authenticate(request, dependencies, "read"), request.params.graphId, request.params.objectId);
   const inspectorSchema = {
@@ -429,49 +411,9 @@ export async function registerRoutes(app: FastifyInstance, context: RouteContext
     return reply;
   });
 
-  app.get<{ Querystring: Record<string, unknown> }>("/v1/saved-graphs", async (request) =>
-    dependencies.atlas.listSavedGraphs(await authenticate(request, dependencies, "read"), {
-      limit: queryInteger(request.query.limit, 20, 1, 100, "limit"),
-      cursor: queryString(request.query.cursor),
-    }));
-
-  app.post<{ Body: unknown }>("/v1/saved-graphs", { schema: { body: objectBodySchema } }, async (request, reply) => {
-    const item = await dependencies.atlas.createSavedGraph(
-      await authenticate(request, dependencies, "write"),
-      recordBody(request.body),
-      requireIdempotencyKey(request),
-    );
-    return reply.code(201).send(item);
-  });
-
-  app.delete<{ Params: { savedGraphId: string } }>("/v1/saved-graphs/:savedGraphId", async (request, reply) => {
-    await dependencies.atlas.deleteSavedGraph(await authenticate(request, dependencies, "write"), request.params.savedGraphId);
-    return reply.code(204).send();
-  });
-
-  app.get<{ Querystring: Record<string, unknown> }>("/v1/saved-references", async (request) =>
-    dependencies.atlas.listSavedReferences(await authenticate(request, dependencies, "read"), {
-      limit: queryInteger(request.query.limit, 20, 1, 100, "limit"),
-      cursor: queryString(request.query.cursor),
-    }));
-
-  app.post<{ Body: unknown }>("/v1/saved-references", { schema: { body: objectBodySchema } }, async (request, reply) => {
-    const item = await dependencies.atlas.createSavedReference(
-      await authenticate(request, dependencies, "write"),
-      recordBody(request.body),
-      requireIdempotencyKey(request),
-    );
-    return reply.code(201).send(item);
-  });
-
-  app.delete<{ Params: { savedReferenceId: string } }>("/v1/saved-references/:savedReferenceId", async (request, reply) => {
-    await dependencies.atlas.deleteSavedReference(await authenticate(request, dependencies, "write"), request.params.savedReferenceId);
-    return reply.code(204).send();
-  });
-
   app.get<{ Querystring: Record<string, unknown> }>("/v1/search", async (request) => {
     const resourceTypes = csvStrings(request.query.resource_types ?? request.query.type);
-    const allowedTypes = ["graph", "node", "edge", "saved_reference"];
+    const allowedTypes = ["graph", "node", "edge"];
     if (resourceTypes.some((type) => !allowedTypes.includes(type))) throw invalidRequest("resource_types contains an unsupported value.");
     return dependencies.atlas.search(await authenticate(request, dependencies, "read"), {
       query: queryString(request.query.q) ?? "",

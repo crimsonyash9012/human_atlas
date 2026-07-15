@@ -1,7 +1,0 @@
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.humanatlas.ai/v1/saved-reference.schema.json",
-  "title": "Human Atlas SavedReference",
-  "$ref": "bundle.schema.json#/$defs/SavedReference"
-}
-

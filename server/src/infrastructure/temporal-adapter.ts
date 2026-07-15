@@ -4,6 +4,7 @@ import type { DurableWorkflowEngine, ModelGateway } from "../application/ports.j
 import type { AtlasJob, ExpansionRequest, GraphPatch, IdentityContext, JobEvent } from "../domain/types.js";
 import { DemoWorkflowEngine } from "./demo-adapters.js";
 import { DemoAtlasRepository } from "./demo-repository.js";
+import type { OntologyIndex } from "./ontology-index.js";
 
 export interface TemporalWorkflowEngineOptions {
   address: string;
@@ -30,10 +31,11 @@ export class TemporalWorkflowEngine implements DurableWorkflowEngine {
     options: TemporalWorkflowEngineOptions,
     repository: DemoAtlasRepository,
     models: ModelGateway,
+    ontologyIndex: OntologyIndex | null = null,
   ): Promise<TemporalWorkflowEngine> {
     const connection = await Connection.connect({ address: options.address });
     const client = new Client({ connection, namespace: options.namespace });
-    return new TemporalWorkflowEngine(client, options, new DemoWorkflowEngine(repository, models));
+    return new TemporalWorkflowEngine(client, options, new DemoWorkflowEngine(repository, models, ontologyIndex));
   }
 
   async startExpansion(identity: IdentityContext, input: ExpansionRequest): Promise<{ job: AtlasJob; patch: GraphPatch }> {

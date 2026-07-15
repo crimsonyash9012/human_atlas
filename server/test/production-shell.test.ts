@@ -27,7 +27,7 @@ test("demo startup ignores a Temporal address unless explicitly enabled", async 
 
 test("HTTP shell enforces roles, exact CORS authorization, readiness, and rate limits", async () => {
   const config = loadConfig({ NODE_ENV: "test", ADAPTER_MODE: "demo", LOG_LEVEL: "silent", RATE_LIMIT_MAX: "100" });
-  const dependencies = createDemoDependencies(config);
+  const dependencies = await createDemoDependencies(config);
   dependencies.identity = {
     async authenticate() {
       return {

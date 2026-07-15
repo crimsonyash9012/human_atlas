@@ -21,16 +21,12 @@ import {
   type Neighborhood,
   type NeighborhoodQuery,
   type NodeType,
-  type OutlineProjection,
   type Page,
   type PatchOperation,
   type PatchReviewRequest,
   type PatchReviewResult,
   type ReviewState,
-  type SavedGraph,
-  type SavedReference,
   type SearchResult,
-  type TimelinePage,
   type VersionRecord,
 } from "../domain/types.js";
 import { createDemoGraphs, DEMO_ACTOR, DEMO_TIME, makeMetadata, makeProvenance } from "./demo-data.js";
@@ -84,8 +80,6 @@ export interface AtlasRepositoryState {
   }>;
   patches: Array<[string, GraphPatch]>;
   jobs: Array<[string, AtlasJob]>;
-  saved_graphs: Array<[string, SavedGraph]>;
-  saved_references: Array<[string, SavedReference]>;
   idempotency: Array<[string, IdempotentResult<unknown>]>;
   patch_progress: Array<[string, PatchProgress]>;
   workflow_starts: Array<[string, WorkflowStartRecord]>;
@@ -106,8 +100,6 @@ export class DemoAtlasRepository implements AtlasRepository {
   private readonly graphs = new Map<string, GraphRecord>();
   private readonly patches = new Map<string, GraphPatch>();
   private readonly jobs = new Map<string, AtlasJob>();
-  private readonly savedGraphs = new Map<string, SavedGraph>();
-  private readonly savedReferences = new Map<string, SavedReference>();
   private readonly idempotency = new Map<string, IdempotentResult<unknown>>();
   private readonly patchProgress = new Map<string, PatchProgress>();
   private readonly workflowStarts = new Map<string, WorkflowStartRecord>();
@@ -144,31 +136,6 @@ export class DemoAtlasRepository implements AtlasRepository {
       }
       this.graphs.set(graph.id, { graph, versions, snapshots });
     }
-
-    const seededSavedGraph: SavedGraph = {
-      id: "saved_graph_feedback_focus",
-      graph_id: "graph_reflection",
-      graph_version: 3,
-      title: "Feedback pattern focus",
-      description: "A focused view saved for the next reflection session.",
-      save_mode: "live_view",
-      snapshot: null,
-      view_state: this.defaultViewState(["node_criticism_pattern", "node_goal_curious_reply"]),
-      metadata: makeMetadata(workspaceId, { tags: ["demo", "focus"] }),
-    };
-    this.savedGraphs.set(seededSavedGraph.id, seededSavedGraph);
-
-    const seededReference: SavedReference = {
-      id: "saved_ref_peer_counterexample",
-      target: { resource_type: "node", resource_id: "node_peer_counterexample", version: 1 },
-      reference_type: "bookmark",
-      label: "Peer-feedback counterexample",
-      note: "Keep visible when reviewing the tentative authority pattern.",
-      external_url: null,
-      access_scope: "private",
-      metadata: makeMetadata(workspaceId, { tags: ["counterexample"] }),
-    };
-    this.savedReferences.set(seededReference.id, seededReference);
   }
 
   exportState(): AtlasRepositoryState {
@@ -183,8 +150,6 @@ export class DemoAtlasRepository implements AtlasRepository {
       })),
       patches: [...this.patches.entries()],
       jobs: [...this.jobs.entries()],
-      saved_graphs: [...this.savedGraphs.entries()],
-      saved_references: [...this.savedReferences.entries()],
       idempotency: [...this.idempotency.entries()],
       patch_progress: [...this.patchProgress.entries()],
       workflow_starts: [...this.workflowStarts.entries()],
@@ -206,8 +171,6 @@ export class DemoAtlasRepository implements AtlasRepository {
     }
     for (const [key, value] of state.patches) this.patches.set(key, clone(value));
     for (const [key, value] of state.jobs) this.jobs.set(key, clone(value));
-    for (const [key, value] of state.saved_graphs) this.savedGraphs.set(key, clone(value));
-    for (const [key, value] of state.saved_references) this.savedReferences.set(key, clone(value));
     for (const [key, value] of state.idempotency) this.idempotency.set(key, clone(value));
     for (const [key, value] of state.patch_progress ?? []) this.patchProgress.set(key, clone(value));
     for (const [key, value] of state.workflow_starts ?? []) this.workflowStarts.set(key, clone(value));
@@ -362,7 +325,7 @@ export class DemoAtlasRepository implements AtlasRepository {
     return clone({
       ...metadata,
       counts,
-      permitted_actions: graph.status === "archived" ? ["restore_graph", "duplicate_graph"] : ["edit", "expand", "save_view", "archive_graph"],
+      permitted_actions: graph.status === "archived" ? ["restore_graph", "duplicate_graph"] : ["edit", "expand", "archive_graph"],
       default_view_state: {
         view_type: "overview" as const,
         focused_node_ids: graph.root_node_ids,
@@ -441,109 +404,7 @@ export class DemoAtlasRepository implements AtlasRepository {
       truncation_reason: truncated ? "object_budget" : null,
       continuation_cursor: truncated ? encodeCursor(offset + query.limit) : null,
       projection: { as_of_version: graph.version, freshness: "current" as const },
-      permitted_actions: ["focus", "expand", "inspect", "save_reference", "create_edge"],
-    });
-  }
-
-  async getTimeline(
-    identity: IdentityContext,
-    graphId: string,
-    options: { limit: number; cursor?: string },
-  ): Promise<TimelinePage> {
-    const graph = this.requireGraph(identity, graphId).graph;
-    const temporalNodes = graph.nodes
-      .filter((node) => node.temporal !== null && node.provenance.review_state !== "archived")
-      .sort((a, b) => (a.temporal?.start ?? "9999").localeCompare(b.temporal?.start ?? "9999") || a.id.localeCompare(b.id));
-    const offset = decodeCursor(options.cursor);
-    const page = temporalNodes.slice(offset, offset + options.limit);
-    const starts = temporalNodes.map((node) => node.temporal?.start).filter((value): value is string => value !== null && value !== undefined);
-    const ends = temporalNodes.map((node) => node.temporal?.end ?? node.temporal?.start).filter((value): value is string => value !== null && value !== undefined);
-    return clone({
-      timeline: {
-        id: `timeline_${graph.id}`,
-        graph_id: graph.id,
-        title: `${graph.title} timeline`,
-        items: page.map((node, index) => ({
-          id: `timeline_item_${node.id}`,
-          node_id: node.id,
-          temporal: node.temporal!,
-          lane: String(node.metadata.tags[0] ?? "general"),
-          order_confidence: timelineConfidence(node.temporal!),
-          display_priority: Math.max(50, 100 - (offset + index) * 5),
-        })),
-        as_of_graph_version: graph.version,
-        range: starts.length > 0
-          ? {
-              start: starts[0] ?? null,
-              end: ends.at(-1) ?? null,
-              display_text: null,
-              precision: "range" as const,
-              timezone: null,
-              uncertainty_note: null,
-            }
-          : null,
-        metadata: makeMetadata(identity.workspace_id, { version: graph.version, updatedAt: graph.metadata.updated_at }),
-      },
-      next_cursor: offset + options.limit < temporalNodes.length ? encodeCursor(offset + options.limit) : null,
-    });
-  }
-
-  async getOutline(
-    identity: IdentityContext,
-    graphId: string,
-    options: { limit: number; cursor?: string },
-  ): Promise<OutlineProjection> {
-    const graph = this.requireGraph(identity, graphId).graph;
-    const nodes = new Map(graph.nodes.filter((node) => node.provenance.review_state !== "archived").map((node) => [node.id, node]));
-    const seen = new Set<string>();
-    const queue = graph.root_node_ids.map((nodeId) => ({ nodeId, depth: 0, parent: null as string | null }));
-    const allItems: OutlineProjection["items"] = [];
-    while (queue.length > 0) {
-      const current = queue.shift()!;
-      if (seen.has(current.nodeId)) continue;
-      const currentNode = nodes.get(current.nodeId);
-      if (!currentNode) continue;
-      seen.add(current.nodeId);
-      allItems.push({
-        id: `outline_${current.nodeId}`,
-        node_id: current.nodeId,
-        label: currentNode.label,
-        node_type: currentNode.node_type,
-        depth: current.depth,
-        parent_node_id: current.parent,
-        review_state: currentNode.provenance.review_state,
-        confidence_band: currentNode.provenance.confidence.band,
-      });
-      const neighbors = graph.edges
-        .filter((edge) => edge.from_node_id === current.nodeId && nodes.has(edge.to_node_id))
-        .map((edge) => edge.to_node_id)
-        .sort();
-      for (const neighbor of neighbors) queue.push({ nodeId: neighbor, depth: current.depth + 1, parent: current.nodeId });
-    }
-    for (const node of [...nodes.values()].sort((a, b) => a.label.localeCompare(b.label))) {
-      if (!seen.has(node.id)) {
-        allItems.push({
-          id: `outline_${node.id}`,
-          node_id: node.id,
-          label: node.label,
-          node_type: node.node_type,
-          depth: 0,
-          parent_node_id: null,
-          review_state: node.provenance.review_state,
-          confidence_band: node.provenance.confidence.band,
-        });
-      }
-    }
-    const offset = decodeCursor(options.cursor);
-    const truncated = offset + options.limit < allItems.length;
-    return clone({
-      graph_id: graph.id,
-      graph_version: graph.version,
-      title: `${graph.title} outline`,
-      items: allItems.slice(offset, offset + options.limit),
-      truncated,
-      continuation_cursor: truncated ? encodeCursor(offset + options.limit) : null,
-      projection: { as_of_version: graph.version, freshness: "current" as const },
+      permitted_actions: ["focus", "expand", "inspect", "create_edge"],
     });
   }
 
@@ -703,14 +564,23 @@ export class DemoAtlasRepository implements AtlasRepository {
         changed.push({ resource_type: "graph", resource_id: graph.id, action: "archived" });
         break;
       }
+      case "delete_graph": {
+        graph.status = "deleting";
+        graph.metadata.lifecycle_state = "deleted";
+        changed.push({ resource_type: "graph", resource_id: graph.id, action: "deleted" });
+        break;
+      }
     }
 
     this.commit(record, "command", `${command.operation_type.replaceAll("_", " ")} (${command.command_id})`, null, identity);
+    if (command.operation_type === "delete_graph") {
+      this.graphs.delete(graphId);
+    }
     const result: CommandResult = {
       command_id: command.command_id,
       committed_graph_version: graph.version,
       changed_objects: changed,
-      invalidated_projections: ["neighborhood", "timeline", "outline", "search"],
+      invalidated_projections: ["neighborhood", "search"],
       warnings: [],
     };
     this.rememberIdempotent(cacheKey, fingerprint, result);
@@ -875,120 +745,11 @@ export class DemoAtlasRepository implements AtlasRepository {
       command_id: input.restore_id,
       committed_graph_version: record.graph.version,
       changed_objects: [{ resource_type: "graph", resource_id: graphId, action: `restored_from_v${input.target_version}` }],
-      invalidated_projections: ["neighborhood", "timeline", "outline", "search", "inspector"],
+      invalidated_projections: ["neighborhood", "search", "inspector"],
       warnings: ["Restore created a new compensating version; history was preserved."],
     };
     this.rememberIdempotent(cacheKey, fingerprint, result);
     return clone(result);
-  }
-
-  async listSavedGraphs(
-    identity: IdentityContext,
-    options: { limit: number; cursor?: string },
-  ): Promise<Page<SavedGraph>> {
-    this.assertWorkspace(identity);
-    const values = [...this.savedGraphs.values()]
-      .filter((item) => item.metadata.workspace_id === identity.workspace_id)
-      .sort((a, b) => b.metadata.updated_at.localeCompare(a.metadata.updated_at) || a.id.localeCompare(b.id));
-    return paginate(clone(values), options.limit, options.cursor);
-  }
-
-  async createSavedGraph(
-    identity: IdentityContext,
-    input: Record<string, unknown>,
-    idempotencyKey: string,
-  ): Promise<SavedGraph> {
-    const fingerprint = stableStringify(input);
-    const cacheKey = `saved-graph:${identity.workspace_id}:${idempotencyKey}`;
-    const cached = this.getIdempotent<SavedGraph>(cacheKey, fingerprint);
-    if (cached) return cached;
-    const graphId = requiredString(input, "graph_id");
-    const graph = this.requireGraph(identity, graphId).graph;
-    const saveMode = input.save_mode === "immutable_snapshot" ? "immutable_snapshot" : "live_view";
-    const focusedIds = stringArray(input.view_state && isRecord(input.view_state) ? input.view_state.focused_node_ids : undefined);
-    const saved: SavedGraph = {
-      id: optionalString(input.id) ?? this.nextId("saved_graph"),
-      graph_id: graph.id,
-      graph_version: graph.version,
-      title: boundedTitle(optionalString(input.title) ?? `${graph.title} view`),
-      description: nullableString(input.description),
-      save_mode: saveMode,
-      snapshot: saveMode === "immutable_snapshot" ? clone(graph) : null,
-      view_state: this.defaultViewState(focusedIds.length > 0 ? focusedIds : graph.root_node_ids),
-      metadata: makeMetadata(identity.workspace_id, { updatedAt: this.nextTime(), tags: ["saved-view"] }),
-    };
-    if (this.savedGraphs.has(saved.id)) throw new DomainError({ statusCode: 409, code: "RESOURCE_CONFLICT", message: "That saved graph ID already exists." });
-    this.savedGraphs.set(saved.id, saved);
-    this.rememberIdempotent(cacheKey, fingerprint, saved);
-    return clone(saved);
-  }
-
-  async deleteSavedGraph(identity: IdentityContext, savedGraphId: string): Promise<void> {
-    const saved = this.savedGraphs.get(savedGraphId);
-    if (!saved || saved.metadata.workspace_id !== identity.workspace_id) throw notFound("Saved graph");
-    this.savedGraphs.delete(savedGraphId);
-  }
-
-  async listSavedReferences(
-    identity: IdentityContext,
-    options: { limit: number; cursor?: string },
-  ): Promise<Page<SavedReference>> {
-    this.assertWorkspace(identity);
-    const values = [...this.savedReferences.values()]
-      .filter((item) => item.metadata.workspace_id === identity.workspace_id)
-      .sort((a, b) => b.metadata.updated_at.localeCompare(a.metadata.updated_at) || a.id.localeCompare(b.id));
-    return paginate(clone(values), options.limit, options.cursor);
-  }
-
-  async createSavedReference(
-    identity: IdentityContext,
-    input: Record<string, unknown>,
-    idempotencyKey: string,
-  ): Promise<SavedReference> {
-    const fingerprint = stableStringify(input);
-    const cacheKey = `saved-reference:${identity.workspace_id}:${idempotencyKey}`;
-    const cached = this.getIdempotent<SavedReference>(cacheKey, fingerprint);
-    if (cached) return cached;
-    const targetInput = isRecord(input.target) ? input.target : {};
-    const targetType = optionalString(targetInput.resource_type) ?? "node";
-    if (!["graph", "node", "edge", "evidence", "saved_graph"].includes(targetType)) {
-      throw invalidRequest("Unsupported saved-reference target type.", [{ path: "target.resource_type", message: "Use a Human Atlas resource type." }]);
-    }
-    const referenceType = optionalString(input.reference_type) ?? "bookmark";
-    if (!["bookmark", "citation", "evidence", "cross_graph_link", "external_resource"].includes(referenceType)) {
-      throw invalidRequest("Unsupported reference type.", [{ path: "reference_type", message: "Use an allowlisted reference type." }]);
-    }
-    const saved: SavedReference = {
-      id: optionalString(input.id) ?? this.nextId("saved_ref"),
-      target: {
-        resource_type: targetType as SavedReference["target"]["resource_type"],
-        resource_id: requiredString(targetInput, "resource_id"),
-        version: typeof targetInput.version === "number" ? targetInput.version : null,
-      },
-      reference_type: referenceType as SavedReference["reference_type"],
-      label: boundedLabel(requiredString(input, "label")),
-      note: nullableString(input.note),
-      external_url: nullableString(input.external_url),
-      access_scope: input.access_scope === "shared_package" ? "shared_package" : "private",
-      metadata: makeMetadata(identity.workspace_id, { updatedAt: this.nextTime(), tags: ["saved-reference"] }),
-    };
-    if (saved.reference_type === "external_resource" && saved.external_url === null) {
-      throw invalidRequest("external_url is required for an external resource.", [{ path: "external_url", message: "Provide an HTTPS URL." }]);
-    }
-    if (saved.external_url && !saved.external_url.startsWith("https://")) {
-      throw invalidRequest("Only HTTPS external references are accepted.", [{ path: "external_url", message: "URL must start with https://." }]);
-    }
-    this.assertReferenceTarget(identity, saved);
-    if (this.savedReferences.has(saved.id)) throw new DomainError({ statusCode: 409, code: "RESOURCE_CONFLICT", message: "That saved reference ID already exists." });
-    this.savedReferences.set(saved.id, saved);
-    this.rememberIdempotent(cacheKey, fingerprint, saved);
-    return clone(saved);
-  }
-
-  async deleteSavedReference(identity: IdentityContext, savedReferenceId: string): Promise<void> {
-    const saved = this.savedReferences.get(savedReferenceId);
-    if (!saved || saved.metadata.workspace_id !== identity.workspace_id) throw notFound("Saved reference");
-    this.savedReferences.delete(savedReferenceId);
   }
 
   async search(
@@ -1044,21 +805,6 @@ export class DemoAtlasRepository implements AtlasRepository {
             review_state: edge.provenance.review_state,
           });
         }
-      }
-    }
-    if (!options.resourceTypes || options.resourceTypes.includes("saved_reference")) {
-      for (const reference of this.savedReferences.values()) {
-        const match = textMatch(query, [reference.label, reference.note ?? ""]);
-        if (match.score > 0) results.push({
-          resource_type: "saved_reference",
-          resource_id: reference.id,
-          graph_id: null,
-          title: reference.label,
-          excerpt: reference.note,
-          score: match.score,
-          matched_fields: match.fields.map((field) => field === 0 ? "label" : "note"),
-          review_state: null,
-        });
       }
     }
     results.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title) || a.resource_id.localeCompare(b.resource_id));
@@ -1267,20 +1013,6 @@ export class DemoAtlasRepository implements AtlasRepository {
     };
   }
 
-  private defaultViewState(focusedNodeIds: string[]): SavedGraph["view_state"] {
-    return {
-      view_type: "focus",
-      viewport: { center_x: 0, center_y: 0, zoom: 1 },
-      selected_node_id: focusedNodeIds[0] ?? null,
-      focused_node_ids: unique(focusedNodeIds),
-      collapsed_node_ids: [],
-      filters: { node_types: [], review_states: [], epistemic_classes: [], search_text: null },
-      positions: focusedNodeIds.map((nodeId, index) => ({ node_id: nodeId, x: index * 260, y: 0, pinned: false })),
-      layout_algorithm: "elk-layered",
-      layout_version: "demo-v1",
-    };
-  }
-
   private commit(
     record: GraphRecord,
     action: VersionRecord["action"],
@@ -1343,33 +1075,6 @@ export class DemoAtlasRepository implements AtlasRepository {
     return edge;
   }
 
-  private assertReferenceTarget(identity: IdentityContext, reference: SavedReference): void {
-    const { resource_type: type, resource_id: id } = reference.target;
-    if (reference.reference_type === "external_resource") return;
-    if (type === "graph") {
-      this.requireGraph(identity, id);
-      return;
-    }
-    if (type === "saved_graph") {
-      const saved = this.savedGraphs.get(id);
-      if (!saved || saved.metadata.workspace_id !== identity.workspace_id) throw notFound("Saved-reference target");
-      return;
-    }
-    if (type === "node" || type === "edge") {
-      const exists = [...this.graphs.values()].some(({ graph }) =>
-        graph.metadata.workspace_id === identity.workspace_id &&
-        (type === "node" ? graph.nodes.some((node) => node.id === id) : graph.edges.some((edge) => edge.id === id)),
-      );
-      if (!exists) throw notFound("Saved-reference target");
-      return;
-    }
-    const evidenceExists = [...this.graphs.values()].some(({ graph }) =>
-      graph.metadata.workspace_id === identity.workspace_id &&
-      [...graph.nodes, ...graph.edges].some((object) => object.provenance.evidence.some((evidence) => evidence.evidence_id === id)),
-    );
-    if (!evidenceExists) throw notFound("Saved-reference target");
-  }
-
   private assertWorkspace(identity: IdentityContext): void {
     if (identity.workspace_id !== this.workspaceId) {
       throw new DomainError({ statusCode: 403, code: "FORBIDDEN", message: "This workspace is not available to the authenticated identity." });
@@ -1430,13 +1135,9 @@ interface EvidencePassage {
 function firstEvidencePassage(source: string): EvidencePassage {
   const firstNonWhitespace = source.search(/\S/u);
   const start = Math.max(0, firstNonWhitespace);
-  const bounded = source.slice(start, Math.min(source.length, start + 800));
-  const sentenceEnd = bounded.search(/[.!?](?:\s|$)/u);
-  const newlineEnd = bounded.search(/\r?\n/u);
-  const candidates = [sentenceEnd >= 0 ? sentenceEnd + 1 : -1, newlineEnd]
-    .filter((value) => value > 0);
-  const relativeEnd = candidates.length > 0 ? Math.min(...candidates) : bounded.length;
-  const text = bounded.slice(0, Math.max(1, relativeEnd));
+  let end = source.length;
+  while (end > start && /\s/u.test(source.charAt(end - 1))) end -= 1;
+  const text = end > start ? source.slice(start, end) : "Initial source observation";
   const normalized = text.replace(/\s+/gu, " ").trim() || "Initial source observation";
   return { text, normalized, start, end: start + text.length };
 }
@@ -1609,14 +1310,6 @@ function boundedTitle(value: string): string {
 
 function clamp(value: number, minimum: number, maximum: number): number {
   return Math.min(maximum, Math.max(minimum, value));
-}
-
-function timelineConfidence(temporal: NonNullable<AtlasNode["temporal"]>): "exact" | "high" | "moderate" | "low" | "unknown" {
-  if (temporal.precision === "exact" || temporal.precision === "day") return "exact";
-  if (temporal.precision === "month") return "high";
-  if (temporal.precision === "year" || temporal.precision === "range") return "moderate";
-  if (temporal.precision === "relative") return "low";
-  return "unknown";
 }
 
 function inspectorActions(reviewState: ReviewState, isNode: boolean): InspectorProjection["actions"] {

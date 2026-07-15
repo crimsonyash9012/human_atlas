@@ -38,3 +38,7 @@ yarn-error.log*
 .cache/
 .turbo/
 .eslintcache
+
+# Offline-compiled ontology embedding artifacts (see ontology/scripts/build_embeddings.py)
+ontology/compiled/*
+!ontology/compiled/.gitkeep

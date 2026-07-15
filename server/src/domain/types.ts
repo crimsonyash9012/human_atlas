@@ -253,49 +253,6 @@ export interface Neighborhood {
   permitted_actions: string[];
 }
 
-export interface TimelineProjection {
-  id: string;
-  graph_id: string;
-  title: string;
-  items: Array<{
-    id: string;
-    node_id: string;
-    temporal: Temporal;
-    lane: string;
-    order_confidence: "exact" | "high" | "moderate" | "low" | "unknown";
-    display_priority: number;
-  }>;
-  as_of_graph_version: number;
-  range: Temporal | null;
-  metadata: Metadata;
-}
-
-export interface TimelinePage {
-  timeline: TimelineProjection;
-  next_cursor: string | null;
-}
-
-export interface OutlineItem {
-  id: string;
-  node_id: string;
-  label: string;
-  node_type: NodeType;
-  depth: number;
-  parent_node_id: string | null;
-  review_state: ReviewState;
-  confidence_band: Confidence["band"];
-}
-
-export interface OutlineProjection {
-  graph_id: string;
-  graph_version: number;
-  title: string;
-  items: OutlineItem[];
-  truncated: boolean;
-  continuation_cursor: string | null;
-  projection: { as_of_version: number; freshness: "current" };
-}
-
 export interface InspectorProjection {
   target: { resource_type: "node" | "edge"; resource_id: string; graph_id: string; version: number };
   as_of_graph_version: number;
@@ -337,6 +294,7 @@ export const COMMAND_TYPES = [
   "restore_edge",
   "rename_graph",
   "archive_graph",
+  "delete_graph",
 ] as const;
 
 export type CommandType = (typeof COMMAND_TYPES)[number];
@@ -472,46 +430,8 @@ export interface VersionRecord {
   restorable: boolean;
 }
 
-export interface SavedGraph {
-  id: string;
-  graph_id: string;
-  graph_version: number;
-  title: string;
-  description: string | null;
-  save_mode: "live_view" | "immutable_snapshot";
-  snapshot: AtlasGraph | null;
-  view_state: {
-    view_type: "overview" | "focus" | "timeline" | "outline";
-    viewport: { center_x: number; center_y: number; zoom: number };
-    selected_node_id: string | null;
-    focused_node_ids: string[];
-    collapsed_node_ids: string[];
-    filters: {
-      node_types: NodeType[];
-      review_states: ReviewState[];
-      epistemic_classes: EpistemicClass[];
-      search_text: string | null;
-    };
-    positions: Array<{ node_id: string; x: number; y: number; pinned: boolean }>;
-    layout_algorithm: string;
-    layout_version: string;
-  };
-  metadata: Metadata;
-}
-
-export interface SavedReference {
-  id: string;
-  target: { resource_type: "graph" | "node" | "edge" | "evidence" | "saved_graph"; resource_id: string; version: number | null };
-  reference_type: "bookmark" | "citation" | "evidence" | "cross_graph_link" | "external_resource";
-  label: string;
-  note: string | null;
-  external_url: string | null;
-  access_scope: "private" | "shared_package";
-  metadata: Metadata;
-}
-
 export interface SearchResult {
-  resource_type: "graph" | "node" | "edge" | "saved_reference";
+  resource_type: "graph" | "node" | "edge";
   resource_id: string;
   graph_id: string | null;
   title: string;

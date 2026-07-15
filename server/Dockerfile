@@ -21,11 +21,15 @@ WORKDIR /app
 
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
-    PORT=4000
+    PORT=4000 \
+    ONTOLOGY_COMPILED_DIR=/app/ontology/compiled
 
 COPY --chown=node:node package.json package-lock.json ./
 COPY --chown=node:node --from=production-dependencies /app/node_modules ./node_modules
 COPY --chown=node:node --from=build /app/dist ./dist
+# deploy.sh stages the offline-compiled ontology artifacts here (server/ontology/compiled)
+# before `docker build` runs, since the build context stays scoped to server/.
+COPY --chown=node:node ontology/compiled ./ontology/compiled
 
 USER node
 EXPOSE 4000

@@ -1,5 +1,6 @@
 import type { ModelGateway } from "../application/ports.js";
 import { DomainError } from "../domain/errors.js";
+import type { OntologyIndex } from "./ontology-index.js";
 
 export interface ProviderModelGatewayOptions {
   groqApiKey: string;
@@ -19,6 +20,8 @@ export interface ProviderModelGatewayOptions {
   };
   requestTimeoutMs: number;
   fetch?: typeof fetch;
+  /** Compiled ontology lookup; when present, constrains Phase 2 to at most 15 Tier-1 concepts. */
+  ontologyIndex?: OntologyIndex | null;
 }
 
 /** Routes task aliases to provider APIs without exposing provider response metadata upstream. */
@@ -74,6 +77,10 @@ export class ProviderModelGateway implements ModelGateway {
       context: input.context ?? {},
     };
     if (input.question) payload.question = input.question;
+    if (this.options.ontologyIndex) {
+      // Max 15 Tier-1 concepts passed to Phase 2 (manifest.yaml `max_concepts_per_phase2_call`).
+      payload.ontology_slice = this.options.ontologyIndex.mapQueryToConcepts(JSON.stringify(input.context ?? {}));
+    }
     return this.executeWithFallback(
       "boundedReasoner",
       () => this.googleGenerate(this.options.models.boundedReasoner, instruction, payload),
@@ -272,8 +279,14 @@ function boundedJson(value: Record<string, unknown>): string {
 
 function parseModelObject(value: string): Record<string, unknown> {
   let parsed: unknown;
+  let cleanValue = value.trim();
+  if (cleanValue.startsWith("```json")) {
+    cleanValue = cleanValue.replace(/^```json\n?/, "").replace(/```$/, "").trim();
+  } else if (cleanValue.startsWith("```")) {
+    cleanValue = cleanValue.replace(/^```\n?/, "").replace(/```$/, "").trim();
+  }
   try {
-    parsed = JSON.parse(value.trim());
+    parsed = JSON.parse(cleanValue);
   } catch {
     throw invalidProviderResponse();
   }

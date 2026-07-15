@@ -13,14 +13,10 @@ import type {
   InspectorProjection,
   Neighborhood,
   NeighborhoodQuery,
-  OutlineProjection,
   Page,
   PatchReviewRequest,
   PatchReviewResult,
-  SavedGraph,
-  SavedReference,
   SearchResult,
-  TimelinePage,
   VersionRecord,
 } from "../domain/types.js";
 import { ApplicationCipher } from "./encryption.js";
@@ -100,22 +96,6 @@ export class PostgresAtlasRepository implements AtlasRepository {
     return this.read(identity, (repository) => repository.getNeighborhood(identity, graphId, query));
   }
 
-  async getTimeline(
-    identity: IdentityContext,
-    graphId: string,
-    options: { limit: number; cursor?: string },
-  ): Promise<TimelinePage> {
-    return this.read(identity, (repository) => repository.getTimeline(identity, graphId, options));
-  }
-
-  async getOutline(
-    identity: IdentityContext,
-    graphId: string,
-    options: { limit: number; cursor?: string },
-  ): Promise<OutlineProjection> {
-    return this.read(identity, (repository) => repository.getOutline(identity, graphId, options));
-  }
-
   async getInspector(identity: IdentityContext, graphId: string, objectId: string): Promise<InspectorProjection> {
     return this.read(identity, (repository) => repository.getInspector(identity, graphId, objectId));
   }
@@ -160,41 +140,6 @@ export class PostgresAtlasRepository implements AtlasRepository {
   ): Promise<CommandResult> {
     return this.write(identity, (repository) =>
       repository.restoreVersion(identity, graphId, input, idempotencyKey));
-  }
-
-  async listSavedGraphs(identity: IdentityContext, options: { limit: number; cursor?: string }): Promise<Page<SavedGraph>> {
-    return this.read(identity, (repository) => repository.listSavedGraphs(identity, options));
-  }
-
-  async createSavedGraph(
-    identity: IdentityContext,
-    input: Record<string, unknown>,
-    idempotencyKey: string,
-  ): Promise<SavedGraph> {
-    return this.write(identity, (repository) => repository.createSavedGraph(identity, input, idempotencyKey));
-  }
-
-  async deleteSavedGraph(identity: IdentityContext, savedGraphId: string): Promise<void> {
-    return this.write(identity, (repository) => repository.deleteSavedGraph(identity, savedGraphId));
-  }
-
-  async listSavedReferences(
-    identity: IdentityContext,
-    options: { limit: number; cursor?: string },
-  ): Promise<Page<SavedReference>> {
-    return this.read(identity, (repository) => repository.listSavedReferences(identity, options));
-  }
-
-  async createSavedReference(
-    identity: IdentityContext,
-    input: Record<string, unknown>,
-    idempotencyKey: string,
-  ): Promise<SavedReference> {
-    return this.write(identity, (repository) => repository.createSavedReference(identity, input, idempotencyKey));
-  }
-
-  async deleteSavedReference(identity: IdentityContext, savedReferenceId: string): Promise<void> {
-    return this.write(identity, (repository) => repository.deleteSavedReference(identity, savedReferenceId));
   }
 
   async search(

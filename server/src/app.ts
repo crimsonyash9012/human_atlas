@@ -13,6 +13,7 @@ import {
   InMemoryObjectStore,
 } from "./infrastructure/demo-adapters.js";
 import { DemoAtlasRepository } from "./infrastructure/demo-repository.js";
+import { OntologyIndex } from "./infrastructure/ontology-index.js";
 import { TemporalWorkflowEngine } from "./infrastructure/temporal-adapter.js";
 
 export interface BuildAppOptions {
@@ -142,13 +143,14 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   return app;
 }
 
-export function createDemoDependencies(config: AppConfig = loadConfig()): AppDependencies {
+export async function createDemoDependencies(config: AppConfig = loadConfig()): Promise<AppDependencies> {
   const atlas = new DemoAtlasRepository(config.demoWorkspaceId);
   const models = new DeterministicModelGateway();
+  const ontologyIndex = await loadOntologyIndex(config);
   return {
     runtimeMode: "demo",
     atlas,
-    workflows: new DemoWorkflowEngine(atlas, models),
+    workflows: new DemoWorkflowEngine(atlas, models, ontologyIndex),
     cache: new InMemoryEphemeralStore(),
     objects: new InMemoryObjectStore(),
     identity: new DemoIdentityProvider(config.demoUserId, config.demoWorkspaceId),
@@ -165,6 +167,7 @@ async function createDependencies(config: AppConfig): Promise<AppDependencies> {
   }
   const atlas = new DemoAtlasRepository(config.demoWorkspaceId);
   const models = new DeterministicModelGateway();
+  const ontologyIndex = await loadOntologyIndex(config);
   if (config.demoUseTemporal && !config.temporalAddress) {
     throw new Error("DEMO_USE_TEMPORAL=true requires TEMPORAL_ADDRESS.");
   }
@@ -174,8 +177,8 @@ async function createDependencies(config: AppConfig): Promise<AppDependencies> {
         namespace: config.temporalNamespace,
         taskQueue: config.temporalTaskQueue,
         workflowType: config.temporalWorkflowType,
-      }, atlas, models)
-    : new DemoWorkflowEngine(atlas, models);
+      }, atlas, models, ontologyIndex)
+    : new DemoWorkflowEngine(atlas, models, ontologyIndex);
   return {
     runtimeMode: "demo",
     atlas,
@@ -186,6 +189,11 @@ async function createDependencies(config: AppConfig): Promise<AppDependencies> {
     models,
     health: demoHealthChecks(),
   };
+}
+
+/** Loaded once at boot; a missing or malformed compiled ontology degrades gracefully to no mapping. */
+async function loadOntologyIndex(config: AppConfig): Promise<OntologyIndex | null> {
+  return OntologyIndex.load(config.ontologyCompiledDir).catch(() => null);
 }
 
 function demoHealthChecks(): NonNullable<AppDependencies["health"]> {

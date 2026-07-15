@@ -730,50 +730,6 @@ CREATE TABLE memory.knowledge_revision (
   PRIMARY KEY (workspace_id, graph_id, knowledge_id, object_version)
 ) PARTITION BY HASH (workspace_id);
 
--- Saved views and references are user-owned projections.
-CREATE TABLE graph.saved_graph (
-  workspace_id uuid NOT NULL,
-  saved_graph_id uuid NOT NULL DEFAULT gen_random_uuid(),
-  graph_id uuid NOT NULL,
-  branch_id uuid NOT NULL,
-  sequence bigint NOT NULL,
-  save_mode smallint NOT NULL CHECK (save_mode IN (1,2)),
-  title_ciphertext bytea NOT NULL,
-  description_ciphertext bytea,
-  snapshot_id uuid,
-  view_state jsonb NOT NULL,
-  created_by uuid NOT NULL,
-  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
-  updated_at timestamptz NOT NULL DEFAULT clock_timestamp(),
-  PRIMARY KEY (workspace_id, saved_graph_id),
-  FOREIGN KEY (workspace_id, graph_id, branch_id)
-    REFERENCES graph.branch(workspace_id, graph_id, branch_id),
-  CHECK (jsonb_typeof(view_state) = 'object')
-) PARTITION BY HASH (workspace_id);
-
-CREATE INDEX saved_graph_user_idx
-  ON graph.saved_graph (workspace_id, created_by, updated_at DESC);
-
-CREATE TABLE graph.saved_reference (
-  workspace_id uuid NOT NULL,
-  saved_reference_id uuid NOT NULL DEFAULT gen_random_uuid(),
-  owner_user_id uuid NOT NULL,
-  graph_id uuid,
-  target_type smallint NOT NULL,
-  target_id uuid NOT NULL,
-  reference_type smallint NOT NULL,
-  label_ciphertext bytea NOT NULL,
-  note_ciphertext bytea,
-  external_url_ciphertext bytea,
-  access_scope smallint NOT NULL CHECK (access_scope IN (1,2)),
-  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
-  updated_at timestamptz NOT NULL DEFAULT clock_timestamp(),
-  PRIMARY KEY (workspace_id, saved_reference_id)
-) PARTITION BY HASH (workspace_id);
-
-CREATE INDEX saved_reference_owner_idx
-  ON graph.saved_reference (workspace_id, owner_user_id, updated_at DESC);
-
 -- Natural-language graph-command history. Not canonical psychological memory.
 CREATE TABLE reasoning.chat_session (
   workspace_id uuid NOT NULL,
@@ -977,8 +933,6 @@ BEGIN
     'memory.knowledge_current'::regclass,
     'memory.knowledge_dependency'::regclass,
     'memory.knowledge_revision'::regclass,
-    'graph.saved_graph'::regclass,
-    'graph.saved_reference'::regclass,
     'search.document'::regclass,
     'search.embedding'::regclass,
     'ops.outbox_event'::regclass,
