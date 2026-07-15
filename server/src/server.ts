@@ -23,6 +23,10 @@ async function buildProductionApp() {
     query_timeout: 20_000,
   });
 
+  pool.on("error", (err) => {
+    console.error("Unexpected error on idle pg client", err);
+  });
+
   const cipher = new ApplicationCipher(config.production.encryption);
   const atlas = new PostgresAtlasRepository({ pool, cipher });
   const models = new ProviderModelGateway({
