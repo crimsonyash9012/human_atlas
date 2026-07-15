@@ -264,7 +264,11 @@ export class DemoWorkflowEngine implements DurableWorkflowEngine {
       const aiText = extractFirstMeaningfulString(aiOutput);
       if (aiText) {
         proposal.proposition = aiText;
-        proposal.label = truncate(aiText, 80);
+        // Question expansions keep the user's question as the node title;
+        // the model answer belongs in the proposition/description body.
+        if (input.expansion_type !== "question") {
+          proposal.label = truncate(aiText, 80);
+        }
       }
     }
     const evidence = target.provenance.evidence[0]?.excerpt;

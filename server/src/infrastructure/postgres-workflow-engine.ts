@@ -182,11 +182,12 @@ export class PostgresWorkflowEngine implements DurableWorkflowEngine {
     question: string,
   ): AtlasNode {
     const evidence = target.provenance.evidence[0]?.excerpt;
+    const title = truncate(question.trim(), 80);
     return {
       id,
       graph_id: input.graph_id,
       node_type: "belief",
-      label: truncate(answer, 80),
+      label: title,
       description: answer,
       epistemic_payload: {
         subject_ref: null,
