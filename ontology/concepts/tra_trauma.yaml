@@ -1,0 +1,330 @@
+ontology:
+  version: "1.0.0"
+  domain: "tra_trauma"
+concepts:
+  - id: "tra_trauma"
+    label: "Trauma"
+    domain: "tra_trauma"
+    definition: "Potential psychological and physiological effects of experiencing or witnessing events that overwhelm coping or threaten safety."
+    aliases: []
+    parent_concepts: []
+    child_concepts: ["tra_exposure", "tra_responses", "tra_meaning", "tra_recovery"]
+    related_concepts: ["mem_memory", "emo_emotions", "att_attachment"]
+    real_world_examples: ["After a serious accident, reminders trigger intense distress."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Trauma from one decontextualized behavior."]
+    common_misconceptions: ["Trauma is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_exposure"
+    label: "Traumatic exposure and context"
+    domain: "tra_trauma"
+    definition: "Event and contextual features relevant to traumatic stress."
+    aliases: []
+    parent_concepts: ["tra_trauma"]
+    child_concepts: ["tra_acute_threat", "tra_chronic_threat", "tra_betrayal_trauma", "tra_complex_trauma", "tra_secondary_trauma"]
+    related_concepts: ["tra_responses", "tra_meaning", "tra_recovery"]
+    real_world_examples: ["Threat, betrayal, and aftermath affect response."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Traumatic exposure and context from one decontextualized behavior."]
+    common_misconceptions: ["Traumatic exposure and context is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_acute_threat"
+    label: "Acute threat"
+    domain: "tra_trauma"
+    definition: "Immediate perceived danger to life or safety."
+    aliases: []
+    parent_concepts: ["tra_exposure"]
+    child_concepts: []
+    related_concepts: ["tra_chronic_threat", "tra_betrayal_trauma", "tra_complex_trauma"]
+    real_world_examples: ["A collision produces survival responses."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Acute threat from one decontextualized behavior."]
+    common_misconceptions: ["Acute threat is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_chronic_threat"
+    label: "Chronic threat"
+    domain: "tra_trauma"
+    definition: "Repeated or sustained exposure to danger or coercion."
+    aliases: []
+    parent_concepts: ["tra_exposure"]
+    child_concepts: []
+    related_concepts: ["tra_acute_threat", "tra_betrayal_trauma", "tra_complex_trauma"]
+    real_world_examples: ["Ongoing violence keeps threat systems active."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Chronic threat from one decontextualized behavior."]
+    common_misconceptions: ["Chronic threat is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_betrayal_trauma"
+    label: "Betrayal trauma"
+    domain: "tra_trauma"
+    definition: "Traumatic harm involving a trusted or depended-upon person."
+    aliases: []
+    parent_concepts: ["tra_exposure"]
+    child_concepts: []
+    related_concepts: ["tra_acute_threat", "tra_chronic_threat", "tra_complex_trauma"]
+    real_world_examples: ["A caregiver seriously violates safety."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Betrayal trauma from one decontextualized behavior."]
+    common_misconceptions: ["Betrayal trauma is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_complex_trauma"
+    label: "Complex trauma"
+    domain: "tra_trauma"
+    definition: "Effects associated with repeated interpersonal trauma under constrained escape."
+    aliases: []
+    parent_concepts: ["tra_exposure"]
+    child_concepts: []
+    related_concepts: ["tra_acute_threat", "tra_chronic_threat", "tra_betrayal_trauma"]
+    real_world_examples: ["Long-term captivity affects trust and regulation."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Complex trauma from one decontextualized behavior."]
+    common_misconceptions: ["Complex trauma is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_secondary_trauma"
+    label: "Secondary traumatic stress"
+    domain: "tra_trauma"
+    definition: "Trauma-like distress from repeated exposure to others' trauma."
+    aliases: []
+    parent_concepts: ["tra_exposure"]
+    child_concepts: []
+    related_concepts: ["tra_acute_threat", "tra_chronic_threat", "tra_betrayal_trauma"]
+    real_world_examples: ["A responder develops intrusive case images."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Secondary traumatic stress from one decontextualized behavior."]
+    common_misconceptions: ["Secondary traumatic stress is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_responses"
+    label: "Traumatic stress responses"
+    domain: "tra_trauma"
+    definition: "Common response domains after overwhelming events."
+    aliases: []
+    parent_concepts: ["tra_trauma"]
+    child_concepts: ["tra_intrusion", "tra_avoidance_tra", "tra_hyperarousal", "tra_dissociation", "tra_emotional_numbing"]
+    related_concepts: ["tra_exposure", "tra_meaning", "tra_recovery"]
+    real_world_examples: ["Reminders evoke arousal, avoidance, or intrusion."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Traumatic stress responses from one decontextualized behavior."]
+    common_misconceptions: ["Traumatic stress responses is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_intrusion"
+    label: "Intrusive re-experiencing"
+    domain: "tra_trauma"
+    definition: "Unwanted memories, images, dreams, or sensations linked to an event."
+    aliases: []
+    parent_concepts: ["tra_responses"]
+    child_concepts: []
+    related_concepts: ["tra_avoidance_tra", "tra_hyperarousal", "tra_dissociation"]
+    real_world_examples: ["A sound triggers accident fragments."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Intrusive re-experiencing from one decontextualized behavior."]
+    common_misconceptions: ["Intrusive re-experiencing is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_avoidance_tra"
+    label: "Trauma-related avoidance"
+    domain: "tra_trauma"
+    definition: "Avoidance of associated reminders, thoughts, or situations."
+    aliases: []
+    parent_concepts: ["tra_responses"]
+    child_concepts: []
+    related_concepts: ["tra_intrusion", "tra_hyperarousal", "tra_dissociation"]
+    real_world_examples: ["Someone avoids the crash location."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Trauma-related avoidance from one decontextualized behavior."]
+    common_misconceptions: ["Trauma-related avoidance is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_hyperarousal"
+    label: "Hyperarousal"
+    domain: "tra_trauma"
+    definition: "Persistent heightened activation and threat readiness."
+    aliases: []
+    parent_concepts: ["tra_responses"]
+    child_concepts: []
+    related_concepts: ["tra_intrusion", "tra_avoidance_tra", "tra_dissociation"]
+    real_world_examples: ["Small noises trigger exaggerated startle."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Hyperarousal from one decontextualized behavior."]
+    common_misconceptions: ["Hyperarousal is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_dissociation"
+    label: "Dissociation"
+    domain: "tra_trauma"
+    definition: "Disruption in integration of awareness, memory, identity, emotion, or perception."
+    aliases: []
+    parent_concepts: ["tra_responses"]
+    child_concepts: []
+    related_concepts: ["tra_intrusion", "tra_avoidance_tra", "tra_hyperarousal"]
+    real_world_examples: ["A person feels unreal under overwhelming stress."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Dissociation from one decontextualized behavior."]
+    common_misconceptions: ["Dissociation is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_emotional_numbing"
+    label: "Emotional numbing"
+    domain: "tra_trauma"
+    definition: "Reduced access to or expression of emotion after overwhelming stress."
+    aliases: []
+    parent_concepts: ["tra_responses"]
+    child_concepts: []
+    related_concepts: ["tra_intrusion", "tra_avoidance_tra", "tra_hyperarousal"]
+    real_world_examples: ["Someone feels detached from meaningful activities."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Emotional numbing from one decontextualized behavior."]
+    common_misconceptions: ["Emotional numbing is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_meaning"
+    label: "Trauma, memory, and meaning"
+    domain: "tra_trauma"
+    definition: "Ways traumatic experience can affect memory and interpretation."
+    aliases: []
+    parent_concepts: ["tra_trauma"]
+    child_concepts: ["tra_traumatic_memory", "tra_trigger", "tra_negative_self_belief", "tra_survivor_guilt", "tra_moral_injury"]
+    related_concepts: ["tra_exposure", "tra_responses", "tra_recovery"]
+    real_world_examples: ["Memory may be fragmented or cue-dependent."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Trauma, memory, and meaning from one decontextualized behavior."]
+    common_misconceptions: ["Trauma, memory, and meaning is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_traumatic_memory"
+    label: "Traumatic memory"
+    domain: "tra_trauma"
+    definition: "Memory of trauma that may be vivid, fragmented, sensory, or hard to contextualize."
+    aliases: []
+    parent_concepts: ["tra_meaning"]
+    child_concepts: []
+    related_concepts: ["tra_trigger", "tra_negative_self_belief", "tra_survivor_guilt"]
+    real_world_examples: ["A smell evokes a fragment without narrative context."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Traumatic memory from one decontextualized behavior."]
+    common_misconceptions: ["Traumatic memory is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_trigger"
+    label: "Trauma trigger"
+    domain: "tra_trauma"
+    definition: "Cue associated with danger that evokes learned threat response."
+    aliases: []
+    parent_concepts: ["tra_meaning"]
+    child_concepts: []
+    related_concepts: ["tra_traumatic_memory", "tra_negative_self_belief", "tra_survivor_guilt"]
+    real_world_examples: ["A slammed door prompts alarm."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Trauma trigger from one decontextualized behavior."]
+    common_misconceptions: ["Trauma trigger is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_negative_self_belief"
+    label: "Trauma-related negative belief"
+    domain: "tra_trauma"
+    definition: "Broad negative belief linked to traumatic meaning."
+    aliases: []
+    parent_concepts: ["tra_meaning"]
+    child_concepts: []
+    related_concepts: ["tra_traumatic_memory", "tra_trigger", "tra_survivor_guilt"]
+    real_world_examples: ["Repeated threat supports “I am never safe.”"]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Trauma-related negative belief from one decontextualized behavior."]
+    common_misconceptions: ["Trauma-related negative belief is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_survivor_guilt"
+    label: "Survivor guilt"
+    domain: "tra_trauma"
+    definition: "Guilt related to surviving or faring better than others."
+    aliases: []
+    parent_concepts: ["tra_meaning"]
+    child_concepts: []
+    related_concepts: ["tra_traumatic_memory", "tra_trigger", "tra_negative_self_belief"]
+    real_world_examples: ["A survivor feels undeserving."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Survivor guilt from one decontextualized behavior."]
+    common_misconceptions: ["Survivor guilt is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_moral_injury"
+    label: "Moral injury"
+    domain: "tra_trauma"
+    definition: "Distress after acts, failures, or betrayals violating moral expectations."
+    aliases: []
+    parent_concepts: ["tra_meaning"]
+    child_concepts: []
+    related_concepts: ["tra_traumatic_memory", "tra_trigger", "tra_negative_self_belief"]
+    real_world_examples: ["A worker struggles after being unable to prevent harm."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Moral injury from one decontextualized behavior."]
+    common_misconceptions: ["Moral injury is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_recovery"
+    label: "Recovery and adaptation"
+    domain: "tra_trauma"
+    definition: "Processes supporting safety, integration, and restored functioning."
+    aliases: []
+    parent_concepts: ["tra_trauma"]
+    child_concepts: ["tra_posttraumatic_growth", "tra_resilience_tra", "tra_grounding", "tra_window_of_tolerance", "tra_trauma_informed_care"]
+    related_concepts: ["tra_exposure", "tra_responses", "tra_meaning"]
+    real_world_examples: ["Support and care help restore agency."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Recovery and adaptation from one decontextualized behavior."]
+    common_misconceptions: ["Recovery and adaptation is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_posttraumatic_growth"
+    label: "Posttraumatic growth"
+    domain: "tra_trauma"
+    definition: "Reported positive change through struggle with adversity, not a required outcome."
+    aliases: []
+    parent_concepts: ["tra_recovery"]
+    child_concepts: []
+    related_concepts: ["tra_resilience_tra", "tra_grounding", "tra_window_of_tolerance"]
+    real_world_examples: ["A survivor develops changed priorities."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Posttraumatic growth from one decontextualized behavior."]
+    common_misconceptions: ["Posttraumatic growth is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_resilience_tra"
+    label: "Trauma resilience"
+    domain: "tra_trauma"
+    definition: "Adaptive functioning despite traumatic exposure."
+    aliases: []
+    parent_concepts: ["tra_recovery"]
+    child_concepts: []
+    related_concepts: ["tra_posttraumatic_growth", "tra_grounding", "tra_window_of_tolerance"]
+    real_world_examples: ["Support helps recovery without persistent disorder."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Trauma resilience from one decontextualized behavior."]
+    common_misconceptions: ["Trauma resilience is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_grounding"
+    label: "Grounding"
+    domain: "tra_trauma"
+    definition: "Orienting attention to present sensory reality during distress."
+    aliases: []
+    parent_concepts: ["tra_recovery"]
+    child_concepts: []
+    related_concepts: ["tra_posttraumatic_growth", "tra_resilience_tra", "tra_window_of_tolerance"]
+    real_world_examples: ["Someone names visible objects and feels their feet."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Grounding from one decontextualized behavior."]
+    common_misconceptions: ["Grounding is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_window_of_tolerance"
+    label: "Window of tolerance"
+    domain: "tra_trauma"
+    definition: "Heuristic arousal range within which reflection remains manageable."
+    aliases: []
+    parent_concepts: ["tra_recovery"]
+    child_concepts: []
+    related_concepts: ["tra_posttraumatic_growth", "tra_resilience_tra", "tra_grounding"]
+    real_world_examples: ["A person pauses before overwhelm."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Window of tolerance from one decontextualized behavior."]
+    common_misconceptions: ["Window of tolerance is not a diagnosis or a complete explanation of a person."]
+  - id: "tra_trauma_informed_care"
+    label: "Trauma-informed care"
+    domain: "tra_trauma"
+    definition: "Approach emphasizing safety, trust, choice, and collaboration."
+    aliases: []
+    parent_concepts: ["tra_recovery"]
+    child_concepts: []
+    related_concepts: ["tra_posttraumatic_growth", "tra_resilience_tra", "tra_grounding"]
+    real_world_examples: ["A service explains procedures and offers options."]
+    book_refs: ["book_tra_1", "book_tra_2"]
+    research_refs: ["res_tra_1", "res_tra_2"]
+    warnings: ["Trauma concepts require clinical caution; narrative alone cannot establish a diagnosis.", "Do not infer Trauma-informed care from one decontextualized behavior."]
+    common_misconceptions: ["Trauma-informed care is not a diagnosis or a complete explanation of a person."]
+

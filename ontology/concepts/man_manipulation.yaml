@@ -1,0 +1,330 @@
+ontology:
+  version: "1.0.0"
+  domain: "man_manipulation"
+concepts:
+  - id: "man_manipulation"
+    label: "Manipulation"
+    domain: "man_manipulation"
+    definition: "Influence that covertly, deceptively, coercively, or exploitatively undermines informed and voluntary agency."
+    aliases: []
+    parent_concepts: []
+    child_concepts: ["man_coercion_control", "man_deception_reality", "man_emotional_pressure", "man_interaction_patterns"]
+    related_concepts: ["psu_persuasion", "com_communication", "rel_relationships"]
+    real_world_examples: ["A person hides essential information while pressuring agreement."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Manipulation from one decontextualized behavior."]
+    common_misconceptions: ["Manipulation is not a diagnosis or a complete explanation of a person."]
+  - id: "man_coercion_control"
+    label: "Coercion and control"
+    domain: "man_manipulation"
+    definition: "Influence using threats, constraints, surveillance, or dependency."
+    aliases: []
+    parent_concepts: ["man_manipulation"]
+    child_concepts: ["man_coercion", "man_coercive_control", "man_intimidation", "man_isolation_tactic", "man_resource_control"]
+    related_concepts: ["man_deception_reality", "man_emotional_pressure", "man_interaction_patterns"]
+    real_world_examples: ["A partner controls access to money and transport."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Coercion and control from one decontextualized behavior."]
+    common_misconceptions: ["Coercion and control is not a diagnosis or a complete explanation of a person."]
+  - id: "man_coercion"
+    label: "Coercion"
+    domain: "man_manipulation"
+    definition: "Pressure through threat of harm, penalty, or deprivation."
+    aliases: []
+    parent_concepts: ["man_coercion_control"]
+    child_concepts: []
+    related_concepts: ["man_coercive_control", "man_intimidation", "man_isolation_tactic"]
+    real_world_examples: ["A worker is threatened for refusing an improper request."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Coercion from one decontextualized behavior."]
+    common_misconceptions: ["Coercion is not a diagnosis or a complete explanation of a person."]
+  - id: "man_coercive_control"
+    label: "Coercive control"
+    domain: "man_manipulation"
+    definition: "Ongoing domination using isolation, monitoring, intimidation, and resource control."
+    aliases: []
+    parent_concepts: ["man_coercion_control"]
+    child_concepts: []
+    related_concepts: ["man_coercion", "man_intimidation", "man_isolation_tactic"]
+    real_world_examples: ["A partner dictates contacts, movement, and finances."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Coercive control from one decontextualized behavior."]
+    common_misconceptions: ["Coercive control is not a diagnosis or a complete explanation of a person."]
+  - id: "man_intimidation"
+    label: "Intimidation"
+    domain: "man_manipulation"
+    definition: "Fear-inducing conduct used to influence behavior."
+    aliases: []
+    parent_concepts: ["man_coercion_control"]
+    child_concepts: []
+    related_concepts: ["man_coercion", "man_coercive_control", "man_isolation_tactic"]
+    real_world_examples: ["Someone damages property to compel compliance."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Intimidation from one decontextualized behavior."]
+    common_misconceptions: ["Intimidation is not a diagnosis or a complete explanation of a person."]
+  - id: "man_isolation_tactic"
+    label: "Isolation tactic"
+    domain: "man_manipulation"
+    definition: "Reducing access to support or alternative information to increase control."
+    aliases: []
+    parent_concepts: ["man_coercion_control"]
+    child_concepts: []
+    related_concepts: ["man_coercion", "man_coercive_control", "man_intimidation"]
+    real_world_examples: ["A partner discourages all contact with friends."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Isolation tactic from one decontextualized behavior."]
+    common_misconceptions: ["Isolation tactic is not a diagnosis or a complete explanation of a person."]
+  - id: "man_resource_control"
+    label: "Resource control"
+    domain: "man_manipulation"
+    definition: "Controlling money, housing, information, or necessities as leverage."
+    aliases: []
+    parent_concepts: ["man_coercion_control"]
+    child_concepts: []
+    related_concepts: ["man_coercion", "man_coercive_control", "man_intimidation"]
+    real_world_examples: ["Shared funds are withheld to force agreement."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Resource control from one decontextualized behavior."]
+    common_misconceptions: ["Resource control is not a diagnosis or a complete explanation of a person."]
+  - id: "man_deception_reality"
+    label: "Deception and reality distortion"
+    domain: "man_manipulation"
+    definition: "Influence through falsehood, concealment, or destabilizing confidence in perception."
+    aliases: []
+    parent_concepts: ["man_manipulation"]
+    child_concepts: ["man_deception", "man_strategic_omission", "man_gaslighting", "man_plausible_deniability", "man_information_control"]
+    related_concepts: ["man_coercion_control", "man_emotional_pressure", "man_interaction_patterns"]
+    real_world_examples: ["Key facts are hidden until after commitment."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Deception and reality distortion from one decontextualized behavior."]
+    common_misconceptions: ["Deception and reality distortion is not a diagnosis or a complete explanation of a person."]
+  - id: "man_deception"
+    label: "Deception"
+    domain: "man_manipulation"
+    definition: "Intentional creation or maintenance of a false belief."
+    aliases: []
+    parent_concepts: ["man_deception_reality"]
+    child_concepts: []
+    related_concepts: ["man_strategic_omission", "man_gaslighting", "man_plausible_deniability"]
+    real_world_examples: ["A seller knowingly lies about a defect."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Deception from one decontextualized behavior."]
+    common_misconceptions: ["Deception is not a diagnosis or a complete explanation of a person."]
+  - id: "man_strategic_omission"
+    label: "Strategic omission"
+    domain: "man_manipulation"
+    definition: "Withholding material information needed for informed choice."
+    aliases: []
+    parent_concepts: ["man_deception_reality"]
+    child_concepts: []
+    related_concepts: ["man_deception", "man_gaslighting", "man_plausible_deniability"]
+    real_world_examples: ["A recruiter hides a major job condition."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Strategic omission from one decontextualized behavior."]
+    common_misconceptions: ["Strategic omission is not a diagnosis or a complete explanation of a person."]
+  - id: "man_gaslighting"
+    label: "Gaslighting"
+    domain: "man_manipulation"
+    definition: "Patterned manipulation causing someone to doubt memory, perception, or judgment."
+    aliases: []
+    parent_concepts: ["man_deception_reality"]
+    child_concepts: []
+    related_concepts: ["man_deception", "man_strategic_omission", "man_plausible_deniability"]
+    real_world_examples: ["Documented conversations are repeatedly denied to destabilize someone."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Gaslighting from one decontextualized behavior."]
+    common_misconceptions: ["Gaslighting is not a diagnosis or a complete explanation of a person."]
+  - id: "man_plausible_deniability"
+    label: "Plausible deniability"
+    domain: "man_manipulation"
+    definition: "Structuring conduct so responsibility can be denied despite suggestive involvement."
+    aliases: []
+    parent_concepts: ["man_deception_reality"]
+    child_concepts: []
+    related_concepts: ["man_deception", "man_strategic_omission", "man_gaslighting"]
+    real_world_examples: ["Instructions stay deliberately ambiguous to evade accountability."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Plausible deniability from one decontextualized behavior."]
+    common_misconceptions: ["Plausible deniability is not a diagnosis or a complete explanation of a person."]
+  - id: "man_information_control"
+    label: "Information control"
+    domain: "man_manipulation"
+    definition: "Restricting, filtering, or flooding information to shape choice."
+    aliases: []
+    parent_concepts: ["man_deception_reality"]
+    child_concepts: []
+    related_concepts: ["man_deception", "man_strategic_omission", "man_gaslighting"]
+    real_world_examples: ["Only favorable evidence is permitted in a closed group."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Information control from one decontextualized behavior."]
+    common_misconceptions: ["Information control is not a diagnosis or a complete explanation of a person."]
+  - id: "man_emotional_pressure"
+    label: "Emotional pressure tactics"
+    domain: "man_manipulation"
+    definition: "Influence exploiting guilt, fear, affection, obligation, or instability."
+    aliases: []
+    parent_concepts: ["man_manipulation"]
+    child_concepts: ["man_guilt_tripping", "man_love_bombing", "man_silent_treatment", "man_emotional_blackmail", "man_intermittent_reinforcement"]
+    related_concepts: ["man_coercion_control", "man_deception_reality", "man_interaction_patterns"]
+    real_world_examples: ["Affection is made conditional on compliance."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Emotional pressure tactics from one decontextualized behavior."]
+    common_misconceptions: ["Emotional pressure tactics is not a diagnosis or a complete explanation of a person."]
+  - id: "man_guilt_tripping"
+    label: "Guilt induction"
+    domain: "man_manipulation"
+    definition: "Using disproportionate guilt or obligation to pressure compliance."
+    aliases: []
+    parent_concepts: ["man_emotional_pressure"]
+    child_concepts: []
+    related_concepts: ["man_love_bombing", "man_silent_treatment", "man_emotional_blackmail"]
+    real_world_examples: ["“If you cared, you would cancel your plans.”"]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Guilt induction from one decontextualized behavior."]
+    common_misconceptions: ["Guilt induction is not a diagnosis or a complete explanation of a person."]
+  - id: "man_love_bombing"
+    label: "Love bombing"
+    domain: "man_manipulation"
+    definition: "Intense attention used in some contexts to accelerate attachment and influence; intensity alone is not proof."
+    aliases: []
+    parent_concepts: ["man_emotional_pressure"]
+    child_concepts: []
+    related_concepts: ["man_guilt_tripping", "man_silent_treatment", "man_emotional_blackmail"]
+    real_world_examples: ["Lavish affection is followed by demands for rapid commitment."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Love bombing from one decontextualized behavior."]
+    common_misconceptions: ["Love bombing is not a diagnosis or a complete explanation of a person."]
+  - id: "man_silent_treatment"
+    label: "Silent treatment as control"
+    domain: "man_manipulation"
+    definition: "Deliberate withdrawal of communication used to punish or compel."
+    aliases: []
+    parent_concepts: ["man_emotional_pressure"]
+    child_concepts: []
+    related_concepts: ["man_guilt_tripping", "man_love_bombing", "man_emotional_blackmail"]
+    real_world_examples: ["Contact is withheld until the other person gives in."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Silent treatment as control from one decontextualized behavior."]
+    common_misconceptions: ["Silent treatment as control is not a diagnosis or a complete explanation of a person."]
+  - id: "man_emotional_blackmail"
+    label: "Emotional blackmail"
+    domain: "man_manipulation"
+    definition: "Pressure using fear, obligation, or guilt tied to threatened consequences."
+    aliases: []
+    parent_concepts: ["man_emotional_pressure"]
+    child_concepts: []
+    related_concepts: ["man_guilt_tripping", "man_love_bombing", "man_silent_treatment"]
+    real_world_examples: ["A threat of self-punishment is used to force compliance."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Emotional blackmail from one decontextualized behavior."]
+    common_misconceptions: ["Emotional blackmail is not a diagnosis or a complete explanation of a person."]
+  - id: "man_intermittent_reinforcement"
+    label: "Intermittent reinforcement in control"
+    domain: "man_manipulation"
+    definition: "Unpredictable alternation of reward and withdrawal that can sustain pursuit."
+    aliases: []
+    parent_concepts: ["man_emotional_pressure"]
+    child_concepts: []
+    related_concepts: ["man_guilt_tripping", "man_love_bombing", "man_silent_treatment"]
+    real_world_examples: ["Warmth appears unpredictably after rejection."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Intermittent reinforcement in control from one decontextualized behavior."]
+    common_misconceptions: ["Intermittent reinforcement in control is not a diagnosis or a complete explanation of a person."]
+  - id: "man_interaction_patterns"
+    label: "Manipulative interaction patterns"
+    domain: "man_manipulation"
+    definition: "Recurring tactics that obstruct informed agency or accountability."
+    aliases: []
+    parent_concepts: ["man_manipulation"]
+    child_concepts: ["man_darvo", "man_triangulation", "man_moving_goalposts", "man_double_bind", "man_bait_and_switch"]
+    related_concepts: ["man_coercion_control", "man_deception_reality", "man_emotional_pressure"]
+    real_world_examples: ["The topic shifts from conduct to attacking the questioner."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Manipulative interaction patterns from one decontextualized behavior."]
+    common_misconceptions: ["Manipulative interaction patterns is not a diagnosis or a complete explanation of a person."]
+  - id: "man_darvo"
+    label: "DARVO"
+    domain: "man_manipulation"
+    definition: "Denying conduct, attacking the challenger, and reversing victim and offender roles."
+    aliases: []
+    parent_concepts: ["man_interaction_patterns"]
+    child_concepts: []
+    related_concepts: ["man_triangulation", "man_moving_goalposts", "man_double_bind"]
+    real_world_examples: ["A person accused of harm portrays the accuser as aggressor."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer DARVO from one decontextualized behavior."]
+    common_misconceptions: ["DARVO is not a diagnosis or a complete explanation of a person."]
+  - id: "man_triangulation"
+    label: "Triangulation"
+    domain: "man_manipulation"
+    definition: "Using a third party or comparison to control a two-person interaction."
+    aliases: []
+    parent_concepts: ["man_interaction_patterns"]
+    child_concepts: []
+    related_concepts: ["man_darvo", "man_moving_goalposts", "man_double_bind"]
+    real_world_examples: ["A manager invokes unnamed colleagues to pressure agreement."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Triangulation from one decontextualized behavior."]
+    common_misconceptions: ["Triangulation is not a diagnosis or a complete explanation of a person."]
+  - id: "man_moving_goalposts"
+    label: "Moving the goalposts"
+    domain: "man_manipulation"
+    definition: "Changing success criteria after they are met."
+    aliases: []
+    parent_concepts: ["man_interaction_patterns"]
+    child_concepts: []
+    related_concepts: ["man_darvo", "man_triangulation", "man_double_bind"]
+    real_world_examples: ["New requirements appear whenever the target is reached."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Moving the goalposts from one decontextualized behavior."]
+    common_misconceptions: ["Moving the goalposts is not a diagnosis or a complete explanation of a person."]
+  - id: "man_double_bind"
+    label: "Double bind"
+    domain: "man_manipulation"
+    definition: "Imposing incompatible demands where any response is penalized."
+    aliases: []
+    parent_concepts: ["man_interaction_patterns"]
+    child_concepts: []
+    related_concepts: ["man_darvo", "man_triangulation", "man_moving_goalposts"]
+    real_world_examples: ["An employee is told to act independently but punished for not asking."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Double bind from one decontextualized behavior."]
+    common_misconceptions: ["Double bind is not a diagnosis or a complete explanation of a person."]
+  - id: "man_bait_and_switch"
+    label: "Bait and switch"
+    domain: "man_manipulation"
+    definition: "Securing engagement with one offer and substituting a worse one."
+    aliases: []
+    parent_concepts: ["man_interaction_patterns"]
+    child_concepts: []
+    related_concepts: ["man_darvo", "man_triangulation", "man_moving_goalposts"]
+    real_world_examples: ["A promised role changes after acceptance."]
+    book_refs: ["book_man_1", "book_man_2"]
+    research_refs: ["res_man_1", "res_man_2"]
+    warnings: ["Use these concepts to protect agency, not teach exploitation or diagnose an alleged manipulator.", "Do not infer Bait and switch from one decontextualized behavior."]
+    common_misconceptions: ["Bait and switch is not a diagnosis or a complete explanation of a person."]
+

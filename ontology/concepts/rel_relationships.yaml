@@ -1,0 +1,330 @@
+ontology:
+  version: "1.0.0"
+  domain: "rel_relationships"
+concepts:
+  - id: "rel_relationships"
+    label: "Relationships"
+    domain: "rel_relationships"
+    definition: "Ongoing patterns of interdependence, connection, exchange, and meaning between people."
+    aliases: []
+    parent_concepts: []
+    child_concepts: ["rel_formation", "rel_maintenance", "rel_conflict", "rel_boundaries_endings"]
+    related_concepts: ["att_attachment", "com_communication", "neg_negotiation"]
+    real_world_examples: ["Two friends coordinate support, boundaries, and expectations."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Relationships from one decontextualized behavior."]
+    common_misconceptions: ["Relationships is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_formation"
+    label: "Relationship formation"
+    domain: "rel_relationships"
+    definition: "Processes that support initial attraction and connection."
+    aliases: []
+    parent_concepts: ["rel_relationships"]
+    child_concepts: ["rel_proximity_effect", "rel_mere_exposure", "rel_similarity_attraction", "rel_self_disclosure", "rel_responsiveness"]
+    related_concepts: ["rel_maintenance", "rel_conflict", "rel_boundaries_endings"]
+    real_world_examples: ["Repeated contact turns acquaintances into friends."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Relationship formation from one decontextualized behavior."]
+    common_misconceptions: ["Relationship formation is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_proximity_effect"
+    label: "Proximity effect"
+    domain: "rel_relationships"
+    definition: "Greater contact opportunity can increase relationship formation."
+    aliases: []
+    parent_concepts: ["rel_formation"]
+    child_concepts: []
+    related_concepts: ["rel_mere_exposure", "rel_similarity_attraction", "rel_self_disclosure"]
+    real_world_examples: ["Neighbors become friends."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Proximity effect from one decontextualized behavior."]
+    common_misconceptions: ["Proximity effect is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_mere_exposure"
+    label: "Mere exposure effect"
+    domain: "rel_relationships"
+    definition: "Repeated exposure can increase liking under many conditions."
+    aliases: []
+    parent_concepts: ["rel_formation"]
+    child_concepts: []
+    related_concepts: ["rel_proximity_effect", "rel_similarity_attraction", "rel_self_disclosure"]
+    real_world_examples: ["A familiar colleague feels more comfortable."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Mere exposure effect from one decontextualized behavior."]
+    common_misconceptions: ["Mere exposure effect is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_similarity_attraction"
+    label: "Similarity-attraction effect"
+    domain: "rel_relationships"
+    definition: "Perceived similarity often supports attraction."
+    aliases: []
+    parent_concepts: ["rel_formation"]
+    child_concepts: []
+    related_concepts: ["rel_proximity_effect", "rel_mere_exposure", "rel_self_disclosure"]
+    real_world_examples: ["Shared values ease early connection."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Similarity-attraction effect from one decontextualized behavior."]
+    common_misconceptions: ["Similarity-attraction effect is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_self_disclosure"
+    label: "Self-disclosure"
+    domain: "rel_relationships"
+    definition: "Sharing personal information with another person."
+    aliases: []
+    parent_concepts: ["rel_formation"]
+    child_concepts: []
+    related_concepts: ["rel_proximity_effect", "rel_mere_exposure", "rel_similarity_attraction"]
+    real_world_examples: ["Friends gradually discuss vulnerabilities."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Self-disclosure from one decontextualized behavior."]
+    common_misconceptions: ["Self-disclosure is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_responsiveness"
+    label: "Perceived partner responsiveness"
+    domain: "rel_relationships"
+    definition: "Feeling understood, validated, and cared for by another."
+    aliases: []
+    parent_concepts: ["rel_formation"]
+    child_concepts: []
+    related_concepts: ["rel_proximity_effect", "rel_mere_exposure", "rel_similarity_attraction"]
+    real_world_examples: ["A partner responds thoughtfully to concern."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Perceived partner responsiveness from one decontextualized behavior."]
+    common_misconceptions: ["Perceived partner responsiveness is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_maintenance"
+    label: "Relationship maintenance"
+    domain: "rel_relationships"
+    definition: "Processes sustaining connection and commitment."
+    aliases: []
+    parent_concepts: ["rel_relationships"]
+    child_concepts: ["rel_commitment", "rel_investment_model", "rel_communal_orientation", "rel_equity", "rel_gratitude_rel"]
+    related_concepts: ["rel_formation", "rel_conflict", "rel_boundaries_endings"]
+    real_world_examples: ["Partners invest and respond to each other's needs."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Relationship maintenance from one decontextualized behavior."]
+    common_misconceptions: ["Relationship maintenance is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_commitment"
+    label: "Relationship commitment"
+    domain: "rel_relationships"
+    definition: "Intention to persist and psychological attachment to a relationship."
+    aliases: []
+    parent_concepts: ["rel_maintenance"]
+    child_concepts: []
+    related_concepts: ["rel_investment_model", "rel_communal_orientation", "rel_equity"]
+    real_world_examples: ["Partners plan around a shared future."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Relationship commitment from one decontextualized behavior."]
+    common_misconceptions: ["Relationship commitment is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_investment_model"
+    label: "Investment model"
+    domain: "rel_relationships"
+    definition: "Commitment shaped by satisfaction, alternatives, and investments."
+    aliases: []
+    parent_concepts: ["rel_maintenance"]
+    child_concepts: []
+    related_concepts: ["rel_commitment", "rel_communal_orientation", "rel_equity"]
+    real_world_examples: ["Shared history raises the cost of leaving."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Investment model from one decontextualized behavior."]
+    common_misconceptions: ["Investment model is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_communal_orientation"
+    label: "Communal orientation"
+    domain: "rel_relationships"
+    definition: "Responsiveness to another's needs without strict immediate repayment."
+    aliases: []
+    parent_concepts: ["rel_maintenance"]
+    child_concepts: []
+    related_concepts: ["rel_commitment", "rel_investment_model", "rel_equity"]
+    real_world_examples: ["A friend helps without keeping score."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Communal orientation from one decontextualized behavior."]
+    common_misconceptions: ["Communal orientation is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_equity"
+    label: "Relationship equity"
+    domain: "rel_relationships"
+    definition: "Perceived fairness of contributions and outcomes."
+    aliases: []
+    parent_concepts: ["rel_maintenance"]
+    child_concepts: []
+    related_concepts: ["rel_commitment", "rel_investment_model", "rel_communal_orientation"]
+    real_world_examples: ["Partners renegotiate unequal chores."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Relationship equity from one decontextualized behavior."]
+    common_misconceptions: ["Relationship equity is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_gratitude_rel"
+    label: "Relational gratitude"
+    domain: "rel_relationships"
+    definition: "Appreciation of another's beneficial, intentional action."
+    aliases: []
+    parent_concepts: ["rel_maintenance"]
+    child_concepts: []
+    related_concepts: ["rel_commitment", "rel_investment_model", "rel_communal_orientation"]
+    real_world_examples: ["Thanks strengthens connection after support."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Relational gratitude from one decontextualized behavior."]
+    common_misconceptions: ["Relational gratitude is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_conflict"
+    label: "Relationship conflict"
+    domain: "rel_relationships"
+    definition: "Disagreement and interaction patterns around incompatible needs or interpretations."
+    aliases: []
+    parent_concepts: ["rel_relationships"]
+    child_concepts: ["rel_conflict_cycle", "rel_demand_withdraw", "rel_criticism_rel", "rel_defensiveness_rel", "rel_repair_attempt"]
+    related_concepts: ["rel_formation", "rel_maintenance", "rel_boundaries_endings"]
+    real_world_examples: ["A recurring issue escalates through criticism and defensiveness."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Relationship conflict from one decontextualized behavior."]
+    common_misconceptions: ["Relationship conflict is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_conflict_cycle"
+    label: "Conflict cycle"
+    domain: "rel_relationships"
+    definition: "Recurring sequence in which each response triggers the next."
+    aliases: []
+    parent_concepts: ["rel_conflict"]
+    child_concepts: []
+    related_concepts: ["rel_demand_withdraw", "rel_criticism_rel", "rel_defensiveness_rel"]
+    real_world_examples: ["Pursuit leads to withdrawal and more pursuit."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Conflict cycle from one decontextualized behavior."]
+    common_misconceptions: ["Conflict cycle is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_demand_withdraw"
+    label: "Demand-withdraw pattern"
+    domain: "rel_relationships"
+    definition: "One person pressures discussion while another avoids or disengages."
+    aliases: []
+    parent_concepts: ["rel_conflict"]
+    child_concepts: []
+    related_concepts: ["rel_conflict_cycle", "rel_criticism_rel", "rel_defensiveness_rel"]
+    real_world_examples: ["Repeated questions meet silence."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Demand-withdraw pattern from one decontextualized behavior."]
+    common_misconceptions: ["Demand-withdraw pattern is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_criticism_rel"
+    label: "Personal criticism"
+    domain: "rel_relationships"
+    definition: "Complaint framed as a broad defect in the person."
+    aliases: []
+    parent_concepts: ["rel_conflict"]
+    child_concepts: []
+    related_concepts: ["rel_conflict_cycle", "rel_demand_withdraw", "rel_defensiveness_rel"]
+    real_world_examples: ["“You are selfish” replaces a specific request."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Personal criticism from one decontextualized behavior."]
+    common_misconceptions: ["Personal criticism is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_defensiveness_rel"
+    label: "Defensiveness"
+    domain: "rel_relationships"
+    definition: "Self-protective response that rejects responsibility or counterattacks."
+    aliases: []
+    parent_concepts: ["rel_conflict"]
+    child_concepts: []
+    related_concepts: ["rel_conflict_cycle", "rel_demand_withdraw", "rel_criticism_rel"]
+    real_world_examples: ["Feedback is answered with blame."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Defensiveness from one decontextualized behavior."]
+    common_misconceptions: ["Defensiveness is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_repair_attempt"
+    label: "Repair attempt"
+    domain: "rel_relationships"
+    definition: "Action intended to de-escalate conflict and restore connection."
+    aliases: []
+    parent_concepts: ["rel_conflict"]
+    child_concepts: []
+    related_concepts: ["rel_conflict_cycle", "rel_demand_withdraw", "rel_criticism_rel"]
+    real_world_examples: ["Humor or apology interrupts escalation."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Repair attempt from one decontextualized behavior."]
+    common_misconceptions: ["Repair attempt is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_boundaries_endings"
+    label: "Boundaries and endings"
+    domain: "rel_relationships"
+    definition: "Processes governing autonomy, limits, rupture, and separation."
+    aliases: []
+    parent_concepts: ["rel_relationships"]
+    child_concepts: ["rel_boundary", "rel_consent_rel", "rel_trust", "rel_betrayal", "rel_relationship_dissolution"]
+    related_concepts: ["rel_formation", "rel_maintenance", "rel_conflict"]
+    real_world_examples: ["A person communicates what contact they can sustain."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Boundaries and endings from one decontextualized behavior."]
+    common_misconceptions: ["Boundaries and endings is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_boundary"
+    label: "Interpersonal boundary"
+    domain: "rel_relationships"
+    definition: "Limit defining acceptable access, responsibility, or behavior."
+    aliases: []
+    parent_concepts: ["rel_boundaries_endings"]
+    child_concepts: []
+    related_concepts: ["rel_consent_rel", "rel_trust", "rel_betrayal"]
+    real_world_examples: ["A person declines late-night work calls."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Interpersonal boundary from one decontextualized behavior."]
+    common_misconceptions: ["Interpersonal boundary is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_consent_rel"
+    label: "Relational consent"
+    domain: "rel_relationships"
+    definition: "Freely given, informed, specific, and revisable agreement."
+    aliases: []
+    parent_concepts: ["rel_boundaries_endings"]
+    child_concepts: []
+    related_concepts: ["rel_boundary", "rel_trust", "rel_betrayal"]
+    real_world_examples: ["Partners check before sharing private information."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Relational consent from one decontextualized behavior."]
+    common_misconceptions: ["Relational consent is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_trust"
+    label: "Trust"
+    domain: "rel_relationships"
+    definition: "Willingness to accept vulnerability based on positive expectations."
+    aliases: []
+    parent_concepts: ["rel_boundaries_endings"]
+    child_concepts: []
+    related_concepts: ["rel_boundary", "rel_consent_rel", "rel_betrayal"]
+    real_world_examples: ["A friend is relied on to keep confidence."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Trust from one decontextualized behavior."]
+    common_misconceptions: ["Trust is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_betrayal"
+    label: "Betrayal"
+    domain: "rel_relationships"
+    definition: "Violation of a significant expectation of loyalty, care, or integrity."
+    aliases: []
+    parent_concepts: ["rel_boundaries_endings"]
+    child_concepts: []
+    related_concepts: ["rel_boundary", "rel_consent_rel", "rel_trust"]
+    real_world_examples: ["Confidential information is disclosed."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Betrayal from one decontextualized behavior."]
+    common_misconceptions: ["Betrayal is not a diagnosis or a complete explanation of a person."]
+  - id: "rel_relationship_dissolution"
+    label: "Relationship dissolution"
+    domain: "rel_relationships"
+    definition: "Process through which a relationship ends or changes form."
+    aliases: []
+    parent_concepts: ["rel_boundaries_endings"]
+    child_concepts: []
+    related_concepts: ["rel_boundary", "rel_consent_rel", "rel_trust"]
+    real_world_examples: ["Partners negotiate separation and future contact."]
+    book_refs: ["book_rel_1", "book_rel_2"]
+    research_refs: ["res_rel_1", "res_rel_2"]
+    warnings: ["Relationship constructs describe interaction patterns, not who is right or whether a relationship should continue.", "Do not infer Relationship dissolution from one decontextualized behavior."]
+    common_misconceptions: ["Relationship dissolution is not a diagnosis or a complete explanation of a person."]
+

@@ -1,0 +1,2283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.humanatlas.ai/ai-services/v1/bundle.schema.json",
+  "title": "Human Atlas AI Service Contracts",
+  "description": "Strongly typed request and response schemas for all Human Atlas AI services.",
+  "$defs": {
+    "ServiceBudget": {
+      "type": "object",
+      "required": [
+        "max_input_tokens",
+        "max_output_tokens",
+        "max_candidates",
+        "deadline_ms"
+      ],
+      "properties": {
+        "max_input_tokens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "max_output_tokens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "max_candidates": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 600000
+        }
+      },
+      "additionalProperties": false
+    },
+    "ServiceContext": {
+      "type": "object",
+      "required": [
+        "request_id",
+        "job_id",
+        "workspace_id",
+        "service_name",
+        "contract_version",
+        "language",
+        "safety_directive",
+        "budget"
+      ],
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "job_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "workspace_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "graph_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "base_graph_version": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "service_name": {
+          "enum": [
+            "story_parser",
+            "emotion_extractor",
+            "relationship_extractor",
+            "psychology_mapper",
+            "knowledge_linker",
+            "graph_builder",
+            "node_expansion",
+            "chat_expansion",
+            "memory_builder",
+            "summarizer"
+          ]
+        },
+        "contract_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "ontology_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$"
+        },
+        "safety_directive": {
+          "enum": [
+            "allow",
+            "allow_with_constraints",
+            "transform",
+            "interrupt_with_resources",
+            "refuse_harmful_operation"
+          ]
+        },
+        "context_manifest_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget": {
+          "$ref": "#/$defs/ServiceBudget"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ServiceWarning": {
+      "type": "object",
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "high"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "affected_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "uniqueItems": true,
+          "maxItems": 100
+        }
+      },
+      "additionalProperties": false
+    },
+    "ServiceFailure": {
+      "type": "object",
+      "required": [
+        "code",
+        "category",
+        "safe_message",
+        "retryable"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "category": {
+          "enum": [
+            "invalid_input",
+            "policy_restricted",
+            "insufficient_evidence",
+            "unsupported_language",
+            "schema_failure",
+            "provider_failure",
+            "timeout",
+            "budget_exceeded",
+            "version_conflict",
+            "internal_error"
+          ]
+        },
+        "safe_message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "retry_after_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "provider_error_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        }
+      },
+      "additionalProperties": false
+    },
+    "ServiceResult": {
+      "type": "object",
+      "required": [
+        "status",
+        "warnings",
+        "lineage"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "success",
+            "partial",
+            "abstained",
+            "failed"
+          ]
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ServiceWarning"
+          },
+          "maxItems": 100
+        },
+        "failure": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ServiceFailure"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lineage": {
+          "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/Generator"
+        }
+      },
+      "additionalProperties": false
+    },
+    "SourceInput": {
+      "type": "object",
+      "required": [
+        "story_id",
+        "revision_id",
+        "text",
+        "language",
+        "offset_encoding",
+        "content_hash"
+      ],
+      "properties": {
+        "story_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "revision_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100000
+        },
+        "language": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 35
+        },
+        "offset_encoding": {
+          "enum": [
+            "unicode_code_point",
+            "utf8_byte"
+          ]
+        },
+        "content_hash": {
+          "type": "string",
+          "pattern": "^[A-Fa-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "SourceSegment": {
+      "type": "object",
+      "required": [
+        "segment_id",
+        "start_offset",
+        "end_offset",
+        "segment_type",
+        "text_hash"
+      ],
+      "properties": {
+        "segment_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "start_offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_offset": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "segment_type": {
+          "enum": [
+            "paragraph",
+            "sentence",
+            "clause",
+            "quotation"
+          ]
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 5000
+        },
+        "text_hash": {
+          "type": "string",
+          "pattern": "^[A-Fa-f0-9]{64}$"
+        },
+        "speaker_ref": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parent_segment_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntityMention": {
+      "type": "object",
+      "required": [
+        "mention_id",
+        "segment_id",
+        "start_offset",
+        "end_offset",
+        "surface_text",
+        "entity_kind",
+        "resolution_state"
+      ],
+      "properties": {
+        "mention_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "segment_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "start_offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_offset": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "surface_text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "entity_kind": {
+          "enum": [
+            "person",
+            "group",
+            "organization",
+            "place",
+            "event",
+            "time",
+            "other"
+          ]
+        },
+        "resolution_state": {
+          "enum": [
+            "new",
+            "resolved",
+            "ambiguous",
+            "unresolved"
+          ]
+        },
+        "resolved_node_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidate_node_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "uniqueItems": true,
+          "maxItems": 20
+        }
+      },
+      "additionalProperties": false
+    },
+    "TemporalMention": {
+      "type": "object",
+      "required": [
+        "mention_id",
+        "segment_id",
+        "surface_text",
+        "temporal"
+      ],
+      "properties": {
+        "mention_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "segment_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "surface_text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "temporal": {
+          "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/Temporal"
+        }
+      },
+      "additionalProperties": false
+    },
+    "DiscourseLink": {
+      "type": "object",
+      "required": [
+        "from_segment_id",
+        "to_segment_id",
+        "relation"
+      ],
+      "properties": {
+        "from_segment_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "to_segment_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "relation": {
+          "enum": [
+            "sequence",
+            "contrast",
+            "cause_attributed",
+            "elaboration",
+            "condition",
+            "quotation",
+            "uncertain"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "ExplicitClaim": {
+      "type": "object",
+      "required": [
+        "claim_id",
+        "claim_type",
+        "subject_ref",
+        "proposition",
+        "polarity",
+        "evidence"
+      ],
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "claim_type": {
+          "enum": [
+            "event",
+            "experience",
+            "emotion",
+            "belief",
+            "need_value",
+            "goal",
+            "behavior",
+            "question",
+            "causal_attribution",
+            "other"
+          ]
+        },
+        "subject_ref": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "proposition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "polarity": {
+          "enum": [
+            "affirmed",
+            "negated",
+            "uncertain"
+          ]
+        },
+        "modality": {
+          "enum": [
+            "observed",
+            "reported",
+            "believed",
+            "desired",
+            "hypothetical",
+            "quoted",
+            "unknown"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/EvidenceReference"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        }
+      },
+      "additionalProperties": false
+    },
+    "Candidate": {
+      "type": "object",
+      "required": [
+        "candidate_id",
+        "evidence",
+        "confidence",
+        "rationale_summary"
+      ],
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/EvidenceReference"
+          },
+          "minItems": 1,
+          "maxItems": 50
+        },
+        "confidence": {
+          "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/Confidence"
+        },
+        "rationale_summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        }
+      },
+      "additionalProperties": false
+    },
+    "StoryParserRequest": {
+      "type": "object",
+      "required": [
+        "context",
+        "source",
+        "options"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/ServiceContext"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceInput"
+        },
+        "options": {
+          "type": "object",
+          "required": [
+            "segment_granularity",
+            "extract_temporal",
+            "extract_speakers",
+            "extract_discourse",
+            "extract_explicit_claims"
+          ],
+          "properties": {
+            "segment_granularity": {
+              "enum": [
+                "sentence",
+                "clause",
+                "hybrid"
+              ]
+            },
+            "extract_temporal": {
+              "type": "boolean"
+            },
+            "extract_speakers": {
+              "type": "boolean"
+            },
+            "extract_discourse": {
+              "type": "boolean"
+            },
+            "extract_explicit_claims": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "StoryParserResponse": {
+      "type": "object",
+      "required": [
+        "context",
+        "result",
+        "segments",
+        "entity_mentions",
+        "temporal_mentions",
+        "discourse_links",
+        "explicit_claims"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/ServiceContext"
+        },
+        "result": {
+          "$ref": "#/$defs/ServiceResult"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceSegment"
+          },
+          "maxItems": 10000
+        },
+        "entity_mentions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EntityMention"
+          },
+          "maxItems": 10000
+        },
+        "temporal_mentions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TemporalMention"
+          },
+          "maxItems": 5000
+        },
+        "discourse_links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DiscourseLink"
+          },
+          "maxItems": 20000
+        },
+        "explicit_claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExplicitClaim"
+          },
+          "maxItems": 5000
+        }
+      },
+      "additionalProperties": false
+    },
+    "EmotionCandidate": {
+      "type": "object",
+      "required": [
+        "candidate",
+        "node_id",
+        "emotion_concept_id",
+        "experiencer_node_id",
+        "explicitness",
+        "valence",
+        "arousal",
+        "intensity",
+        "alternatives"
+      ],
+      "properties": {
+        "candidate": {
+          "$ref": "#/$defs/Candidate"
+        },
+        "node_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "emotion_concept_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "experiencer_node_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "explicitness": {
+          "enum": [
+            "explicit",
+            "implied",
+            "inferred"
+          ]
+        },
+        "valence": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "arousal": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "intensity": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "eliciting_node_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "uniqueItems": true,
+          "maxItems": 50
+        },
+        "regulation_concept_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "uniqueItems": true,
+          "maxItems": 20
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "emotion_concept_id",
+              "reason"
+            ],
+            "properties": {
+              "emotion_concept_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            },
+            "additionalProperties": false
+          },
+          "maxItems": 5
+        }
+      },
+      "additionalProperties": false
+    },
+    "EmotionExtractorRequest": {
+      "type": "object",
+      "required": [
+        "context",
+        "segments",
+        "entity_mentions",
+        "existing_nodes",
+        "correction_constraints"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/ServiceContext"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceSegment"
+          },
+          "minItems": 1,
+          "maxItems": 2000
+        },
+        "entity_mentions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EntityMention"
+          },
+          "maxItems": 2000
+        },
+        "existing_nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/Node"
+          },
+          "maxItems": 500
+        },
+        "correction_constraints": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/Knowledge"
+          },
+          "maxItems": 200
+        }
+      },
+      "additionalProperties": false
+    },
+    "EmotionExtractorResponse": {
+      "type": "object",
+      "required": [
+        "context",
+        "result",
+        "emotion_candidates",
+        "abstained_segment_ids"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/ServiceContext"
+        },
+        "result": {
+          "$ref": "#/$defs/ServiceResult"
+        },
+        "emotion_candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EmotionCandidate"
+          },
+          "maxItems": 500
+        },
+        "abstained_segment_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "PersonCandidate": {
+      "type": "object",
+      "required": [
+        "candidate_id",
+        "canonical_label",
+        "mention_ids",
+        "resolution_state"
+      ],
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "canonical_label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "mention_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "resolution_state": {
+          "enum": [
+            "new",
+            "matched",
+            "ambiguous",
+            "unresolved"
+          ]
+        },
+        "matched_node_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "alternative_node_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "uniqueItems": true,
+          "maxItems": 20
+        }
+      },
+      "additionalProperties": false
+    },
+    "RelationshipCandidate": {
+      "type": "object",
+      "required": [
+        "candidate",
+        "participant_candidate_ids",
+        "relationship_type",
+        "status",
+        "attribution"
+      ],
+      "properties": {
+        "candidate": {
+          "$ref": "#/$defs/Candidate"
+        },
+        "participant_candidate_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "minItems": 2,
+          "maxItems": 20,
+          "uniqueItems": true
+        },
+        "relationship_type": {
+          "enum": [
+            "family",
+            "romantic",
+            "friendship",
+            "work",
+            "caregiving",
+            "community",
+            "professional",
+            "other",
+            "unknown"
+          ]
+        },
+        "custom_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 120
+        },
+        "status": {
+          "enum": [
+            "current",
+            "past",
+            "intermittent",
+            "uncertain",
+            "unknown"
+          ]
+        },
+        "temporal": {
+          "oneOf": [
+            {
+              "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/Temporal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attribution": {
+          "enum": [
+            "user_stated",
+            "ai_extracted",
+            "ai_inferred"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "RelationshipExtractorRequest": {
+      "type": "object",
+      "required": [
+        "context",
+        "segments",
+        "entity_mentions",
+        "existing_person_nodes",
+        "correction_constraints"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/ServiceContext"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceSegment"
+          },
+          "minItems": 1,
+          "maxItems": 2000
+        },
+        "entity_mentions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EntityMention"
+          },
+          "maxItems": 2000
+        },
+        "existing_person_nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/Node"
+          },
+          "maxItems": 1000
+        },
+        "correction_constraints": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/Knowledge"
+          },
+          "maxItems": 200
+        }
+      },
+      "additionalProperties": false
+    },
+    "RelationshipExtractorResponse": {
+      "type": "object",
+      "required": [
+        "context",
+        "result",
+        "person_candidates",
+        "relationship_candidates",
+        "merge_suggestions"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/ServiceContext"
+        },
+        "result": {
+          "$ref": "#/$defs/ServiceResult"
+        },
+        "person_candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PersonCandidate"
+          },
+          "maxItems": 1000
+        },
+        "relationship_candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RelationshipCandidate"
+          },
+          "maxItems": 1000
+        },
+        "merge_suggestions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "candidate_id",
+              "existing_node_id",
+              "confidence",
+              "requires_user_review"
+            ],
+            "properties": {
+              "candidate_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+              },
+              "existing_node_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+              },
+              "confidence": {
+                "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/Confidence"
+              },
+              "requires_user_review": {
+                "const": true
+              }
+            },
+            "additionalProperties": false
+          },
+          "maxItems": 500
+        }
+      },
+      "additionalProperties": false
+    },
+    "OntologyMapping": {
+      "type": "object",
+      "required": [
+        "candidate",
+        "source_ref",
+        "concept_id",
+        "mapping_type"
+      ],
+      "properties": {
+        "candidate": {
+          "$ref": "#/$defs/Candidate"
+        },
+        "source_ref": {
+          "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/ResourceRef"
+        },
+        "concept_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "mapping_type": {
+          "enum": [
+            "exact",
+            "broader",
+            "narrower",
+            "related",
+            "tentative"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "HypothesisCandidate": {
+      "type": "object",
+      "required": [
+        "candidate",
+        "hypothesis_type",
+        "proposition",
+        "scope",
+        "supporting_refs",
+        "alternative_group_id"
+      ],
+      "properties": {
+        "candidate": {
+          "$ref": "#/$defs/Candidate"
+        },
+        "hypothesis_type": {
+          "enum": [
+            "trigger_response",
+            "belief_behavior",
+            "need_goal_tension",
+            "protective_function",
+            "recurring_pattern",
+            "change_over_time",
+            "missing_link"
+          ]
+        },
+        "proposition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "supporting_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/ResourceRef"
+          },
+          "minItems": 1,
+          "maxItems": 50
+        },
+        "alternative_group_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "falsifying_question": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        }
+      },
+      "additionalProperties": false
+    },
+    "ContradictionCandidate": {
+      "type": "object",
+      "required": [
+        "candidate_id",
+        "left_ref",
+        "right_ref",
+        "contradiction_type",
+        "resolution"
+      ],
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "left_ref": {
+          "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/ResourceRef"
+        },
+        "right_ref": {
+          "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/ResourceRef"
+        },
+        "contradiction_type": {
+          "enum": [
+            "logical_conflict",
+            "temporal_change",
+            "context_difference",
+            "perspective_difference",
+            "ambiguity",
+            "evidence_hypothesis_conflict",
+            "user_ai_conflict",
+            "entity_conflict"
+          ]
+        },
+        "resolution": {
+          "enum": [
+            "preserve",
+            "qualify",
+            "split_by_time",
+            "split_by_context",
+            "ask_user",
+            "invalidate_hypothesis"
+          ]
+        },
+        "rationale_summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "additionalProperties": false
+    },
+    "PsychologyMapperRequest": {
+      "type": "object",
+      "required": [
+        "context",
+        "explicit_claims",
+        "emotion_candidates",
+        "relationship_candidates",
+        "graph_context",
+        "allowed_concept_ids"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/ServiceContext"
+        },
+        "explicit_claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExplicitClaim"
+          },
+          "maxItems": 2000
+        },
+        "emotion_candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EmotionCandidate"
+          },
+          "maxItems": 500
+        },
+        "relationship_candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RelationshipCandidate"
+          },
+          "maxItems": 500
+        },
+        "graph_context": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/ResourceRef"
+          },
+          "maxItems": 1000
+        },
+        "allowed_concept_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "maxItems": 5000
+        }
+      },
+      "additionalProperties": false
+    },
+    "PsychologyMapperResponse": {
+      "type": "object",
+      "required": [
+        "context",
+        "result",
+        "ontology_mappings",
+        "hypotheses",
+        "contradictions",
+        "unmapped_claim_ids"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/ServiceContext"
+        },
+        "result": {
+          "$ref": "#/$defs/ServiceResult"
+        },
+        "ontology_mappings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/OntologyMapping"
+          },
+          "maxItems": 2000
+        },
+        "hypotheses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HypothesisCandidate"
+          },
+          "maxItems": 200
+        },
+        "contradictions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ContradictionCandidate"
+          },
+          "maxItems": 500
+        },
+        "unmapped_claim_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "KnowledgeLinkCandidate": {
+      "type": "object",
+      "required": [
+        "candidate",
+        "from_ref",
+        "to_ref",
+        "link_type",
+        "direction"
+      ],
+      "properties": {
+        "candidate": {
+          "$ref": "#/$defs/Candidate"
+        },
+        "from_ref": {
+          "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/ResourceRef"
+        },
+        "to_ref": {
+          "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/ResourceRef"
+        },
+        "link_type": {
+          "enum": [
+            "same_entity",
+            "same_event",
+            "similar_experience",
+            "shared_concept",
+            "supports",
+            "contradicts",
+            "temporal_continuation",
+            "possible_pattern",
+            "ontology_mapping"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "directed",
+            "symmetric"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "KnowledgeLinkerRequest": {
+      "type": "object",
+      "required": [
+        "context",
+        "source_refs",
+        "candidate_target_refs",
+        "allowed_link_types",
+        "cross_graph_authorized"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/ServiceContext"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/ResourceRef"
+          },
+          "minItems": 1,
+          "maxItems": 500
+        },
+        "candidate_target_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/ResourceRef"
+          },
+          "maxItems": 5000
+        },
+        "allowed_link_types": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "same_entity",
+              "same_event",
+              "similar_experience",
+              "shared_concept",
+              "supports",
+              "contradicts",
+              "temporal_continuation",
+              "possible_pattern",
+              "ontology_mapping"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "cross_graph_authorized": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "KnowledgeLinkerResponse": {
+      "type": "object",
+      "required": [
+        "context",
+        "result",
+        "link_candidates",
+        "rejected_candidate_refs"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/ServiceContext"
+        },
+        "result": {
+          "$ref": "#/$defs/ServiceResult"
+        },
+        "link_candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/KnowledgeLinkCandidate"
+          },
+          "maxItems": 1000
+        },
+        "rejected_candidate_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/ResourceRef"
+          },
+          "maxItems": 5000
+        }
+      },
+      "additionalProperties": false
+    },
+    "GraphBuilderRequest": {
+      "type": "object",
+      "required": [
+        "context",
+        "story_parse",
+        "emotion_candidates",
+        "relationship_candidates",
+        "ontology_mappings",
+        "hypotheses",
+        "contradictions",
+        "graph_shape"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/ServiceContext"
+        },
+        "story_parse": {
+          "$ref": "#/$defs/StoryParserResponse"
+        },
+        "emotion_candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EmotionCandidate"
+          },
+          "maxItems": 500
+        },
+        "relationship_candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RelationshipCandidate"
+          },
+          "maxItems": 500
+        },
+        "ontology_mappings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/OntologyMapping"
+          },
+          "maxItems": 2000
+        },
+        "hypotheses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HypothesisCandidate"
+          },
+          "maxItems": 200
+        },
+        "contradictions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ContradictionCandidate"
+          },
+          "maxItems": 500
+        },
+        "graph_shape": {
+          "type": "object",
+          "required": [
+            "max_patch_nodes",
+            "max_patch_edges",
+            "max_visible_nodes"
+          ],
+          "properties": {
+            "max_patch_nodes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "max_patch_edges": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 300
+            },
+            "max_visible_nodes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "GraphBuilderResponse": {
+      "type": "object",
+      "required": [
+        "context",
+        "result",
+        "proposed_patch",
+        "visible_node_ids",
+        "deferred_candidate_ids",
+        "quality_report"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/ServiceContext"
+        },
+        "result": {
+          "$ref": "#/$defs/ServiceResult"
+        },
+        "proposed_patch": {
+          "oneOf": [
+            {
+              "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/GraphPatch"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "visible_node_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "uniqueItems": true,
+          "maxItems": 30
+        },
+        "deferred_candidate_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "uniqueItems": true,
+          "maxItems": 5000
+        },
+        "quality_report": {
+          "type": "object",
+          "required": [
+            "connected",
+            "duplicate_count",
+            "unsupported_count",
+            "review_required_count"
+          ],
+          "properties": {
+            "connected": {
+              "type": "boolean"
+            },
+            "duplicate_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unsupported_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "review_required_count": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "NodeExpansionRequest": {
+      "type": "object",
+      "required": [
+        "context",
+        "target_node",
+        "neighborhood",
+        "evidence",
+        "expansion_type",
+        "correction_constraints"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/ServiceContext"
+        },
+        "target_node": {
+          "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/Node"
+        },
+        "neighborhood": {
+          "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/Graph"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/EvidenceReference"
+          },
+          "maxItems": 200
+        },
+        "expansion_type": {
+          "enum": [
+            "evidence",
+            "detail",
+            "causal",
+            "temporal",
+            "pattern",
+            "contrast",
+            "need_value",
+            "goal_blocker"
+          ]
+        },
+        "user_question": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 5000
+        },
+        "correction_constraints": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/Knowledge"
+          },
+          "maxItems": 500
+        }
+      },
+      "additionalProperties": false
+    },
+    "NodeExpansionResponse": {
+      "type": "object",
+      "required": [
+        "context",
+        "result",
+        "proposed_patch",
+        "orientation",
+        "open_questions",
+        "alternatives"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/ServiceContext"
+        },
+        "result": {
+          "$ref": "#/$defs/ServiceResult"
+        },
+        "proposed_patch": {
+          "oneOf": [
+            {
+              "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/GraphPatch"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "orientation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1200
+        },
+        "open_questions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "maxItems": 5
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HypothesisCandidate"
+          },
+          "maxItems": 20
+        }
+      },
+      "additionalProperties": false
+    },
+    "ChatExpansionRequest": {
+      "type": "object",
+      "required": [
+        "context",
+        "graph_id",
+        "graph_version",
+        "text",
+        "selected_refs"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/ServiceContext"
+        },
+        "graph_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "graph_version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000
+        },
+        "selected_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/ResourceRef"
+          },
+          "maxItems": 100
+        },
+        "prior_question_node_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "ChatExpansionResponse": {
+      "type": "object",
+      "required": [
+        "context",
+        "result",
+        "intent",
+        "normalized_question",
+        "question_node",
+        "delegated_service",
+        "orientation"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/ServiceContext"
+        },
+        "result": {
+          "$ref": "#/$defs/ServiceResult"
+        },
+        "intent": {
+          "enum": [
+            "ask_why",
+            "ask_when",
+            "ask_connection",
+            "correct_graph",
+            "show_evidence",
+            "find_contradiction",
+            "find_missing_context",
+            "add_story_fact",
+            "change_view",
+            "unsupported"
+          ]
+        },
+        "normalized_question": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "question_node": {
+          "oneOf": [
+            {
+              "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/Node"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delegated_service": {
+          "enum": [
+            "node_expansion",
+            "knowledge_linker",
+            "graph_builder",
+            "none"
+          ]
+        },
+        "expansion_request_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "proposed_patch": {
+          "oneOf": [
+            {
+              "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/GraphPatch"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "orientation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1200
+        }
+      },
+      "additionalProperties": false
+    },
+    "MemoryBuilderRequest": {
+      "type": "object",
+      "required": [
+        "context",
+        "committed_patch",
+        "previous_graph_version",
+        "current_graph_version",
+        "affected_nodes",
+        "existing_knowledge"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/ServiceContext"
+        },
+        "committed_patch": {
+          "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/GraphPatch"
+        },
+        "previous_graph_version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "current_graph_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "affected_nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/Node"
+          },
+          "maxItems": 1000
+        },
+        "existing_knowledge": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/Knowledge"
+          },
+          "maxItems": 5000
+        }
+      },
+      "additionalProperties": false
+    },
+    "MemoryBuilderResponse": {
+      "type": "object",
+      "required": [
+        "context",
+        "result",
+        "upsert_knowledge",
+        "invalidate_knowledge_ids",
+        "rejection_constraints",
+        "summary_rebuild_refs"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/ServiceContext"
+        },
+        "result": {
+          "$ref": "#/$defs/ServiceResult"
+        },
+        "upsert_knowledge": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/Knowledge"
+          },
+          "maxItems": 1000
+        },
+        "invalidate_knowledge_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "uniqueItems": true,
+          "maxItems": 5000
+        },
+        "rejection_constraints": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/Knowledge"
+          },
+          "maxItems": 500
+        },
+        "summary_rebuild_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/ResourceRef"
+          },
+          "maxItems": 1000
+        }
+      },
+      "additionalProperties": false
+    },
+    "SummarySource": {
+      "type": "object",
+      "required": [
+        "ref",
+        "text",
+        "review_state",
+        "sensitivity"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/ResourceRef"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "review_state": {
+          "enum": [
+            "accepted",
+            "edited",
+            "user_created"
+          ]
+        },
+        "sensitivity": {
+          "enum": [
+            "standard",
+            "sensitive",
+            "highly_sensitive"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "SummaryClaim": {
+      "type": "object",
+      "required": [
+        "claim_id",
+        "text",
+        "supporting_refs"
+      ],
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "supporting_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/ResourceRef"
+          },
+          "minItems": 1,
+          "maxItems": 50
+        }
+      },
+      "additionalProperties": false
+    },
+    "SummarizerRequest": {
+      "type": "object",
+      "required": [
+        "context",
+        "summary_type",
+        "sources",
+        "constraints"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/ServiceContext"
+        },
+        "summary_type": {
+          "enum": [
+            "graph",
+            "cluster",
+            "timeline",
+            "session",
+            "export",
+            "inspector"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SummarySource"
+          },
+          "minItems": 1,
+          "maxItems": 1000
+        },
+        "constraints": {
+          "type": "object",
+          "required": [
+            "max_characters",
+            "audience",
+            "include_uncertainty",
+            "include_contradictions"
+          ],
+          "properties": {
+            "max_characters": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 50000
+            },
+            "audience": {
+              "enum": [
+                "user",
+                "trusted_person",
+                "professional_preparation",
+                "internal_retrieval"
+              ]
+            },
+            "include_uncertainty": {
+              "type": "boolean"
+            },
+            "include_contradictions": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "SummarizerResponse": {
+      "type": "object",
+      "required": [
+        "context",
+        "result",
+        "summary",
+        "claims",
+        "coverage",
+        "omitted_refs"
+      ],
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/ServiceContext"
+        },
+        "result": {
+          "$ref": "#/$defs/ServiceResult"
+        },
+        "summary": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 50000
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SummaryClaim"
+          },
+          "maxItems": 500
+        },
+        "coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "omitted_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.humanatlas.ai/v1/bundle.schema.json#/$defs/ResourceRef"
+          },
+          "maxItems": 1000
+        },
+        "omission_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
+

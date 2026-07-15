@@ -1,0 +1,83 @@
+bibliography:
+  books:
+    - {id: "book_att_1", citation: "Bowlby, J. (1969/1982). Attachment and Loss, Vol. 1: Attachment."}
+    - {id: "book_att_2", citation: "Cassidy, J., & Shaver, P. R. (Eds.). (2016). Handbook of Attachment, 3rd ed."}
+    - {id: "book_per_1", citation: "John, O. P., Robins, R. W., & Pervin, L. A. (Eds.). (2008). Handbook of Personality: Theory and Research."}
+    - {id: "book_per_2", citation: "McCrae, R. R., & Costa, P. T. (2003). Personality in Adulthood, 2nd ed."}
+    - {id: "book_com_1", citation: "Clark, H. H. (1996). Using Language."}
+    - {id: "book_com_2", citation: "Watzlawick, P., Bavelas, J. B., & Jackson, D. D. (1967). Pragmatics of Human Communication."}
+    - {id: "book_emo_1", citation: "Lewis, M., Haviland-Jones, J. M., & Barrett, L. F. (Eds.). (2010). Handbook of Emotions, 3rd ed."}
+    - {id: "book_emo_2", citation: "Barrett, L. F. (2017). How Emotions Are Made."}
+    - {id: "book_bia_1", citation: "Kahneman, D. (2011). Thinking, Fast and Slow."}
+    - {id: "book_bia_2", citation: "Nisbett, R. E., & Ross, L. (1980). Human Inference."}
+    - {id: "book_def_1", citation: "Vaillant, G. E. (1977). Adaptation to Life."}
+    - {id: "book_def_2", citation: "Cramer, P. (2006). Protecting the Self: Defense Mechanisms in Action."}
+    - {id: "book_bec_1", citation: "Thaler, R. H. (2015). Misbehaving."}
+    - {id: "book_bec_2", citation: "Kahneman, D., & Tversky, A. (Eds.). (2000). Choices, Values, and Frames."}
+    - {id: "book_man_1", citation: "Stark, E. (2007). Coercive Control."}
+    - {id: "book_man_2", citation: "Brehm, S. S., & Brehm, J. W. (1981). Psychological Reactance."}
+    - {id: "book_psu_1", citation: "Cialdini, R. B. (2021). Influence, New and Expanded."}
+    - {id: "book_psu_2", citation: "Petty, R. E., & Cacioppo, J. T. (1986). Communication and Persuasion."}
+    - {id: "book_dec_1", citation: "Hastie, R., & Dawes, R. M. (2010). Rational Choice in an Uncertain World, 2nd ed."}
+    - {id: "book_dec_2", citation: "Klein, G. (1998). Sources of Power."}
+    - {id: "book_mem_1", citation: "Baddeley, A., Eysenck, M. W., & Anderson, M. C. (2020). Memory, 3rd ed."}
+    - {id: "book_mem_2", citation: "Schacter, D. L. (2001). The Seven Sins of Memory."}
+    - {id: "book_tra_1", citation: "Herman, J. L. (1992). Trauma and Recovery."}
+    - {id: "book_tra_2", citation: "Friedman, M. J., Keane, T. M., & Resick, P. A. (Eds.). (2014). Handbook of PTSD, 2nd ed."}
+    - {id: "book_lea_1", citation: "Mazur, J. E. (2017). Learning and Behavior, 8th ed."}
+    - {id: "book_lea_2", citation: "Brown, P. C., Roediger, H. L., & McDaniel, M. A. (2014). Make It Stick."}
+    - {id: "book_rel_1", citation: "Reis, H. T., & Rusbult, C. E. (Eds.). (2004). Close Relationships."}
+    - {id: "book_rel_2", citation: "Gottman, J. M., & Silver, N. (2015). The Seven Principles for Making Marriage Work."}
+    - {id: "book_mot_1", citation: "Deci, E. L., & Ryan, R. M. (1985). Intrinsic Motivation and Self-Determination in Human Behavior."}
+    - {id: "book_mot_2", citation: "Locke, E. A., & Latham, G. P. (1990). A Theory of Goal Setting and Task Performance."}
+    - {id: "book_evo_1", citation: "Buss, D. M. (2019). Evolutionary Psychology, 6th ed."}
+    - {id: "book_evo_2", citation: "Workman, L., & Reader, W. (2021). Evolutionary Psychology, 4th ed."}
+    - {id: "book_soc_1", citation: "Fiske, S. T. (2018). Social Beings, 4th ed."}
+    - {id: "book_soc_2", citation: "Aronson, E. (2011). The Social Animal, 11th ed."}
+    - {id: "book_ldr_1", citation: "Yukl, G., & Gardner, W. L. (2020). Leadership in Organizations, 9th ed."}
+    - {id: "book_ldr_2", citation: "Bass, B. M., & Riggio, R. E. (2006). Transformational Leadership, 2nd ed."}
+    - {id: "book_neg_1", citation: "Fisher, R., Ury, W., & Patton, B. (2011). Getting to Yes, 3rd ed."}
+    - {id: "book_neg_2", citation: "Thompson, L. (2020). The Mind and Heart of the Negotiator, 7th ed."}
+    - {id: "book_mdl_1", citation: "Meadows, D. H. (2008). Thinking in Systems."}
+    - {id: "book_mdl_2", citation: "Johnson-Laird, P. N. (1983). Mental Models."}
+  research:
+    - {id: "res_att_1", citation: "Ainsworth, M. D. S., Blehar, M. C., Waters, E., & Wall, S. (1978). Patterns of Attachment."}
+    - {id: "res_att_2", citation: "Hazan, C., & Shaver, P. (1987). Romantic love conceptualized as an attachment process. Journal of Personality and Social Psychology, 52, 511–524."}
+    - {id: "res_per_1", citation: "Goldberg, L. R. (1990). An alternative description of personality: The Big-Five factor structure. Journal of Personality and Social Psychology, 59, 1216–1229."}
+    - {id: "res_per_2", citation: "Roberts, B. W., Walton, K. E., & Viechtbauer, W. (2006). Patterns of mean-level change in personality traits across the life course. Psychological Bulletin, 132, 1–25."}
+    - {id: "res_com_1", citation: "Grice, H. P. (1975). Logic and conversation. In Syntax and Semantics, Vol. 3."}
+    - {id: "res_com_2", citation: "Burgoon, J. K. (1993). Interpersonal expectations, expectancy violations, and emotional communication. Journal of Language and Social Psychology, 12, 30–48."}
+    - {id: "res_emo_1", citation: "Ekman, P. (1992). An argument for basic emotions. Cognition & Emotion, 6, 169–200."}
+    - {id: "res_emo_2", citation: "Gross, J. J. (1998). The emerging field of emotion regulation. Review of General Psychology, 2, 271–299."}
+    - {id: "res_bia_1", citation: "Tversky, A., & Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. Science, 185, 1124–1131."}
+    - {id: "res_bia_2", citation: "Gigerenzer, G., & Gaissmaier, W. (2011). Heuristic decision making. Annual Review of Psychology, 62, 451–482."}
+    - {id: "res_def_1", citation: "Vaillant, G. E. (1992). Ego mechanisms of defense: A guide for clinicians and researchers."}
+    - {id: "res_def_2", citation: "Perry, J. C. (1990). Defense Mechanism Rating Scales."}
+    - {id: "res_bec_1", citation: "Kahneman, D., & Tversky, A. (1979). Prospect theory. Econometrica, 47, 263–291."}
+    - {id: "res_bec_2", citation: "Thaler, R. (1985). Mental accounting and consumer choice. Marketing Science, 4, 199–214."}
+    - {id: "res_man_1", citation: "Buss, D. M., Gomes, M., Higgins, D. S., & Lauterbach, K. (1987). Tactics of manipulation. Journal of Personality and Social Psychology, 52, 1219–1229."}
+    - {id: "res_man_2", citation: "Kipnis, D., Schmidt, S. M., & Wilkinson, I. (1980). Intraorganizational influence tactics. Journal of Applied Psychology, 65, 440–452."}
+    - {id: "res_psu_1", citation: "Petty, R. E., & Cacioppo, J. T. (1986). The elaboration likelihood model of persuasion. Advances in Experimental Social Psychology, 19, 123–205."}
+    - {id: "res_psu_2", citation: "Chaiken, S. (1980). Heuristic versus systematic information processing and persuasion. Journal of Personality and Social Psychology, 39, 752–766."}
+    - {id: "res_dec_1", citation: "Simon, H. A. (1955). A behavioral model of rational choice. Quarterly Journal of Economics, 69, 99–118."}
+    - {id: "res_dec_2", citation: "Janis, I. L., & Mann, L. (1977). Decision Making: A Psychological Analysis of Conflict, Choice, and Commitment."}
+    - {id: "res_mem_1", citation: "Atkinson, R. C., & Shiffrin, R. M. (1968). Human memory: A proposed system and its control processes."}
+    - {id: "res_mem_2", citation: "Tulving, E. (1972). Episodic and semantic memory. In Organization of Memory."}
+    - {id: "res_tra_1", citation: "Brewin, C. R., Dalgleish, T., & Joseph, S. (1996). A dual representation theory of posttraumatic stress disorder. Psychological Review, 103, 670–686."}
+    - {id: "res_tra_2", citation: "Ehlers, A., & Clark, D. M. (2000). A cognitive model of posttraumatic stress disorder. Behaviour Research and Therapy, 38, 319–345."}
+    - {id: "res_lea_1", citation: "Rescorla, R. A., & Wagner, A. R. (1972). A theory of Pavlovian conditioning."}
+    - {id: "res_lea_2", citation: "Bandura, A. (1977). Self-efficacy: Toward a unifying theory of behavioral change. Psychological Review, 84, 191–215."}
+    - {id: "res_rel_1", citation: "Rusbult, C. E. (1980). Commitment and satisfaction in romantic associations. Journal of Experimental Social Psychology, 16, 172–186."}
+    - {id: "res_rel_2", citation: "Clark, M. S., & Mills, J. (1979). Interpersonal attraction in exchange and communal relationships. Journal of Personality and Social Psychology, 37, 12–24."}
+    - {id: "res_mot_1", citation: "Deci, E. L., & Ryan, R. M. (2000). The what and why of goal pursuits. Psychological Inquiry, 11, 227–268."}
+    - {id: "res_mot_2", citation: "Eccles, J. S., & Wigfield, A. (2002). Motivational beliefs, values, and goals. Annual Review of Psychology, 53, 109–132."}
+    - {id: "res_evo_1", citation: "Tooby, J., & Cosmides, L. (1992). The psychological foundations of culture. In The Adapted Mind."}
+    - {id: "res_evo_2", citation: "Buss, D. M. (1989). Sex differences in human mate preferences. Behavioral and Brain Sciences, 12, 1–49."}
+    - {id: "res_soc_1", citation: "Asch, S. E. (1956). Studies of independence and conformity. Psychological Monographs, 70(9)."}
+    - {id: "res_soc_2", citation: "Tajfel, H., & Turner, J. C. (1979). An integrative theory of intergroup conflict."}
+    - {id: "res_ldr_1", citation: "Judge, T. A., & Piccolo, R. F. (2004). Transformational and transactional leadership: A meta-analytic test. Journal of Applied Psychology, 89, 755–768."}
+    - {id: "res_ldr_2", citation: "Edmondson, A. (1999). Psychological safety and learning behavior in work teams. Administrative Science Quarterly, 44, 350–383."}
+    - {id: "res_neg_1", citation: "Walton, R. E., & McKersie, R. B. (1965). A Behavioral Theory of Labor Negotiations."}
+    - {id: "res_neg_2", citation: "Pruitt, D. G. (1981). Negotiation Behavior."}
+    - {id: "res_mdl_1", citation: "Johnson-Laird, P. N. (1983). Mental Models."}
+    - {id: "res_mdl_2", citation: "Gentner, D. (1983). Structure-mapping: A theoretical framework for analogy. Cognitive Science, 7, 155–170."}

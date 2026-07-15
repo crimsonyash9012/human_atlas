@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.humanatlas.ai/ai-services/v1/memory-builder.response.schema.json",
+  "title": "Human Atlas MemoryBuilder Response",
+  "$ref": "bundle.schema.json#/$defs/MemoryBuilderResponse"
+}
+

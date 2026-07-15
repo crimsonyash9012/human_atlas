@@ -1,0 +1,40 @@
+# Operating-system and editor state
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Dependencies, builds, and test output
+node_modules/
+dist/
+coverage/
+.next/
+.vinext/
+.wrangler/
+out/
+outputs/
+work/
+*.tsbuildinfo
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Local environment and credentials. Commit examples only.
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Local tool caches
+.cache/
+.turbo/
+.eslintcache

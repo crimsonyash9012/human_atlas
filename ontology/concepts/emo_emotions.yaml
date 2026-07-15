@@ -1,0 +1,330 @@
+ontology:
+  version: "1.0.0"
+  domain: "emo_emotions"
+concepts:
+  - id: "emo_emotions"
+    label: "Emotions"
+    domain: "emo_emotions"
+    definition: "Coordinated affective episodes involving appraisal, bodily change, action tendency, expression, and subjective experience."
+    aliases: []
+    parent_concepts: []
+    child_concepts: ["emo_components", "emo_families", "emo_self_social", "emo_regulation"]
+    related_concepts: ["mot_motivation", "att_attachment", "mem_memory"]
+    real_world_examples: ["A perceived threat brings fear, bodily arousal, and an urge to escape."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Emotions from a single decontextualized behavior."]
+    common_misconceptions: ["Emotions is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_components"
+    label: "Emotion components"
+    domain: "emo_emotions"
+    definition: "Processes that jointly constitute an emotional episode."
+    aliases: []
+    parent_concepts: ["emo_emotions"]
+    child_concepts: ["emo_appraisal", "emo_valence", "emo_arousal", "emo_action_tendency", "emo_emotion_expression"]
+    related_concepts: ["emo_families", "emo_self_social", "emo_regulation"]
+    real_world_examples: ["An insult is appraised, felt in the body, and prompts action."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Emotion components from a single decontextualized behavior."]
+    common_misconceptions: ["Emotion components is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_appraisal"
+    label: "Emotion appraisal"
+    domain: "emo_emotions"
+    definition: "Evaluation of an event's meaning for goals, values, and coping."
+    aliases: []
+    parent_concepts: ["emo_components"]
+    child_concepts: []
+    related_concepts: ["emo_valence", "emo_arousal", "emo_action_tendency"]
+    real_world_examples: ["A deadline is appraised as a challenge rather than a threat."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Emotion appraisal from a single decontextualized behavior."]
+    common_misconceptions: ["Emotion appraisal is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_valence"
+    label: "Valence"
+    domain: "emo_emotions"
+    definition: "The pleasant-to-unpleasant quality of an affective state."
+    aliases: []
+    parent_concepts: ["emo_components"]
+    child_concepts: []
+    related_concepts: ["emo_appraisal", "emo_arousal", "emo_action_tendency"]
+    real_world_examples: ["Relief is experienced as positively valenced."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Valence from a single decontextualized behavior."]
+    common_misconceptions: ["Valence is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_arousal"
+    label: "Emotional arousal"
+    domain: "emo_emotions"
+    definition: "Level of activation accompanying an emotional state."
+    aliases: []
+    parent_concepts: ["emo_components"]
+    child_concepts: []
+    related_concepts: ["emo_appraisal", "emo_valence", "emo_action_tendency"]
+    real_world_examples: ["Panic involves high activation; calm involves low activation."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Emotional arousal from a single decontextualized behavior."]
+    common_misconceptions: ["Emotional arousal is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_action_tendency"
+    label: "Action tendency"
+    domain: "emo_emotions"
+    definition: "Readiness for characteristic action associated with emotion."
+    aliases: []
+    parent_concepts: ["emo_components"]
+    child_concepts: []
+    related_concepts: ["emo_appraisal", "emo_valence", "emo_arousal"]
+    real_world_examples: ["Anger can prepare approach or confrontation."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Action tendency from a single decontextualized behavior."]
+    common_misconceptions: ["Action tendency is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_emotion_expression"
+    label: "Emotion expression"
+    domain: "emo_emotions"
+    definition: "Observable behavior through which emotion may be communicated."
+    aliases: []
+    parent_concepts: ["emo_components"]
+    child_concepts: []
+    related_concepts: ["emo_appraisal", "emo_valence", "emo_arousal"]
+    real_world_examples: ["Tears, posture, and voice convey sadness, though not perfectly."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Emotion expression from a single decontextualized behavior."]
+    common_misconceptions: ["Emotion expression is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_families"
+    label: "Emotion families"
+    domain: "emo_emotions"
+    definition: "Commonly distinguished emotion categories with context-dependent forms."
+    aliases: []
+    parent_concepts: ["emo_emotions"]
+    child_concepts: ["emo_fear", "emo_anger", "emo_sadness", "emo_joy", "emo_disgust"]
+    related_concepts: ["emo_components", "emo_self_social", "emo_regulation"]
+    real_world_examples: ["Different events evoke fear, anger, or grief."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Emotion families from a single decontextualized behavior."]
+    common_misconceptions: ["Emotion families is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_fear"
+    label: "Fear"
+    domain: "emo_emotions"
+    definition: "Emotion organized around perceived threat and protective action."
+    aliases: []
+    parent_concepts: ["emo_families"]
+    child_concepts: []
+    related_concepts: ["emo_anger", "emo_sadness", "emo_joy"]
+    real_world_examples: ["A near collision produces alarm and rapid withdrawal."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Fear from a single decontextualized behavior."]
+    common_misconceptions: ["Fear is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_anger"
+    label: "Anger"
+    domain: "emo_emotions"
+    definition: "Emotion associated with perceived obstruction, offense, or injustice."
+    aliases: []
+    parent_concepts: ["emo_families"]
+    child_concepts: []
+    related_concepts: ["emo_fear", "emo_sadness", "emo_joy"]
+    real_world_examples: ["An unfair accusation produces heat and an urge to protest."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Anger from a single decontextualized behavior."]
+    common_misconceptions: ["Anger is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_sadness"
+    label: "Sadness"
+    domain: "emo_emotions"
+    definition: "Emotion associated with loss, disappointment, or reduced attainment."
+    aliases: []
+    parent_concepts: ["emo_families"]
+    child_concepts: []
+    related_concepts: ["emo_fear", "emo_anger", "emo_joy"]
+    real_world_examples: ["A missed opportunity brings heaviness and withdrawal."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Sadness from a single decontextualized behavior."]
+    common_misconceptions: ["Sadness is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_joy"
+    label: "Joy"
+    domain: "emo_emotions"
+    definition: "Positive emotion associated with desired outcomes, connection, or engagement."
+    aliases: []
+    parent_concepts: ["emo_families"]
+    child_concepts: []
+    related_concepts: ["emo_fear", "emo_anger", "emo_sadness"]
+    real_world_examples: ["Reuniting with a friend produces warmth and energy."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Joy from a single decontextualized behavior."]
+    common_misconceptions: ["Joy is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_disgust"
+    label: "Disgust"
+    domain: "emo_emotions"
+    definition: "Emotion involving rejection of something experienced as contaminating, offensive, or repellent."
+    aliases: []
+    parent_concepts: ["emo_families"]
+    child_concepts: []
+    related_concepts: ["emo_fear", "emo_anger", "emo_sadness"]
+    real_world_examples: ["Spoiled food triggers revulsion and avoidance."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Disgust from a single decontextualized behavior."]
+    common_misconceptions: ["Disgust is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_self_social"
+    label: "Self-conscious and social emotions"
+    domain: "emo_emotions"
+    definition: "Emotions that depend strongly on self-evaluation, norms, or other people's perspectives."
+    aliases: []
+    parent_concepts: ["emo_emotions"]
+    child_concepts: ["emo_guilt", "emo_shame", "emo_embarrassment", "emo_pride", "emo_envy"]
+    related_concepts: ["emo_components", "emo_families", "emo_regulation"]
+    real_world_examples: ["A norm violation evokes guilt or shame."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Self-conscious and social emotions from a single decontextualized behavior."]
+    common_misconceptions: ["Self-conscious and social emotions is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_guilt"
+    label: "Guilt"
+    domain: "emo_emotions"
+    definition: "Negative self-conscious emotion focused on a specific action and possible repair."
+    aliases: []
+    parent_concepts: ["emo_self_social"]
+    child_concepts: []
+    related_concepts: ["emo_shame", "emo_embarrassment", "emo_pride"]
+    real_world_examples: ["Someone apologizes after recognizing they caused harm."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Guilt from a single decontextualized behavior."]
+    common_misconceptions: ["Guilt is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_shame"
+    label: "Shame"
+    domain: "emo_emotions"
+    definition: "Painful self-conscious emotion involving negative evaluation of the broader self or social exposure."
+    aliases: []
+    parent_concepts: ["emo_self_social"]
+    child_concepts: []
+    related_concepts: ["emo_guilt", "emo_embarrassment", "emo_pride"]
+    real_world_examples: ["Public failure produces an urge to hide."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Shame from a single decontextualized behavior."]
+    common_misconceptions: ["Shame is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_embarrassment"
+    label: "Embarrassment"
+    domain: "emo_emotions"
+    definition: "Social discomfort after a minor norm violation or unwanted attention."
+    aliases: []
+    parent_concepts: ["emo_self_social"]
+    child_concepts: []
+    related_concepts: ["emo_guilt", "emo_shame", "emo_pride"]
+    real_world_examples: ["Forgetting a name leads to blushing and an apology."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Embarrassment from a single decontextualized behavior."]
+    common_misconceptions: ["Embarrassment is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_pride"
+    label: "Pride"
+    domain: "emo_emotions"
+    definition: "Positive self-conscious emotion linked to valued achievement or identity."
+    aliases: []
+    parent_concepts: ["emo_self_social"]
+    child_concepts: []
+    related_concepts: ["emo_guilt", "emo_shame", "emo_embarrassment"]
+    real_world_examples: ["Completing difficult work brings satisfaction and upright posture."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Pride from a single decontextualized behavior."]
+    common_misconceptions: ["Pride is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_envy"
+    label: "Envy"
+    domain: "emo_emotions"
+    definition: "Emotion arising from an unfavorable comparison with another's advantage."
+    aliases: []
+    parent_concepts: ["emo_self_social"]
+    child_concepts: []
+    related_concepts: ["emo_guilt", "emo_shame", "emo_embarrassment"]
+    real_world_examples: ["A colleague's promotion highlights one's own unmet goal."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Envy from a single decontextualized behavior."]
+    common_misconceptions: ["Envy is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_regulation"
+    label: "Emotion regulation"
+    domain: "emo_emotions"
+    definition: "Processes that influence which emotions arise, when, and how they are experienced or expressed."
+    aliases: []
+    parent_concepts: ["emo_emotions"]
+    child_concepts: ["emo_situation_selection", "emo_attentional_deployment", "emo_cognitive_reappraisal", "emo_expressive_suppression", "emo_emotion_acceptance"]
+    related_concepts: ["emo_components", "emo_families", "emo_self_social"]
+    real_world_examples: ["Someone reframes feedback to reduce defensiveness."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Emotion regulation from a single decontextualized behavior."]
+    common_misconceptions: ["Emotion regulation is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_situation_selection"
+    label: "Situation selection"
+    domain: "emo_emotions"
+    definition: "Choosing situations partly for their expected emotional effects."
+    aliases: []
+    parent_concepts: ["emo_regulation"]
+    child_concepts: []
+    related_concepts: ["emo_attentional_deployment", "emo_cognitive_reappraisal", "emo_expressive_suppression"]
+    real_world_examples: ["A person avoids a hostile event and attends a supportive one."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Situation selection from a single decontextualized behavior."]
+    common_misconceptions: ["Situation selection is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_attentional_deployment"
+    label: "Attentional deployment"
+    domain: "emo_emotions"
+    definition: "Directing attention to alter an emotional response."
+    aliases: []
+    parent_concepts: ["emo_regulation"]
+    child_concepts: []
+    related_concepts: ["emo_situation_selection", "emo_cognitive_reappraisal", "emo_expressive_suppression"]
+    real_world_examples: ["Focusing on breathing reduces attention to a provocation."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Attentional deployment from a single decontextualized behavior."]
+    common_misconceptions: ["Attentional deployment is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_cognitive_reappraisal"
+    label: "Cognitive reappraisal"
+    domain: "emo_emotions"
+    definition: "Changing interpretation of a situation to change emotional impact."
+    aliases: []
+    parent_concepts: ["emo_regulation"]
+    child_concepts: []
+    related_concepts: ["emo_situation_selection", "emo_attentional_deployment", "emo_expressive_suppression"]
+    real_world_examples: ["Feedback is reframed as information rather than rejection."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Cognitive reappraisal from a single decontextualized behavior."]
+    common_misconceptions: ["Cognitive reappraisal is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_expressive_suppression"
+    label: "Expressive suppression"
+    domain: "emo_emotions"
+    definition: "Inhibiting outward signs of emotion after it arises."
+    aliases: []
+    parent_concepts: ["emo_regulation"]
+    child_concepts: []
+    related_concepts: ["emo_situation_selection", "emo_attentional_deployment", "emo_cognitive_reappraisal"]
+    real_world_examples: ["Someone hides visible frustration during a meeting."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Expressive suppression from a single decontextualized behavior."]
+    common_misconceptions: ["Expressive suppression is not a diagnosis or a complete explanation of a person."]
+  - id: "emo_emotion_acceptance"
+    label: "Emotion acceptance"
+    domain: "emo_emotions"
+    definition: "Allowing an emotion to be present without immediate avoidance or judgment."
+    aliases: []
+    parent_concepts: ["emo_regulation"]
+    child_concepts: []
+    related_concepts: ["emo_situation_selection", "emo_attentional_deployment", "emo_cognitive_reappraisal"]
+    real_world_examples: ["A person notices grief without trying to eliminate it."]
+    book_refs: ["book_emo_1", "book_emo_2"]
+    research_refs: ["res_emo_1", "res_emo_2"]
+    warnings: ["Emotion labels are hypotheses unless stated by the experiencer; expression varies across people and cultures.", "Do not infer Emotion acceptance from a single decontextualized behavior."]
+    common_misconceptions: ["Emotion acceptance is not a diagnosis or a complete explanation of a person."]
+

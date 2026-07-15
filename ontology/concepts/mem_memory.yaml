@@ -1,0 +1,330 @@
+ontology:
+  version: "1.0.0"
+  domain: "mem_memory"
+concepts:
+  - id: "mem_memory"
+    label: "Memory"
+    domain: "mem_memory"
+    definition: "Processes that encode, retain, reconstruct, and retrieve information across time."
+    aliases: []
+    parent_concepts: []
+    child_concepts: ["mem_systems", "mem_processes", "mem_forgetting", "mem_distortion"]
+    related_concepts: ["lea_learning", "emo_emotions", "tra_trauma"]
+    real_world_examples: ["A cue brings back details of a past event."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Memory from one decontextualized behavior."]
+    common_misconceptions: ["Memory is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_systems"
+    label: "Memory systems"
+    domain: "mem_memory"
+    definition: "Broad forms of memory distinguished by content and operation."
+    aliases: []
+    parent_concepts: ["mem_memory"]
+    child_concepts: ["mem_sensory_memory", "mem_working_memory", "mem_episodic_memory", "mem_semantic_memory", "mem_procedural_memory"]
+    related_concepts: ["mem_processes", "mem_forgetting", "mem_distortion"]
+    real_world_examples: ["Remembering a fact differs from performing a skill."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Memory systems from one decontextualized behavior."]
+    common_misconceptions: ["Memory systems is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_sensory_memory"
+    label: "Sensory memory"
+    domain: "mem_memory"
+    definition: "Very brief retention of sensory information."
+    aliases: []
+    parent_concepts: ["mem_systems"]
+    child_concepts: []
+    related_concepts: ["mem_working_memory", "mem_episodic_memory", "mem_semantic_memory"]
+    real_world_examples: ["A visual trace remains after a light disappears."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Sensory memory from one decontextualized behavior."]
+    common_misconceptions: ["Sensory memory is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_working_memory"
+    label: "Working memory"
+    domain: "mem_memory"
+    definition: "Limited-capacity maintenance and manipulation of active information."
+    aliases: []
+    parent_concepts: ["mem_systems"]
+    child_concepts: []
+    related_concepts: ["mem_sensory_memory", "mem_episodic_memory", "mem_semantic_memory"]
+    real_world_examples: ["Someone holds numbers while calculating."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Working memory from one decontextualized behavior."]
+    common_misconceptions: ["Working memory is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_episodic_memory"
+    label: "Episodic memory"
+    domain: "mem_memory"
+    definition: "Memory for personally experienced events in context."
+    aliases: []
+    parent_concepts: ["mem_systems"]
+    child_concepts: []
+    related_concepts: ["mem_sensory_memory", "mem_working_memory", "mem_semantic_memory"]
+    real_world_examples: ["A person recalls a birthday conversation."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Episodic memory from one decontextualized behavior."]
+    common_misconceptions: ["Episodic memory is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_semantic_memory"
+    label: "Semantic memory"
+    domain: "mem_memory"
+    definition: "Memory for facts and general knowledge."
+    aliases: []
+    parent_concepts: ["mem_systems"]
+    child_concepts: []
+    related_concepts: ["mem_sensory_memory", "mem_working_memory", "mem_episodic_memory"]
+    real_world_examples: ["Someone knows Paris is in France."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Semantic memory from one decontextualized behavior."]
+    common_misconceptions: ["Semantic memory is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_procedural_memory"
+    label: "Procedural memory"
+    domain: "mem_memory"
+    definition: "Memory expressed through learned skills and habits."
+    aliases: []
+    parent_concepts: ["mem_systems"]
+    child_concepts: []
+    related_concepts: ["mem_sensory_memory", "mem_working_memory", "mem_episodic_memory"]
+    real_world_examples: ["Cycling occurs without verbal instructions."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Procedural memory from one decontextualized behavior."]
+    common_misconceptions: ["Procedural memory is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_processes"
+    label: "Memory processes"
+    domain: "mem_memory"
+    definition: "Operations creating, stabilizing, and accessing memories."
+    aliases: []
+    parent_concepts: ["mem_memory"]
+    child_concepts: ["mem_encoding_mem", "mem_consolidation", "mem_storage_mem", "mem_retrieval_mem", "mem_reconsolidation"]
+    related_concepts: ["mem_systems", "mem_forgetting", "mem_distortion"]
+    real_world_examples: ["Practice and cues affect later recall."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Memory processes from one decontextualized behavior."]
+    common_misconceptions: ["Memory processes is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_encoding_mem"
+    label: "Encoding"
+    domain: "mem_memory"
+    definition: "Transformation of experience into a memory representation."
+    aliases: []
+    parent_concepts: ["mem_processes"]
+    child_concepts: []
+    related_concepts: ["mem_consolidation", "mem_storage_mem", "mem_retrieval_mem"]
+    real_world_examples: ["Focused attention helps encode a name."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Encoding from one decontextualized behavior."]
+    common_misconceptions: ["Encoding is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_consolidation"
+    label: "Consolidation"
+    domain: "mem_memory"
+    definition: "Stabilization and integration of memory over time."
+    aliases: []
+    parent_concepts: ["mem_processes"]
+    child_concepts: []
+    related_concepts: ["mem_encoding_mem", "mem_storage_mem", "mem_retrieval_mem"]
+    real_world_examples: ["Sleep supports retention after study."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Consolidation from one decontextualized behavior."]
+    common_misconceptions: ["Consolidation is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_storage_mem"
+    label: "Memory storage"
+    domain: "mem_memory"
+    definition: "Persistence of memory representations."
+    aliases: []
+    parent_concepts: ["mem_processes"]
+    child_concepts: []
+    related_concepts: ["mem_encoding_mem", "mem_consolidation", "mem_retrieval_mem"]
+    real_world_examples: ["Knowledge remains available over months."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Memory storage from one decontextualized behavior."]
+    common_misconceptions: ["Memory storage is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_retrieval_mem"
+    label: "Retrieval"
+    domain: "mem_memory"
+    definition: "Reactivation or reconstruction of stored information."
+    aliases: []
+    parent_concepts: ["mem_processes"]
+    child_concepts: []
+    related_concepts: ["mem_encoding_mem", "mem_consolidation", "mem_storage_mem"]
+    real_world_examples: ["A smell cues a childhood memory."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Retrieval from one decontextualized behavior."]
+    common_misconceptions: ["Retrieval is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_reconsolidation"
+    label: "Reconsolidation"
+    domain: "mem_memory"
+    definition: "Restabilization of a retrieved memory that may incorporate change."
+    aliases: []
+    parent_concepts: ["mem_processes"]
+    child_concepts: []
+    related_concepts: ["mem_encoding_mem", "mem_consolidation", "mem_storage_mem"]
+    real_world_examples: ["A recalled event is updated with new context."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Reconsolidation from one decontextualized behavior."]
+    common_misconceptions: ["Reconsolidation is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_forgetting"
+    label: "Forgetting and interference"
+    domain: "mem_memory"
+    definition: "Processes reducing accessibility or accuracy."
+    aliases: []
+    parent_concepts: ["mem_memory"]
+    child_concepts: ["mem_decay", "mem_proactive_interference", "mem_retroactive_interference", "mem_retrieval_failure", "mem_cue_dependent_forgetting"]
+    related_concepts: ["mem_systems", "mem_processes", "mem_distortion"]
+    real_world_examples: ["New and old learning compete."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Forgetting and interference from one decontextualized behavior."]
+    common_misconceptions: ["Forgetting and interference is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_decay"
+    label: "Memory decay"
+    domain: "mem_memory"
+    definition: "Reduced accessibility associated with passage of time in some conditions."
+    aliases: []
+    parent_concepts: ["mem_forgetting"]
+    child_concepts: []
+    related_concepts: ["mem_proactive_interference", "mem_retroactive_interference", "mem_retrieval_failure"]
+    real_world_examples: ["Unused details become harder to recall."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Memory decay from one decontextualized behavior."]
+    common_misconceptions: ["Memory decay is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_proactive_interference"
+    label: "Proactive interference"
+    domain: "mem_memory"
+    definition: "Old learning disrupts newer learning."
+    aliases: []
+    parent_concepts: ["mem_forgetting"]
+    child_concepts: []
+    related_concepts: ["mem_decay", "mem_retroactive_interference", "mem_retrieval_failure"]
+    real_world_examples: ["An old password intrudes on a new one."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Proactive interference from one decontextualized behavior."]
+    common_misconceptions: ["Proactive interference is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_retroactive_interference"
+    label: "Retroactive interference"
+    domain: "mem_memory"
+    definition: "New learning disrupts older learning."
+    aliases: []
+    parent_concepts: ["mem_forgetting"]
+    child_concepts: []
+    related_concepts: ["mem_decay", "mem_proactive_interference", "mem_retrieval_failure"]
+    real_world_examples: ["A new address obscures an old one."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Retroactive interference from one decontextualized behavior."]
+    common_misconceptions: ["Retroactive interference is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_retrieval_failure"
+    label: "Retrieval failure"
+    domain: "mem_memory"
+    definition: "Stored information is inaccessible under current cues."
+    aliases: []
+    parent_concepts: ["mem_forgetting"]
+    child_concepts: []
+    related_concepts: ["mem_decay", "mem_proactive_interference", "mem_retroactive_interference"]
+    real_world_examples: ["A name returns later."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Retrieval failure from one decontextualized behavior."]
+    common_misconceptions: ["Retrieval failure is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_cue_dependent_forgetting"
+    label: "Cue-dependent forgetting"
+    domain: "mem_memory"
+    definition: "Recall failure when useful cues are absent."
+    aliases: []
+    parent_concepts: ["mem_forgetting"]
+    child_concepts: []
+    related_concepts: ["mem_decay", "mem_proactive_interference", "mem_retroactive_interference"]
+    real_world_examples: ["Returning to a place restores context."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Cue-dependent forgetting from one decontextualized behavior."]
+    common_misconceptions: ["Cue-dependent forgetting is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_distortion"
+    label: "Memory distortion and monitoring"
+    domain: "mem_memory"
+    definition: "Ways remembering can be altered or misattributed."
+    aliases: []
+    parent_concepts: ["mem_memory"]
+    child_concepts: ["mem_false_memory", "mem_misinformation_effect", "mem_source_monitoring", "mem_hindsight_memory", "mem_flashbulb_memory"]
+    related_concepts: ["mem_systems", "mem_processes", "mem_forgetting"]
+    real_world_examples: ["Suggestion enters later recollection."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Memory distortion and monitoring from one decontextualized behavior."]
+    common_misconceptions: ["Memory distortion and monitoring is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_false_memory"
+    label: "False memory"
+    domain: "mem_memory"
+    definition: "Recollection of an event or detail that did not occur as remembered."
+    aliases: []
+    parent_concepts: ["mem_distortion"]
+    child_concepts: []
+    related_concepts: ["mem_misinformation_effect", "mem_source_monitoring", "mem_hindsight_memory"]
+    real_world_examples: ["A suggested detail appears in recall."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer False memory from one decontextualized behavior."]
+    common_misconceptions: ["False memory is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_misinformation_effect"
+    label: "Misinformation effect"
+    domain: "mem_memory"
+    definition: "Post-event information changes memory reports."
+    aliases: []
+    parent_concepts: ["mem_distortion"]
+    child_concepts: []
+    related_concepts: ["mem_false_memory", "mem_source_monitoring", "mem_hindsight_memory"]
+    real_world_examples: ["A leading question alters accident recall."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Misinformation effect from one decontextualized behavior."]
+    common_misconceptions: ["Misinformation effect is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_source_monitoring"
+    label: "Source monitoring"
+    domain: "mem_memory"
+    definition: "Judging where remembered information originated."
+    aliases: []
+    parent_concepts: ["mem_distortion"]
+    child_concepts: []
+    related_concepts: ["mem_false_memory", "mem_misinformation_effect", "mem_hindsight_memory"]
+    real_world_examples: ["Someone confuses imagination with conversation."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Source monitoring from one decontextualized behavior."]
+    common_misconceptions: ["Source monitoring is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_hindsight_memory"
+    label: "Hindsight memory distortion"
+    domain: "mem_memory"
+    definition: "Outcome knowledge changes memory for earlier expectations."
+    aliases: []
+    parent_concepts: ["mem_distortion"]
+    child_concepts: []
+    related_concepts: ["mem_false_memory", "mem_misinformation_effect", "mem_source_monitoring"]
+    real_world_examples: ["A person remembers predicting the result."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Hindsight memory distortion from one decontextualized behavior."]
+    common_misconceptions: ["Hindsight memory distortion is not a diagnosis or a complete explanation of a person."]
+  - id: "mem_flashbulb_memory"
+    label: "Flashbulb memory"
+    domain: "mem_memory"
+    definition: "Vivid memory for learning surprising emotional news."
+    aliases: []
+    parent_concepts: ["mem_distortion"]
+    child_concepts: []
+    related_concepts: ["mem_false_memory", "mem_misinformation_effect", "mem_source_monitoring"]
+    real_world_examples: ["Someone vividly recalls hearing major news, though details drift."]
+    book_refs: ["book_mem_1", "book_mem_2"]
+    research_refs: ["res_mem_1", "res_mem_2"]
+    warnings: ["Memory is reconstructive; confidence and vividness do not guarantee accuracy.", "Do not infer Flashbulb memory from one decontextualized behavior."]
+    common_misconceptions: ["Flashbulb memory is not a diagnosis or a complete explanation of a person."]
+

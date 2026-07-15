@@ -1,0 +1,330 @@
+ontology:
+  version: "1.0.0"
+  domain: "psu_persuasion"
+concepts:
+  - id: "psu_persuasion"
+    label: "Persuasion"
+    domain: "psu_persuasion"
+    definition: "Attempts to change attitudes, beliefs, intentions, or behavior through communication while preserving meaningful choice."
+    aliases: []
+    parent_concepts: []
+    child_concepts: ["psu_routes", "psu_message", "psu_principles", "psu_resistance"]
+    related_concepts: ["com_communication", "man_manipulation", "soc_social_psychology"]
+    real_world_examples: ["A health message presents evidence and a recommended action."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Persuasion from one decontextualized behavior."]
+    common_misconceptions: ["Persuasion is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_routes"
+    label: "Processing routes"
+    domain: "psu_persuasion"
+    definition: "Ways people process persuasive information."
+    aliases: []
+    parent_concepts: ["psu_persuasion"]
+    child_concepts: ["psu_central_route", "psu_peripheral_route", "psu_systematic_processing", "psu_heuristic_processing", "psu_elaboration_likelihood"]
+    related_concepts: ["psu_message", "psu_principles", "psu_resistance"]
+    real_world_examples: ["A motivated reader scrutinizes evidence."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Processing routes from one decontextualized behavior."]
+    common_misconceptions: ["Processing routes is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_central_route"
+    label: "Central-route processing"
+    domain: "psu_persuasion"
+    definition: "Careful evaluation of argument quality."
+    aliases: []
+    parent_concepts: ["psu_routes"]
+    child_concepts: []
+    related_concepts: ["psu_peripheral_route", "psu_systematic_processing", "psu_heuristic_processing"]
+    real_world_examples: ["A buyer compares technical evidence."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Central-route processing from one decontextualized behavior."]
+    common_misconceptions: ["Central-route processing is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_peripheral_route"
+    label: "Peripheral-route processing"
+    domain: "psu_persuasion"
+    definition: "Reliance on simple cues more than detailed arguments."
+    aliases: []
+    parent_concepts: ["psu_routes"]
+    child_concepts: []
+    related_concepts: ["psu_central_route", "psu_systematic_processing", "psu_heuristic_processing"]
+    real_world_examples: ["A celebrity endorsement shapes a low-stakes choice."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Peripheral-route processing from one decontextualized behavior."]
+    common_misconceptions: ["Peripheral-route processing is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_systematic_processing"
+    label: "Systematic processing"
+    domain: "psu_persuasion"
+    definition: "Effortful examination of message content."
+    aliases: []
+    parent_concepts: ["psu_routes"]
+    child_concepts: []
+    related_concepts: ["psu_central_route", "psu_peripheral_route", "psu_heuristic_processing"]
+    real_world_examples: ["A voter checks sources and counterarguments."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Systematic processing from one decontextualized behavior."]
+    common_misconceptions: ["Systematic processing is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_heuristic_processing"
+    label: "Heuristic processing"
+    domain: "psu_persuasion"
+    definition: "Use of simple rules or cues."
+    aliases: []
+    parent_concepts: ["psu_routes"]
+    child_concepts: []
+    related_concepts: ["psu_central_route", "psu_peripheral_route", "psu_systematic_processing"]
+    real_world_examples: ["An expert cue substitutes for detailed review."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Heuristic processing from one decontextualized behavior."]
+    common_misconceptions: ["Heuristic processing is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_elaboration_likelihood"
+    label: "Elaboration likelihood"
+    domain: "psu_persuasion"
+    definition: "Likelihood of careful issue-relevant thought."
+    aliases: []
+    parent_concepts: ["psu_routes"]
+    child_concepts: []
+    related_concepts: ["psu_central_route", "psu_peripheral_route", "psu_systematic_processing"]
+    real_world_examples: ["Personal relevance increases scrutiny."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Elaboration likelihood from one decontextualized behavior."]
+    common_misconceptions: ["Elaboration likelihood is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_message"
+    label: "Source and message factors"
+    domain: "psu_persuasion"
+    definition: "Communicator and message features affecting persuasion."
+    aliases: []
+    parent_concepts: ["psu_persuasion"]
+    child_concepts: ["psu_source_credibility", "psu_source_likability", "psu_argument_quality", "psu_message_framing", "psu_narrative_persuasion"]
+    related_concepts: ["psu_routes", "psu_principles", "psu_resistance"]
+    real_world_examples: ["Trust and evidence quality shape reception."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Source and message factors from one decontextualized behavior."]
+    common_misconceptions: ["Source and message factors is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_source_credibility"
+    label: "Source credibility"
+    domain: "psu_persuasion"
+    definition: "Perceived expertise and trustworthiness."
+    aliases: []
+    parent_concepts: ["psu_message"]
+    child_concepts: []
+    related_concepts: ["psu_source_likability", "psu_argument_quality", "psu_message_framing"]
+    real_world_examples: ["A transparent specialist is trusted on a technical topic."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Source credibility from one decontextualized behavior."]
+    common_misconceptions: ["Source credibility is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_source_likability"
+    label: "Source likability"
+    domain: "psu_persuasion"
+    definition: "Positive affect toward a communicator."
+    aliases: []
+    parent_concepts: ["psu_message"]
+    child_concepts: []
+    related_concepts: ["psu_source_credibility", "psu_argument_quality", "psu_message_framing"]
+    real_world_examples: ["A relatable speaker receives a warmer hearing."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Source likability from one decontextualized behavior."]
+    common_misconceptions: ["Source likability is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_argument_quality"
+    label: "Argument quality"
+    domain: "psu_persuasion"
+    definition: "Strength and relevance of reasons for a conclusion."
+    aliases: []
+    parent_concepts: ["psu_message"]
+    child_concepts: []
+    related_concepts: ["psu_source_credibility", "psu_source_likability", "psu_message_framing"]
+    real_world_examples: ["Comparative evidence supports a claim."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Argument quality from one decontextualized behavior."]
+    common_misconceptions: ["Argument quality is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_message_framing"
+    label: "Message framing"
+    domain: "psu_persuasion"
+    definition: "Presentation of outcomes in different terms."
+    aliases: []
+    parent_concepts: ["psu_message"]
+    child_concepts: []
+    related_concepts: ["psu_source_credibility", "psu_source_likability", "psu_argument_quality"]
+    real_world_examples: ["A message emphasizes lives saved."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Message framing from one decontextualized behavior."]
+    common_misconceptions: ["Message framing is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_narrative_persuasion"
+    label: "Narrative persuasion"
+    domain: "psu_persuasion"
+    definition: "Influence through engagement with stories."
+    aliases: []
+    parent_concepts: ["psu_message"]
+    child_concepts: []
+    related_concepts: ["psu_source_credibility", "psu_source_likability", "psu_argument_quality"]
+    real_world_examples: ["A personal account makes risk concrete."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Narrative persuasion from one decontextualized behavior."]
+    common_misconceptions: ["Narrative persuasion is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_principles"
+    label: "Social influence principles"
+    domain: "psu_persuasion"
+    definition: "Social cues that can shape compliance or attitude."
+    aliases: []
+    parent_concepts: ["psu_persuasion"]
+    child_concepts: ["psu_reciprocity_norm", "psu_social_proof", "psu_authority_cue", "psu_scarcity_cue", "psu_consistency_principle"]
+    related_concepts: ["psu_routes", "psu_message", "psu_resistance"]
+    real_world_examples: ["People look to peers when uncertain."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Social influence principles from one decontextualized behavior."]
+    common_misconceptions: ["Social influence principles is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_reciprocity_norm"
+    label: "Reciprocity norm"
+    domain: "psu_persuasion"
+    definition: "Expectation that benefits or concessions should be returned."
+    aliases: []
+    parent_concepts: ["psu_principles"]
+    child_concepts: []
+    related_concepts: ["psu_social_proof", "psu_authority_cue", "psu_scarcity_cue"]
+    real_world_examples: ["A free sample increases consideration."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Reciprocity norm from one decontextualized behavior."]
+    common_misconceptions: ["Reciprocity norm is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_social_proof"
+    label: "Social proof"
+    domain: "psu_persuasion"
+    definition: "Using others' behavior as information."
+    aliases: []
+    parent_concepts: ["psu_principles"]
+    child_concepts: []
+    related_concepts: ["psu_reciprocity_norm", "psu_authority_cue", "psu_scarcity_cue"]
+    real_world_examples: ["A crowded restaurant appears attractive."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Social proof from one decontextualized behavior."]
+    common_misconceptions: ["Social proof is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_authority_cue"
+    label: "Authority cue"
+    domain: "psu_persuasion"
+    definition: "Influence of perceived expertise or status."
+    aliases: []
+    parent_concepts: ["psu_principles"]
+    child_concepts: []
+    related_concepts: ["psu_reciprocity_norm", "psu_social_proof", "psu_scarcity_cue"]
+    real_world_examples: ["A physician's advice carries weight."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Authority cue from one decontextualized behavior."]
+    common_misconceptions: ["Authority cue is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_scarcity_cue"
+    label: "Scarcity cue"
+    domain: "psu_persuasion"
+    definition: "Urgency or value produced by limited availability."
+    aliases: []
+    parent_concepts: ["psu_principles"]
+    child_concepts: []
+    related_concepts: ["psu_reciprocity_norm", "psu_social_proof", "psu_authority_cue"]
+    real_world_examples: ["A deadline accelerates consideration."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Scarcity cue from one decontextualized behavior."]
+    common_misconceptions: ["Scarcity cue is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_consistency_principle"
+    label: "Commitment-consistency principle"
+    domain: "psu_persuasion"
+    definition: "Pressure to align with prior commitments."
+    aliases: []
+    parent_concepts: ["psu_principles"]
+    child_concepts: []
+    related_concepts: ["psu_reciprocity_norm", "psu_social_proof", "psu_authority_cue"]
+    real_world_examples: ["A written pledge increases follow-through."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Commitment-consistency principle from one decontextualized behavior."]
+    common_misconceptions: ["Commitment-consistency principle is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_resistance"
+    label: "Resistance and ethical persuasion"
+    domain: "psu_persuasion"
+    definition: "Processes protecting autonomy and informed choice."
+    aliases: []
+    parent_concepts: ["psu_persuasion"]
+    child_concepts: ["psu_reactance", "psu_inoculation", "psu_forewarning", "psu_persuasion_knowledge", "psu_transparent_persuasion"]
+    related_concepts: ["psu_routes", "psu_message", "psu_principles"]
+    real_world_examples: ["A recipient verifies a high-pressure claim."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Resistance and ethical persuasion from one decontextualized behavior."]
+    common_misconceptions: ["Resistance and ethical persuasion is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_reactance"
+    label: "Psychological reactance"
+    domain: "psu_persuasion"
+    definition: "Resistance when freedom feels threatened."
+    aliases: []
+    parent_concepts: ["psu_resistance"]
+    child_concepts: []
+    related_concepts: ["psu_inoculation", "psu_forewarning", "psu_persuasion_knowledge"]
+    real_world_examples: ["A forced demand increases opposition."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Psychological reactance from one decontextualized behavior."]
+    common_misconceptions: ["Psychological reactance is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_inoculation"
+    label: "Inoculation theory"
+    domain: "psu_persuasion"
+    definition: "Resistance built through weak arguments and refutations."
+    aliases: []
+    parent_concepts: ["psu_resistance"]
+    child_concepts: []
+    related_concepts: ["psu_reactance", "psu_forewarning", "psu_persuasion_knowledge"]
+    real_world_examples: ["Media literacy previews misinformation tactics."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Inoculation theory from one decontextualized behavior."]
+    common_misconceptions: ["Inoculation theory is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_forewarning"
+    label: "Persuasion forewarning"
+    domain: "psu_persuasion"
+    definition: "Advance notice of persuasive intent."
+    aliases: []
+    parent_concepts: ["psu_resistance"]
+    child_concepts: []
+    related_concepts: ["psu_reactance", "psu_inoculation", "psu_persuasion_knowledge"]
+    real_world_examples: ["An ad disclosure prompts scrutiny."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Persuasion forewarning from one decontextualized behavior."]
+    common_misconceptions: ["Persuasion forewarning is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_persuasion_knowledge"
+    label: "Persuasion knowledge"
+    domain: "psu_persuasion"
+    definition: "Understanding influence attempts and tactics."
+    aliases: []
+    parent_concepts: ["psu_resistance"]
+    child_concepts: []
+    related_concepts: ["psu_reactance", "psu_inoculation", "psu_forewarning"]
+    real_world_examples: ["A consumer recognizes sponsored content."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Persuasion knowledge from one decontextualized behavior."]
+    common_misconceptions: ["Persuasion knowledge is not a diagnosis or a complete explanation of a person."]
+  - id: "psu_transparent_persuasion"
+    label: "Transparent persuasion"
+    domain: "psu_persuasion"
+    definition: "Influence disclosing intent, evidence, uncertainty, and interests."
+    aliases: []
+    parent_concepts: ["psu_resistance"]
+    child_concepts: []
+    related_concepts: ["psu_reactance", "psu_inoculation", "psu_forewarning"]
+    real_world_examples: ["A fundraiser states goals and fund use."]
+    book_refs: ["book_psu_1", "book_psu_2"]
+    research_refs: ["res_psu_1", "res_psu_2"]
+    warnings: ["Persuasion should preserve informed agency; effectiveness does not establish truth.", "Do not infer Transparent persuasion from one decontextualized behavior."]
+    common_misconceptions: ["Transparent persuasion is not a diagnosis or a complete explanation of a person."]
+

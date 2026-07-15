@@ -1,0 +1,330 @@
+ontology:
+  version: "1.0.0"
+  domain: "lea_learning"
+concepts:
+  - id: "lea_learning"
+    label: "Learning"
+    domain: "lea_learning"
+    definition: "Relatively lasting change in knowledge, skill, expectation, or behavior arising from experience."
+    aliases: []
+    parent_concepts: []
+    child_concepts: ["lea_associative", "lea_social", "lea_cognitive", "lea_practice_transfer"]
+    related_concepts: ["mem_memory", "mot_motivation", "mdl_mental_models"]
+    real_world_examples: ["Practice with feedback improves performance."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Learning from one decontextualized behavior."]
+    common_misconceptions: ["Learning is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_associative"
+    label: "Associative learning"
+    domain: "lea_learning"
+    definition: "Learning relations among stimuli, actions, and outcomes."
+    aliases: []
+    parent_concepts: ["lea_learning"]
+    child_concepts: ["lea_classical_conditioning", "lea_operant_conditioning", "lea_reinforcement", "lea_punishment", "lea_extinction_learning"]
+    related_concepts: ["lea_social", "lea_cognitive", "lea_practice_transfer"]
+    real_world_examples: ["A cue predicts what happens next."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Associative learning from one decontextualized behavior."]
+    common_misconceptions: ["Associative learning is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_classical_conditioning"
+    label: "Classical conditioning"
+    domain: "lea_learning"
+    definition: "Learning that one stimulus predicts another."
+    aliases: []
+    parent_concepts: ["lea_associative"]
+    child_concepts: []
+    related_concepts: ["lea_operant_conditioning", "lea_reinforcement", "lea_punishment"]
+    real_world_examples: ["A tone predicts food."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Classical conditioning from one decontextualized behavior."]
+    common_misconceptions: ["Classical conditioning is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_operant_conditioning"
+    label: "Operant conditioning"
+    domain: "lea_learning"
+    definition: "Learning how behavior relates to consequences."
+    aliases: []
+    parent_concepts: ["lea_associative"]
+    child_concepts: []
+    related_concepts: ["lea_classical_conditioning", "lea_reinforcement", "lea_punishment"]
+    real_world_examples: ["Praise increases practice."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Operant conditioning from one decontextualized behavior."]
+    common_misconceptions: ["Operant conditioning is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_reinforcement"
+    label: "Reinforcement"
+    domain: "lea_learning"
+    definition: "Consequence that increases future behavior in context."
+    aliases: []
+    parent_concepts: ["lea_associative"]
+    child_concepts: []
+    related_concepts: ["lea_classical_conditioning", "lea_operant_conditioning", "lea_punishment"]
+    real_world_examples: ["Useful feedback increases checking."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Reinforcement from one decontextualized behavior."]
+    common_misconceptions: ["Reinforcement is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_punishment"
+    label: "Punishment"
+    domain: "lea_learning"
+    definition: "Consequence that decreases future behavior in context."
+    aliases: []
+    parent_concepts: ["lea_associative"]
+    child_concepts: []
+    related_concepts: ["lea_classical_conditioning", "lea_operant_conditioning", "lea_reinforcement"]
+    real_world_examples: ["A penalty reduces lateness."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Punishment from one decontextualized behavior."]
+    common_misconceptions: ["Punishment is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_extinction_learning"
+    label: "Extinction learning"
+    domain: "lea_learning"
+    definition: "New learning that a previous cue no longer predicts an outcome."
+    aliases: []
+    parent_concepts: ["lea_associative"]
+    child_concepts: []
+    related_concepts: ["lea_classical_conditioning", "lea_operant_conditioning", "lea_reinforcement"]
+    real_world_examples: ["A safe exposure weakens a fear response."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Extinction learning from one decontextualized behavior."]
+    common_misconceptions: ["Extinction learning is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_social"
+    label: "Social learning"
+    domain: "lea_learning"
+    definition: "Learning through observing, imitating, and interacting with others."
+    aliases: []
+    parent_concepts: ["lea_learning"]
+    child_concepts: ["lea_observational_learning", "lea_modeling", "lea_imitation", "lea_vicarious_reinforcement", "lea_guided_participation"]
+    related_concepts: ["lea_associative", "lea_cognitive", "lea_practice_transfer"]
+    real_world_examples: ["A novice models an expert."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Social learning from one decontextualized behavior."]
+    common_misconceptions: ["Social learning is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_observational_learning"
+    label: "Observational learning"
+    domain: "lea_learning"
+    definition: "Learning by watching others and outcomes."
+    aliases: []
+    parent_concepts: ["lea_social"]
+    child_concepts: []
+    related_concepts: ["lea_modeling", "lea_imitation", "lea_vicarious_reinforcement"]
+    real_world_examples: ["A child copies tool use."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Observational learning from one decontextualized behavior."]
+    common_misconceptions: ["Observational learning is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_modeling"
+    label: "Behavioral modeling"
+    domain: "lea_learning"
+    definition: "Demonstration that provides a pattern for action."
+    aliases: []
+    parent_concepts: ["lea_social"]
+    child_concepts: []
+    related_concepts: ["lea_observational_learning", "lea_imitation", "lea_vicarious_reinforcement"]
+    real_world_examples: ["A mentor shows how to give feedback."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Behavioral modeling from one decontextualized behavior."]
+    common_misconceptions: ["Behavioral modeling is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_imitation"
+    label: "Imitation"
+    domain: "lea_learning"
+    definition: "Reproducing observed behavior."
+    aliases: []
+    parent_concepts: ["lea_social"]
+    child_concepts: []
+    related_concepts: ["lea_observational_learning", "lea_modeling", "lea_vicarious_reinforcement"]
+    real_world_examples: ["A learner repeats a demonstrated gesture."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Imitation from one decontextualized behavior."]
+    common_misconceptions: ["Imitation is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_vicarious_reinforcement"
+    label: "Vicarious reinforcement"
+    domain: "lea_learning"
+    definition: "Behavior changes after observing another's consequences."
+    aliases: []
+    parent_concepts: ["lea_social"]
+    child_concepts: []
+    related_concepts: ["lea_observational_learning", "lea_modeling", "lea_imitation"]
+    real_world_examples: ["Seeing praise increases imitation."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Vicarious reinforcement from one decontextualized behavior."]
+    common_misconceptions: ["Vicarious reinforcement is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_guided_participation"
+    label: "Guided participation"
+    domain: "lea_learning"
+    definition: "Learning through structured involvement with a more capable partner."
+    aliases: []
+    parent_concepts: ["lea_social"]
+    child_concepts: []
+    related_concepts: ["lea_observational_learning", "lea_modeling", "lea_imitation"]
+    real_world_examples: ["A parent gradually transfers cooking tasks."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Guided participation from one decontextualized behavior."]
+    common_misconceptions: ["Guided participation is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_cognitive"
+    label: "Cognitive learning"
+    domain: "lea_learning"
+    definition: "Learning involving concepts, rules, insight, and mental representation."
+    aliases: []
+    parent_concepts: ["lea_learning"]
+    child_concepts: ["lea_concept_learning", "lea_schema_learning", "lea_insight_learning", "lea_implicit_learning", "lea_explicit_learning"]
+    related_concepts: ["lea_associative", "lea_social", "lea_practice_transfer"]
+    real_world_examples: ["A learner discovers a problem structure."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Cognitive learning from one decontextualized behavior."]
+    common_misconceptions: ["Cognitive learning is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_concept_learning"
+    label: "Concept learning"
+    domain: "lea_learning"
+    definition: "Acquiring categories and their defining or probabilistic features."
+    aliases: []
+    parent_concepts: ["lea_cognitive"]
+    child_concepts: []
+    related_concepts: ["lea_schema_learning", "lea_insight_learning", "lea_implicit_learning"]
+    real_world_examples: ["A child learns what counts as a bird."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Concept learning from one decontextualized behavior."]
+    common_misconceptions: ["Concept learning is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_schema_learning"
+    label: "Schema learning"
+    domain: "lea_learning"
+    definition: "Building organized knowledge structures from experience."
+    aliases: []
+    parent_concepts: ["lea_cognitive"]
+    child_concepts: []
+    related_concepts: ["lea_concept_learning", "lea_insight_learning", "lea_implicit_learning"]
+    real_world_examples: ["Clinical cases form a diagnostic framework."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Schema learning from one decontextualized behavior."]
+    common_misconceptions: ["Schema learning is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_insight_learning"
+    label: "Insight learning"
+    domain: "lea_learning"
+    definition: "Sudden reorganization yielding a solution."
+    aliases: []
+    parent_concepts: ["lea_cognitive"]
+    child_concepts: []
+    related_concepts: ["lea_concept_learning", "lea_schema_learning", "lea_implicit_learning"]
+    real_world_examples: ["A puzzle solution becomes apparent."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Insight learning from one decontextualized behavior."]
+    common_misconceptions: ["Insight learning is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_implicit_learning"
+    label: "Implicit learning"
+    domain: "lea_learning"
+    definition: "Learning patterns without full conscious awareness."
+    aliases: []
+    parent_concepts: ["lea_cognitive"]
+    child_concepts: []
+    related_concepts: ["lea_concept_learning", "lea_schema_learning", "lea_insight_learning"]
+    real_world_examples: ["A person acquires grammar regularities."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Implicit learning from one decontextualized behavior."]
+    common_misconceptions: ["Implicit learning is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_explicit_learning"
+    label: "Explicit learning"
+    domain: "lea_learning"
+    definition: "Intentional learning with conscious access to rules or facts."
+    aliases: []
+    parent_concepts: ["lea_cognitive"]
+    child_concepts: []
+    related_concepts: ["lea_concept_learning", "lea_schema_learning", "lea_insight_learning"]
+    real_world_examples: ["A student memorizes a formula."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Explicit learning from one decontextualized behavior."]
+    common_misconceptions: ["Explicit learning is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_practice_transfer"
+    label: "Practice and transfer"
+    domain: "lea_learning"
+    definition: "Conditions affecting durable retention and use in new contexts."
+    aliases: []
+    parent_concepts: ["lea_learning"]
+    child_concepts: ["lea_spaced_practice", "lea_retrieval_practice", "lea_interleaving", "lea_feedback_learning", "lea_transfer_learning"]
+    related_concepts: ["lea_associative", "lea_social", "lea_cognitive"]
+    real_world_examples: ["Spaced retrieval improves later recall."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Practice and transfer from one decontextualized behavior."]
+    common_misconceptions: ["Practice and transfer is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_spaced_practice"
+    label: "Spaced practice"
+    domain: "lea_learning"
+    definition: "Distributing learning across time."
+    aliases: []
+    parent_concepts: ["lea_practice_transfer"]
+    child_concepts: []
+    related_concepts: ["lea_retrieval_practice", "lea_interleaving", "lea_feedback_learning"]
+    real_world_examples: ["Short sessions across days beat cramming."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Spaced practice from one decontextualized behavior."]
+    common_misconceptions: ["Spaced practice is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_retrieval_practice"
+    label: "Retrieval practice"
+    domain: "lea_learning"
+    definition: "Strengthening learning by actively recalling it."
+    aliases: []
+    parent_concepts: ["lea_practice_transfer"]
+    child_concepts: []
+    related_concepts: ["lea_spaced_practice", "lea_interleaving", "lea_feedback_learning"]
+    real_world_examples: ["Practice quizzes improve retention."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Retrieval practice from one decontextualized behavior."]
+    common_misconceptions: ["Retrieval practice is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_interleaving"
+    label: "Interleaving"
+    domain: "lea_learning"
+    definition: "Mixing related problem types during practice."
+    aliases: []
+    parent_concepts: ["lea_practice_transfer"]
+    child_concepts: []
+    related_concepts: ["lea_spaced_practice", "lea_retrieval_practice", "lea_feedback_learning"]
+    real_world_examples: ["Different equations are practiced in rotation."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Interleaving from one decontextualized behavior."]
+    common_misconceptions: ["Interleaving is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_feedback_learning"
+    label: "Feedback in learning"
+    domain: "lea_learning"
+    definition: "Information about performance used to adjust knowledge or action."
+    aliases: []
+    parent_concepts: ["lea_practice_transfer"]
+    child_concepts: []
+    related_concepts: ["lea_spaced_practice", "lea_retrieval_practice", "lea_interleaving"]
+    real_world_examples: ["A coach identifies a specific error."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Feedback in learning from one decontextualized behavior."]
+    common_misconceptions: ["Feedback in learning is not a diagnosis or a complete explanation of a person."]
+  - id: "lea_transfer_learning"
+    label: "Transfer of learning"
+    domain: "lea_learning"
+    definition: "Application of learning to a new task or context."
+    aliases: []
+    parent_concepts: ["lea_practice_transfer"]
+    child_concepts: []
+    related_concepts: ["lea_spaced_practice", "lea_retrieval_practice", "lea_interleaving"]
+    real_world_examples: ["A principle learned in class guides a work problem."]
+    book_refs: ["book_lea_1", "book_lea_2"]
+    research_refs: ["res_lea_1", "res_lea_2"]
+    warnings: ["Observed performance is not identical to learning; context and prior knowledge matter.", "Do not infer Transfer of learning from one decontextualized behavior."]
+    common_misconceptions: ["Transfer of learning is not a diagnosis or a complete explanation of a person."]
+

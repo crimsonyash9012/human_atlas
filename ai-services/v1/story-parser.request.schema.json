@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.humanatlas.ai/ai-services/v1/story-parser.request.schema.json",
+  "title": "Human Atlas StoryParser Request",
+  "$ref": "bundle.schema.json#/$defs/StoryParserRequest"
+}
+

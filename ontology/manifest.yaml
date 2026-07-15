@@ -1,0 +1,81 @@
+ontology:
+  id: "human_atlas_psychology_ontology"
+  version: "2.0.0"
+  status: "foundational_seed_requires_sme_governance"
+  language: "en"
+  concept_count: 500
+  domain_count: 20
+  schema: "schema.yaml"
+  bibliography: "bibliography.yaml"
+  # architecture_change_v2: The ontology is now stratified into 3 tiers for AI layer access control.
+  # Tier-1 concepts are the only ones passed to Phase 2 (DeepSeek-R1 Bounded Reasoner).
+  # Tier-2 and Tier-3 concepts are available for Phase 3 (Gemini Response) and user browsing only.
+  # Maximum concepts passed to Phase 2: 15 (ranked by relevance to Phase 1 observations).
+  tier_classification:
+    tier_1_core:
+      description: "High-frequency concepts with clear behavioral/emotional signatures; safe for automated hypothesis generation."
+      domains: ["emo_emotions", "bec_behavioral_economics", "def_defense_mechanisms", "mot_motivation", "rel_relationships"]
+      max_concepts_per_phase2_call: 15
+    tier_2_contextual:
+      description: "Domain-specific concepts requiring more narrative context; available to Phase 3 and user browsing."
+      domains: ["att_attachment", "com_communication", "dec_decision_making", "lea_learning", "mem_memory", "tra_trauma", "soc_social_psychology"]
+    tier_3_specialized:
+      description: "Expert-level or high-risk concepts requiring SME review before automated use; never passed to any AI layer without policy override."
+      domains: ["per_personality", "bia_biases", "man_manipulation", "psu_persuasion", "evo_evolutionary_psychology", "ldr_leadership", "neg_negotiation", "mdl_mental_models"]
+  layer_access:
+    phase_1_story_compiler:
+      allowed_tiers: ["tier_1_core"]
+      note: "Phase 1 (Groq) receives only tier-1 emotion labels to constrain extraction vocabulary."
+    phase_2_bounded_reasoner:
+      allowed_tiers: ["tier_1_core"]
+      max_concepts: 15
+      note: "Phase 2 (DeepSeek-R1) receives at most 15 tier-1 concepts relevant to Phase 1 observations."
+    phase_3_response_generator:
+      allowed_tiers: ["tier_1_core", "tier_2_contextual"]
+      note: "Phase 3 (Gemini) may reference tier-1 and tier-2 concepts when generating the user-facing brief."
+    user_browser:
+      allowed_tiers: ["tier_1_core", "tier_2_contextual", "tier_3_specialized"]
+      note: "Users may browse all 500 concepts; tier-3 concepts are shown with elevated safety warnings."
+  domains:
+    - {id: "att_attachment", file: "concepts/att_attachment.yaml", concept_count: 25}
+    - {id: "per_personality", file: "concepts/per_personality.yaml", concept_count: 25}
+    - {id: "com_communication", file: "concepts/com_communication.yaml", concept_count: 25}
+    - {id: "emo_emotions", file: "concepts/emo_emotions.yaml", concept_count: 25}
+    - {id: "bia_biases", file: "concepts/bia_biases.yaml", concept_count: 25}
+    - {id: "def_defense_mechanisms", file: "concepts/def_defense_mechanisms.yaml", concept_count: 25}
+    - {id: "bec_behavioral_economics", file: "concepts/bec_behavioral_economics.yaml", concept_count: 25}
+    - {id: "man_manipulation", file: "concepts/man_manipulation.yaml", concept_count: 25}
+    - {id: "psu_persuasion", file: "concepts/psu_persuasion.yaml", concept_count: 25}
+    - {id: "dec_decision_making", file: "concepts/dec_decision_making.yaml", concept_count: 25}
+    - {id: "mem_memory", file: "concepts/mem_memory.yaml", concept_count: 25}
+    - {id: "tra_trauma", file: "concepts/tra_trauma.yaml", concept_count: 25}
+    - {id: "lea_learning", file: "concepts/lea_learning.yaml", concept_count: 25}
+    - {id: "rel_relationships", file: "concepts/rel_relationships.yaml", concept_count: 25}
+    - {id: "mot_motivation", file: "concepts/mot_motivation.yaml", concept_count: 25}
+    - {id: "evo_evolutionary_psychology", file: "concepts/evo_evolutionary_psychology.yaml", concept_count: 25}
+    - {id: "soc_social_psychology", file: "concepts/soc_social_psychology.yaml", concept_count: 25}
+    - {id: "ldr_leadership", file: "concepts/ldr_leadership.yaml", concept_count: 25}
+    - {id: "neg_negotiation", file: "concepts/neg_negotiation.yaml", concept_count: 25}
+    - {id: "mdl_mental_models", file: "concepts/mdl_mental_models.yaml", concept_count: 25}
+  validation:
+    validated_on: "2026-07-11"
+    checks:
+      yaml_parse: "pass"
+      exact_concept_count: "pass"
+      unique_concept_ids: "pass"
+      required_fields_present: "pass"
+      concept_references_resolve: "pass"
+      bibliography_references_resolve: "pass"
+      reciprocal_parent_child_relations: "pass"
+      nonempty_examples: "pass"
+      nonempty_books: "pass"
+      nonempty_research: "pass"
+      nonempty_warnings: "pass"
+      nonempty_misconceptions: "pass"
+  governance_notes:
+    - "The ontology is a product seed, not a clinical nosology or diagnostic instrument."
+    - "Definitions are concise original summaries and require periodic subject-matter review."
+    - "Research and book references are normalized at domain level in v1; future releases should add concept-specific evidence grading and DOI metadata."
+    - "Runtime concept application must follow Human Atlas evidence, uncertainty, alternative-hypothesis, and user-review rules."
+    - "[v2.0] Tier classification governs which domains may be passed to each AI layer. Tier-3 domains are never used in automated hypothesis generation. Any policy override requires security and safety team sign-off."
+    - "[v2.0] The max_concepts_per_phase2_call limit (15) is enforced by the AI Orchestrator; exceeding it is a policy violation, not a suggestion."

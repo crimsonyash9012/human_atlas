@@ -1,0 +1,330 @@
+ontology:
+  version: "1.0.0"
+  domain: "mot_motivation"
+concepts:
+  - id: "mot_motivation"
+    label: "Motivation"
+    domain: "mot_motivation"
+    definition: "Processes that energize, direct, and sustain goal-related behavior."
+    aliases: []
+    parent_concepts: []
+    child_concepts: ["mot_sources", "mot_needs", "mot_goals", "mot_expectancy_value"]
+    related_concepts: ["dec_decision_making", "per_personality", "lea_learning"]
+    real_world_examples: ["A valued goal and confidence support persistent practice."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Motivation from one decontextualized behavior."]
+    common_misconceptions: ["Motivation is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_sources"
+    label: "Sources of motivation"
+    domain: "mot_motivation"
+    definition: "Reasons and incentives that energize action."
+    aliases: []
+    parent_concepts: ["mot_motivation"]
+    child_concepts: ["mot_intrinsic_motivation", "mot_extrinsic_motivation", "mot_identified_regulation", "mot_introjected_regulation", "mot_amotivation"]
+    related_concepts: ["mot_needs", "mot_goals", "mot_expectancy_value"]
+    real_world_examples: ["Interest and external reward support different behavior."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Sources of motivation from one decontextualized behavior."]
+    common_misconceptions: ["Sources of motivation is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_intrinsic_motivation"
+    label: "Intrinsic motivation"
+    domain: "mot_motivation"
+    definition: "Engaging because an activity is inherently interesting or satisfying."
+    aliases: []
+    parent_concepts: ["mot_sources"]
+    child_concepts: []
+    related_concepts: ["mot_extrinsic_motivation", "mot_identified_regulation", "mot_introjected_regulation"]
+    real_world_examples: ["Someone reads from curiosity."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Intrinsic motivation from one decontextualized behavior."]
+    common_misconceptions: ["Intrinsic motivation is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_extrinsic_motivation"
+    label: "Extrinsic motivation"
+    domain: "mot_motivation"
+    definition: "Engaging for separable outcomes or pressures."
+    aliases: []
+    parent_concepts: ["mot_sources"]
+    child_concepts: []
+    related_concepts: ["mot_intrinsic_motivation", "mot_identified_regulation", "mot_introjected_regulation"]
+    real_world_examples: ["A bonus encourages completion."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Extrinsic motivation from one decontextualized behavior."]
+    common_misconceptions: ["Extrinsic motivation is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_identified_regulation"
+    label: "Identified regulation"
+    domain: "mot_motivation"
+    definition: "Action accepted as personally important despite not being enjoyable."
+    aliases: []
+    parent_concepts: ["mot_sources"]
+    child_concepts: []
+    related_concepts: ["mot_intrinsic_motivation", "mot_extrinsic_motivation", "mot_introjected_regulation"]
+    real_world_examples: ["Exercise is chosen for health."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Identified regulation from one decontextualized behavior."]
+    common_misconceptions: ["Identified regulation is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_introjected_regulation"
+    label: "Introjected regulation"
+    domain: "mot_motivation"
+    definition: "Action driven by internal pressure such as guilt or contingent worth."
+    aliases: []
+    parent_concepts: ["mot_sources"]
+    child_concepts: []
+    related_concepts: ["mot_intrinsic_motivation", "mot_extrinsic_motivation", "mot_identified_regulation"]
+    real_world_examples: ["Someone works to avoid shame."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Introjected regulation from one decontextualized behavior."]
+    common_misconceptions: ["Introjected regulation is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_amotivation"
+    label: "Amotivation"
+    domain: "mot_motivation"
+    definition: "Lack of intention due to low value, efficacy, or contingency."
+    aliases: []
+    parent_concepts: ["mot_sources"]
+    child_concepts: []
+    related_concepts: ["mot_intrinsic_motivation", "mot_extrinsic_motivation", "mot_identified_regulation"]
+    real_world_examples: ["A learner sees no point in trying."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Amotivation from one decontextualized behavior."]
+    common_misconceptions: ["Amotivation is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_needs"
+    label: "Psychological needs"
+    domain: "mot_motivation"
+    definition: "Experiences supporting high-quality motivation and wellbeing."
+    aliases: []
+    parent_concepts: ["mot_motivation"]
+    child_concepts: ["mot_autonomy_need", "mot_competence_need", "mot_relatedness_need", "mot_belonging_mot", "mot_need_support"]
+    related_concepts: ["mot_sources", "mot_goals", "mot_expectancy_value"]
+    real_world_examples: ["Choice, competence, and connection affect engagement."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Psychological needs from one decontextualized behavior."]
+    common_misconceptions: ["Psychological needs is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_autonomy_need"
+    label: "Autonomy need"
+    domain: "mot_motivation"
+    definition: "Need to experience meaningful volition and self-endorsement."
+    aliases: []
+    parent_concepts: ["mot_needs"]
+    child_concepts: []
+    related_concepts: ["mot_competence_need", "mot_relatedness_need", "mot_belonging_mot"]
+    real_world_examples: ["A worker chooses how to approach a task."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Autonomy need from one decontextualized behavior."]
+    common_misconceptions: ["Autonomy need is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_competence_need"
+    label: "Competence need"
+    domain: "mot_motivation"
+    definition: "Need to feel effective and capable of growth."
+    aliases: []
+    parent_concepts: ["mot_needs"]
+    child_concepts: []
+    related_concepts: ["mot_autonomy_need", "mot_relatedness_need", "mot_belonging_mot"]
+    real_world_examples: ["Progress feedback builds mastery."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Competence need from one decontextualized behavior."]
+    common_misconceptions: ["Competence need is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_relatedness_need"
+    label: "Relatedness need"
+    domain: "mot_motivation"
+    definition: "Need to feel connected, cared for, and significant."
+    aliases: []
+    parent_concepts: ["mot_needs"]
+    child_concepts: []
+    related_concepts: ["mot_autonomy_need", "mot_competence_need", "mot_belonging_mot"]
+    real_world_examples: ["Team belonging supports persistence."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Relatedness need from one decontextualized behavior."]
+    common_misconceptions: ["Relatedness need is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_belonging_mot"
+    label: "Belonging motivation"
+    domain: "mot_motivation"
+    definition: "Drive to form and maintain meaningful social bonds."
+    aliases: []
+    parent_concepts: ["mot_needs"]
+    child_concepts: []
+    related_concepts: ["mot_autonomy_need", "mot_competence_need", "mot_relatedness_need"]
+    real_world_examples: ["A newcomer seeks group inclusion."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Belonging motivation from one decontextualized behavior."]
+    common_misconceptions: ["Belonging motivation is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_need_support"
+    label: "Need-supportive context"
+    domain: "mot_motivation"
+    definition: "Environment supporting autonomy, competence, and relatedness."
+    aliases: []
+    parent_concepts: ["mot_needs"]
+    child_concepts: []
+    related_concepts: ["mot_autonomy_need", "mot_competence_need", "mot_relatedness_need"]
+    real_world_examples: ["A teacher offers rationale, choice, and guidance."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Need-supportive context from one decontextualized behavior."]
+    common_misconceptions: ["Need-supportive context is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_goals"
+    label: "Goal processes"
+    domain: "mot_motivation"
+    definition: "How goals are formed, pursued, monitored, and revised."
+    aliases: []
+    parent_concepts: ["mot_motivation"]
+    child_concepts: ["mot_goal_setting", "mot_goal_commitment", "mot_goal_proximity", "mot_implementation_intention", "mot_goal_disengagement"]
+    related_concepts: ["mot_sources", "mot_needs", "mot_expectancy_value"]
+    real_world_examples: ["A specific goal directs effort and feedback."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Goal processes from one decontextualized behavior."]
+    common_misconceptions: ["Goal processes is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_goal_setting"
+    label: "Goal setting"
+    domain: "mot_motivation"
+    definition: "Establishing a desired future outcome or standard."
+    aliases: []
+    parent_concepts: ["mot_goals"]
+    child_concepts: []
+    related_concepts: ["mot_goal_commitment", "mot_goal_proximity", "mot_implementation_intention"]
+    real_world_examples: ["A runner targets a specific distance."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Goal setting from one decontextualized behavior."]
+    common_misconceptions: ["Goal setting is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_goal_commitment"
+    label: "Goal commitment"
+    domain: "mot_motivation"
+    definition: "Determination to pursue a goal."
+    aliases: []
+    parent_concepts: ["mot_goals"]
+    child_concepts: []
+    related_concepts: ["mot_goal_setting", "mot_goal_proximity", "mot_implementation_intention"]
+    real_world_examples: ["A public plan strengthens follow-through."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Goal commitment from one decontextualized behavior."]
+    common_misconceptions: ["Goal commitment is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_goal_proximity"
+    label: "Goal proximity"
+    domain: "mot_motivation"
+    definition: "Perceived closeness to completion and its motivational effects."
+    aliases: []
+    parent_concepts: ["mot_goals"]
+    child_concepts: []
+    related_concepts: ["mot_goal_setting", "mot_goal_commitment", "mot_implementation_intention"]
+    real_world_examples: ["Progress accelerates near a finish line."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Goal proximity from one decontextualized behavior."]
+    common_misconceptions: ["Goal proximity is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_implementation_intention"
+    label: "Implementation intention"
+    domain: "mot_motivation"
+    definition: "If-then plan linking a cue to action."
+    aliases: []
+    parent_concepts: ["mot_goals"]
+    child_concepts: []
+    related_concepts: ["mot_goal_setting", "mot_goal_commitment", "mot_goal_proximity"]
+    real_world_examples: ["After lunch, a person plans to walk."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Implementation intention from one decontextualized behavior."]
+    common_misconceptions: ["Implementation intention is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_goal_disengagement"
+    label: "Goal disengagement"
+    domain: "mot_motivation"
+    definition: "Reducing commitment to an unattainable or costly goal."
+    aliases: []
+    parent_concepts: ["mot_goals"]
+    child_concepts: []
+    related_concepts: ["mot_goal_setting", "mot_goal_commitment", "mot_goal_proximity"]
+    real_world_examples: ["A person releases an obsolete plan."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Goal disengagement from one decontextualized behavior."]
+    common_misconceptions: ["Goal disengagement is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_expectancy_value"
+    label: "Expectancy and persistence"
+    domain: "mot_motivation"
+    definition: "Beliefs and values shaping effort and continuation."
+    aliases: []
+    parent_concepts: ["mot_motivation"]
+    child_concepts: ["mot_expectancy", "mot_task_value", "mot_achievement_motivation", "mot_grit", "mot_learned_helplessness"]
+    related_concepts: ["mot_sources", "mot_needs", "mot_goals"]
+    real_world_examples: ["People persist when success seems possible and worthwhile."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Expectancy and persistence from one decontextualized behavior."]
+    common_misconceptions: ["Expectancy and persistence is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_expectancy"
+    label: "Expectancy"
+    domain: "mot_motivation"
+    definition: "Belief that effort or action will produce performance or outcome."
+    aliases: []
+    parent_concepts: ["mot_expectancy_value"]
+    child_concepts: []
+    related_concepts: ["mot_task_value", "mot_achievement_motivation", "mot_grit"]
+    real_world_examples: ["Practice seems likely to improve skill."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Expectancy from one decontextualized behavior."]
+    common_misconceptions: ["Expectancy is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_task_value"
+    label: "Task value"
+    domain: "mot_motivation"
+    definition: "Perceived importance, interest, utility, or cost of an activity."
+    aliases: []
+    parent_concepts: ["mot_expectancy_value"]
+    child_concepts: []
+    related_concepts: ["mot_expectancy", "mot_achievement_motivation", "mot_grit"]
+    real_world_examples: ["A course matters for a career goal."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Task value from one decontextualized behavior."]
+    common_misconceptions: ["Task value is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_achievement_motivation"
+    label: "Achievement motivation"
+    domain: "mot_motivation"
+    definition: "Tendency to pursue competence and valued standards."
+    aliases: []
+    parent_concepts: ["mot_expectancy_value"]
+    child_concepts: []
+    related_concepts: ["mot_expectancy", "mot_task_value", "mot_grit"]
+    real_world_examples: ["A student seeks challenging work."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Achievement motivation from one decontextualized behavior."]
+    common_misconceptions: ["Achievement motivation is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_grit"
+    label: "Grit"
+    domain: "mot_motivation"
+    definition: "Perseverance and passion toward long-term goals; predictive scope is debated."
+    aliases: []
+    parent_concepts: ["mot_expectancy_value"]
+    child_concepts: []
+    related_concepts: ["mot_expectancy", "mot_task_value", "mot_achievement_motivation"]
+    real_world_examples: ["A musician practices over years."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Grit from one decontextualized behavior."]
+    common_misconceptions: ["Grit is not a diagnosis or a complete explanation of a person."]
+  - id: "mot_learned_helplessness"
+    label: "Learned helplessness"
+    domain: "mot_motivation"
+    definition: "Reduced effort after learning that outcomes seem uncontrollable."
+    aliases: []
+    parent_concepts: ["mot_expectancy_value"]
+    child_concepts: []
+    related_concepts: ["mot_expectancy", "mot_task_value", "mot_achievement_motivation"]
+    real_world_examples: ["Repeated uncontrollable failure suppresses attempts."]
+    book_refs: ["book_mot_1", "book_mot_2"]
+    research_refs: ["res_mot_1", "res_mot_2"]
+    warnings: ["Motivation is not a fixed amount or moral virtue; opportunity, resources, emotion, and context matter.", "Do not infer Learned helplessness from one decontextualized behavior."]
+    common_misconceptions: ["Learned helplessness is not a diagnosis or a complete explanation of a person."]
+

@@ -1,0 +1,330 @@
+ontology:
+  version: "1.0.0"
+  domain: "def_defense_mechanisms"
+concepts:
+  - id: "def_defense_mechanisms"
+    label: "Defense Mechanisms"
+    domain: "def_defense_mechanisms"
+    definition: "Processes that reduce conflict, anxiety, or threats to self-coherence by altering attention, feeling, or interpretation."
+    aliases: []
+    parent_concepts: []
+    child_concepts: ["def_reality_distortion", "def_avoidance_redirection", "def_reinterpretation", "def_adaptive"]
+    related_concepts: ["emo_emotions", "tra_trauma", "per_personality"]
+    real_world_examples: ["A person minimizes a rejection to reduce distress."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Defense Mechanisms from one decontextualized behavior."]
+    common_misconceptions: ["Defense Mechanisms is not a diagnosis or a complete explanation of a person."]
+  - id: "def_reality_distortion"
+    label: "Reality-distorting defenses"
+    domain: "def_defense_mechanisms"
+    definition: "Defenses that substantially reshape or refuse aspects of experience."
+    aliases: []
+    parent_concepts: ["def_defense_mechanisms"]
+    child_concepts: ["def_denial", "def_distortion", "def_splitting", "def_primitive_idealization", "def_omnipotent_control"]
+    related_concepts: ["def_avoidance_redirection", "def_reinterpretation", "def_adaptive"]
+    real_world_examples: ["Someone treats painful evidence as if it did not exist."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Reality-distorting defenses from one decontextualized behavior."]
+    common_misconceptions: ["Reality-distorting defenses is not a diagnosis or a complete explanation of a person."]
+  - id: "def_denial"
+    label: "Denial"
+    domain: "def_defense_mechanisms"
+    definition: "Failure or refusal to acknowledge an experience or implication that feels threatening."
+    aliases: []
+    parent_concepts: ["def_reality_distortion"]
+    child_concepts: []
+    related_concepts: ["def_distortion", "def_splitting", "def_primitive_idealization"]
+    real_world_examples: ["A person acts as if a clear loss has not occurred."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Denial from one decontextualized behavior."]
+    common_misconceptions: ["Denial is not a diagnosis or a complete explanation of a person."]
+  - id: "def_distortion"
+    label: "Distortion"
+    domain: "def_defense_mechanisms"
+    definition: "Major reshaping of perceived reality to fit internal needs or fears."
+    aliases: []
+    parent_concepts: ["def_reality_distortion"]
+    child_concepts: []
+    related_concepts: ["def_denial", "def_splitting", "def_primitive_idealization"]
+    real_world_examples: ["Neutral events are recast as proof of persecution."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Distortion from one decontextualized behavior."]
+    common_misconceptions: ["Distortion is not a diagnosis or a complete explanation of a person."]
+  - id: "def_splitting"
+    label: "Splitting"
+    domain: "def_defense_mechanisms"
+    definition: "Representing self or others in polarized all-good or all-bad terms."
+    aliases: []
+    parent_concepts: ["def_reality_distortion"]
+    child_concepts: []
+    related_concepts: ["def_denial", "def_distortion", "def_primitive_idealization"]
+    real_world_examples: ["A trusted person becomes entirely terrible after one disappointment."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Splitting from one decontextualized behavior."]
+    common_misconceptions: ["Splitting is not a diagnosis or a complete explanation of a person."]
+  - id: "def_primitive_idealization"
+    label: "Primitive idealization"
+    domain: "def_defense_mechanisms"
+    definition: "Exaggerating another person's positive qualities to preserve safety or certainty."
+    aliases: []
+    parent_concepts: ["def_reality_distortion"]
+    child_concepts: []
+    related_concepts: ["def_denial", "def_distortion", "def_splitting"]
+    real_world_examples: ["A new mentor is treated as incapable of error."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Primitive idealization from one decontextualized behavior."]
+    common_misconceptions: ["Primitive idealization is not a diagnosis or a complete explanation of a person."]
+  - id: "def_omnipotent_control"
+    label: "Omnipotent control"
+    domain: "def_defense_mechanisms"
+    definition: "Defensive belief that one can control outcomes or other people beyond realistic limits."
+    aliases: []
+    parent_concepts: ["def_reality_distortion"]
+    child_concepts: []
+    related_concepts: ["def_denial", "def_distortion", "def_splitting"]
+    real_world_examples: ["Someone treats another's independent choice as fully controllable."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Omnipotent control from one decontextualized behavior."]
+    common_misconceptions: ["Omnipotent control is not a diagnosis or a complete explanation of a person."]
+  - id: "def_avoidance_redirection"
+    label: "Avoidance and redirection"
+    domain: "def_defense_mechanisms"
+    definition: "Defenses that avoid, isolate, or redirect distressing content."
+    aliases: []
+    parent_concepts: ["def_defense_mechanisms"]
+    child_concepts: ["def_repression", "def_suppression", "def_displacement", "def_defensive_avoidance", "def_isolation_of_affect"]
+    related_concepts: ["def_reality_distortion", "def_reinterpretation", "def_adaptive"]
+    real_world_examples: ["Anger toward a powerful person is redirected elsewhere."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Avoidance and redirection from one decontextualized behavior."]
+    common_misconceptions: ["Avoidance and redirection is not a diagnosis or a complete explanation of a person."]
+  - id: "def_repression"
+    label: "Repression"
+    domain: "def_defense_mechanisms"
+    definition: "Hypothesized exclusion of distressing mental content from awareness."
+    aliases: []
+    parent_concepts: ["def_avoidance_redirection"]
+    child_concepts: []
+    related_concepts: ["def_suppression", "def_displacement", "def_defensive_avoidance"]
+    real_world_examples: ["A painful conflict appears inaccessible while influencing reactions."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Repression from one decontextualized behavior."]
+    common_misconceptions: ["Repression is not a diagnosis or a complete explanation of a person."]
+  - id: "def_suppression"
+    label: "Suppression"
+    domain: "def_defense_mechanisms"
+    definition: "Conscious postponement of attention to distressing thoughts or feelings."
+    aliases: []
+    parent_concepts: ["def_avoidance_redirection"]
+    child_concepts: []
+    related_concepts: ["def_repression", "def_displacement", "def_defensive_avoidance"]
+    real_world_examples: ["Someone sets worry aside until after an exam."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Suppression from one decontextualized behavior."]
+    common_misconceptions: ["Suppression is not a diagnosis or a complete explanation of a person."]
+  - id: "def_displacement"
+    label: "Displacement"
+    domain: "def_defense_mechanisms"
+    definition: "Redirecting emotion from a threatening target to a safer one."
+    aliases: []
+    parent_concepts: ["def_avoidance_redirection"]
+    child_concepts: []
+    related_concepts: ["def_repression", "def_suppression", "def_defensive_avoidance"]
+    real_world_examples: ["Frustration with a supervisor is taken out on family."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Displacement from one decontextualized behavior."]
+    common_misconceptions: ["Displacement is not a diagnosis or a complete explanation of a person."]
+  - id: "def_defensive_avoidance"
+    label: "Defensive avoidance"
+    domain: "def_defense_mechanisms"
+    definition: "Reducing contact with cues, thoughts, or situations that evoke distress."
+    aliases: []
+    parent_concepts: ["def_avoidance_redirection"]
+    child_concepts: []
+    related_concepts: ["def_repression", "def_suppression", "def_displacement"]
+    real_world_examples: ["A person repeatedly avoids opening a difficult email."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Defensive avoidance from one decontextualized behavior."]
+    common_misconceptions: ["Defensive avoidance is not a diagnosis or a complete explanation of a person."]
+  - id: "def_isolation_of_affect"
+    label: "Isolation of affect"
+    domain: "def_defense_mechanisms"
+    definition: "Separating emotional experience from associated ideas or events."
+    aliases: []
+    parent_concepts: ["def_avoidance_redirection"]
+    child_concepts: []
+    related_concepts: ["def_repression", "def_suppression", "def_displacement"]
+    real_world_examples: ["A frightening event is described with striking detachment."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Isolation of affect from one decontextualized behavior."]
+    common_misconceptions: ["Isolation of affect is not a diagnosis or a complete explanation of a person."]
+  - id: "def_reinterpretation"
+    label: "Reinterpretive defenses"
+    domain: "def_defense_mechanisms"
+    definition: "Defenses that change explanation or meaning while preserving some awareness."
+    aliases: []
+    parent_concepts: ["def_defense_mechanisms"]
+    child_concepts: ["def_rationalization", "def_intellectualization", "def_projection", "def_reaction_formation", "def_undoing"]
+    related_concepts: ["def_reality_distortion", "def_avoidance_redirection", "def_adaptive"]
+    real_world_examples: ["A self-protective explanation makes a setback easier to tolerate."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Reinterpretive defenses from one decontextualized behavior."]
+    common_misconceptions: ["Reinterpretive defenses is not a diagnosis or a complete explanation of a person."]
+  - id: "def_rationalization"
+    label: "Rationalization"
+    domain: "def_defense_mechanisms"
+    definition: "Offering a plausible self-protective explanation that may obscure other motives."
+    aliases: []
+    parent_concepts: ["def_reinterpretation"]
+    child_concepts: []
+    related_concepts: ["def_intellectualization", "def_projection", "def_reaction_formation"]
+    real_world_examples: ["A rejected applicant says the role was never desirable."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Rationalization from one decontextualized behavior."]
+    common_misconceptions: ["Rationalization is not a diagnosis or a complete explanation of a person."]
+  - id: "def_intellectualization"
+    label: "Intellectualization"
+    domain: "def_defense_mechanisms"
+    definition: "Emphasizing abstract analysis to distance from emotional impact."
+    aliases: []
+    parent_concepts: ["def_reinterpretation"]
+    child_concepts: []
+    related_concepts: ["def_rationalization", "def_projection", "def_reaction_formation"]
+    real_world_examples: ["Someone discusses grief only in technical terms."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Intellectualization from one decontextualized behavior."]
+    common_misconceptions: ["Intellectualization is not a diagnosis or a complete explanation of a person."]
+  - id: "def_projection"
+    label: "Projection"
+    domain: "def_defense_mechanisms"
+    definition: "Attributing one's own unacceptable feeling or impulse to another person."
+    aliases: []
+    parent_concepts: ["def_reinterpretation"]
+    child_concepts: []
+    related_concepts: ["def_rationalization", "def_intellectualization", "def_reaction_formation"]
+    real_world_examples: ["Someone experiencing hostility insists everyone else is hostile."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Projection from one decontextualized behavior."]
+    common_misconceptions: ["Projection is not a diagnosis or a complete explanation of a person."]
+  - id: "def_reaction_formation"
+    label: "Reaction formation"
+    domain: "def_defense_mechanisms"
+    definition: "Expressing an attitude opposite to a threatening impulse."
+    aliases: []
+    parent_concepts: ["def_reinterpretation"]
+    child_concepts: []
+    related_concepts: ["def_rationalization", "def_intellectualization", "def_projection"]
+    real_world_examples: ["Exaggerated friendliness may cover resentment."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Reaction formation from one decontextualized behavior."]
+    common_misconceptions: ["Reaction formation is not a diagnosis or a complete explanation of a person."]
+  - id: "def_undoing"
+    label: "Undoing"
+    domain: "def_defense_mechanisms"
+    definition: "Attempting symbolically to cancel a thought, feeling, or act."
+    aliases: []
+    parent_concepts: ["def_reinterpretation"]
+    child_concepts: []
+    related_concepts: ["def_rationalization", "def_intellectualization", "def_projection"]
+    real_world_examples: ["An excessive gift follows a hurtful remark as if erasing it."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Undoing from one decontextualized behavior."]
+    common_misconceptions: ["Undoing is not a diagnosis or a complete explanation of a person."]
+  - id: "def_adaptive"
+    label: "More adaptive defenses"
+    domain: "def_defense_mechanisms"
+    definition: "Defenses that regulate distress while largely preserving reality and functioning."
+    aliases: []
+    parent_concepts: ["def_defense_mechanisms"]
+    child_concepts: ["def_humor_defense", "def_sublimation", "def_anticipation", "def_altruism_defense", "def_self_observation"]
+    related_concepts: ["def_reality_distortion", "def_avoidance_redirection", "def_reinterpretation"]
+    real_world_examples: ["Humor makes pain bearable without denying it."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer More adaptive defenses from one decontextualized behavior."]
+    common_misconceptions: ["More adaptive defenses is not a diagnosis or a complete explanation of a person."]
+  - id: "def_humor_defense"
+    label: "Humor as defense"
+    domain: "def_defense_mechanisms"
+    definition: "Finding comic perspective while maintaining contact with painful reality."
+    aliases: []
+    parent_concepts: ["def_adaptive"]
+    child_concepts: []
+    related_concepts: ["def_sublimation", "def_anticipation", "def_altruism_defense"]
+    real_world_examples: ["A patient jokes gently about recovery while acknowledging difficulty."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Humor as defense from one decontextualized behavior."]
+    common_misconceptions: ["Humor as defense is not a diagnosis or a complete explanation of a person."]
+  - id: "def_sublimation"
+    label: "Sublimation"
+    domain: "def_defense_mechanisms"
+    definition: "Channeling difficult impulses into constructive activity."
+    aliases: []
+    parent_concepts: ["def_adaptive"]
+    child_concepts: []
+    related_concepts: ["def_humor_defense", "def_anticipation", "def_altruism_defense"]
+    real_world_examples: ["Aggressive energy is directed into disciplined sport."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Sublimation from one decontextualized behavior."]
+    common_misconceptions: ["Sublimation is not a diagnosis or a complete explanation of a person."]
+  - id: "def_anticipation"
+    label: "Anticipation"
+    domain: "def_defense_mechanisms"
+    definition: "Realistic preparation for expected discomfort or difficulty."
+    aliases: []
+    parent_concepts: ["def_adaptive"]
+    child_concepts: []
+    related_concepts: ["def_humor_defense", "def_sublimation", "def_altruism_defense"]
+    real_world_examples: ["A person plans support before a stressful anniversary."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Anticipation from one decontextualized behavior."]
+    common_misconceptions: ["Anticipation is not a diagnosis or a complete explanation of a person."]
+  - id: "def_altruism_defense"
+    label: "Altruism as defense"
+    domain: "def_defense_mechanisms"
+    definition: "Managing conflict partly through constructive service to others."
+    aliases: []
+    parent_concepts: ["def_adaptive"]
+    child_concepts: []
+    related_concepts: ["def_humor_defense", "def_sublimation", "def_anticipation"]
+    real_world_examples: ["Someone transforms grief into community support."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Altruism as defense from one decontextualized behavior."]
+    common_misconceptions: ["Altruism as defense is not a diagnosis or a complete explanation of a person."]
+  - id: "def_self_observation"
+    label: "Self-observation"
+    domain: "def_defense_mechanisms"
+    definition: "Reflective awareness of reactions without immediate enactment or denial."
+    aliases: []
+    parent_concepts: ["def_adaptive"]
+    child_concepts: []
+    related_concepts: ["def_humor_defense", "def_sublimation", "def_anticipation"]
+    real_world_examples: ["A person notices defensiveness and pauses."]
+    book_refs: ["book_def_1", "book_def_2"]
+    research_refs: ["res_def_1", "res_def_2"]
+    warnings: ["Defense labels are interpretive and theory-dependent; never treat them as diagnoses or hidden truth.", "Do not infer Self-observation from one decontextualized behavior."]
+    common_misconceptions: ["Self-observation is not a diagnosis or a complete explanation of a person."]
+

@@ -1,0 +1,330 @@
+ontology:
+  version: "1.0.0"
+  domain: "evo_evolutionary_psychology"
+concepts:
+  - id: "evo_evolutionary_psychology"
+    label: "Evolutionary Psychology"
+    domain: "evo_evolutionary_psychology"
+    definition: "Study of psychological design and behavior using evolutionary processes, functions, tradeoffs, and history."
+    aliases: []
+    parent_concepts: []
+    child_concepts: ["evo_foundations", "evo_tradeoffs", "evo_cooperation", "evo_mating"]
+    related_concepts: ["soc_social_psychology", "mot_motivation", "rel_relationships"]
+    real_world_examples: ["Researchers ask what recurrent problem a behavior may have addressed."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Evolutionary Psychology from one decontextualized behavior."]
+    common_misconceptions: ["Evolutionary Psychology is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_foundations"
+    label: "Evolutionary foundations"
+    domain: "evo_evolutionary_psychology"
+    definition: "Core principles used to formulate evolutionary hypotheses."
+    aliases: []
+    parent_concepts: ["evo_evolutionary_psychology"]
+    child_concepts: ["evo_natural_selection", "evo_sexual_selection", "evo_inclusive_fitness", "evo_adaptation", "evo_byproduct"]
+    related_concepts: ["evo_tradeoffs", "evo_cooperation", "evo_mating"]
+    real_world_examples: ["A trait is examined for selection, byproduct, and drift explanations."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Evolutionary foundations from one decontextualized behavior."]
+    common_misconceptions: ["Evolutionary foundations is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_natural_selection"
+    label: "Natural selection"
+    domain: "evo_evolutionary_psychology"
+    definition: "Differential reproduction of heritable variants across generations."
+    aliases: []
+    parent_concepts: ["evo_foundations"]
+    child_concepts: []
+    related_concepts: ["evo_sexual_selection", "evo_inclusive_fitness", "evo_adaptation"]
+    real_world_examples: ["Traits affecting survival and reproduction change in frequency."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Natural selection from one decontextualized behavior."]
+    common_misconceptions: ["Natural selection is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_sexual_selection"
+    label: "Sexual selection"
+    domain: "evo_evolutionary_psychology"
+    definition: "Selection arising from competition for mates and mate choice."
+    aliases: []
+    parent_concepts: ["evo_foundations"]
+    child_concepts: []
+    related_concepts: ["evo_natural_selection", "evo_inclusive_fitness", "evo_adaptation"]
+    real_world_examples: ["Display traits affect mating success."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Sexual selection from one decontextualized behavior."]
+    common_misconceptions: ["Sexual selection is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_inclusive_fitness"
+    label: "Inclusive fitness"
+    domain: "evo_evolutionary_psychology"
+    definition: "Genetic success through direct reproduction and effects on relatives' reproduction."
+    aliases: []
+    parent_concepts: ["evo_foundations"]
+    child_concepts: []
+    related_concepts: ["evo_natural_selection", "evo_sexual_selection", "evo_adaptation"]
+    real_world_examples: ["Helping close kin can affect shared genes."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Inclusive fitness from one decontextualized behavior."]
+    common_misconceptions: ["Inclusive fitness is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_adaptation"
+    label: "Adaptation"
+    domain: "evo_evolutionary_psychology"
+    definition: "Heritable feature shaped by selection because it solved a recurrent problem."
+    aliases: []
+    parent_concepts: ["evo_foundations"]
+    child_concepts: []
+    related_concepts: ["evo_natural_selection", "evo_sexual_selection", "evo_inclusive_fitness"]
+    real_world_examples: ["Protective fear responses may reflect selected design."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Adaptation from one decontextualized behavior."]
+    common_misconceptions: ["Adaptation is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_byproduct"
+    label: "Evolutionary byproduct"
+    domain: "evo_evolutionary_psychology"
+    definition: "Feature arising as a side effect of adaptations rather than direct selection."
+    aliases: []
+    parent_concepts: ["evo_foundations"]
+    child_concepts: []
+    related_concepts: ["evo_natural_selection", "evo_sexual_selection", "evo_inclusive_fitness"]
+    real_world_examples: ["Reading uses capacities not selected specifically for literacy."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Evolutionary byproduct from one decontextualized behavior."]
+    common_misconceptions: ["Evolutionary byproduct is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_tradeoffs"
+    label: "Life-history tradeoffs"
+    domain: "evo_evolutionary_psychology"
+    definition: "Allocation tradeoffs among growth, maintenance, mating, and parenting."
+    aliases: []
+    parent_concepts: ["evo_evolutionary_psychology"]
+    child_concepts: ["evo_parental_investment", "evo_mating_effort", "evo_parenting_effort", "evo_life_history_strategy", "evo_costly_signaling"]
+    related_concepts: ["evo_foundations", "evo_cooperation", "evo_mating"]
+    real_world_examples: ["Investment in one domain reduces resources for another."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Life-history tradeoffs from one decontextualized behavior."]
+    common_misconceptions: ["Life-history tradeoffs is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_parental_investment"
+    label: "Parental investment"
+    domain: "evo_evolutionary_psychology"
+    definition: "Resources devoted to offspring that increase their prospects at cost to alternatives."
+    aliases: []
+    parent_concepts: ["evo_tradeoffs"]
+    child_concepts: []
+    related_concepts: ["evo_mating_effort", "evo_parenting_effort", "evo_life_history_strategy"]
+    real_world_examples: ["Long childcare limits other investment."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Parental investment from one decontextualized behavior."]
+    common_misconceptions: ["Parental investment is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_mating_effort"
+    label: "Mating effort"
+    domain: "evo_evolutionary_psychology"
+    definition: "Resources directed toward attracting and retaining mates."
+    aliases: []
+    parent_concepts: ["evo_tradeoffs"]
+    child_concepts: []
+    related_concepts: ["evo_parental_investment", "evo_parenting_effort", "evo_life_history_strategy"]
+    real_world_examples: ["Time is spent on courtship."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Mating effort from one decontextualized behavior."]
+    common_misconceptions: ["Mating effort is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_parenting_effort"
+    label: "Parenting effort"
+    domain: "evo_evolutionary_psychology"
+    definition: "Resources directed toward offspring care and development."
+    aliases: []
+    parent_concepts: ["evo_tradeoffs"]
+    child_concepts: []
+    related_concepts: ["evo_parental_investment", "evo_mating_effort", "evo_life_history_strategy"]
+    real_world_examples: ["Parents invest in feeding and teaching."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Parenting effort from one decontextualized behavior."]
+    common_misconceptions: ["Parenting effort is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_life_history_strategy"
+    label: "Life-history strategy"
+    domain: "evo_evolutionary_psychology"
+    definition: "Pattern of allocating time and energy across life functions; human application is complex."
+    aliases: []
+    parent_concepts: ["evo_tradeoffs"]
+    child_concepts: []
+    related_concepts: ["evo_parental_investment", "evo_mating_effort", "evo_parenting_effort"]
+    real_world_examples: ["Resource predictability affects planning tradeoffs."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Life-history strategy from one decontextualized behavior."]
+    common_misconceptions: ["Life-history strategy is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_costly_signaling"
+    label: "Costly signaling"
+    domain: "evo_evolutionary_psychology"
+    definition: "Costly behavior that may credibly convey underlying quality or commitment."
+    aliases: []
+    parent_concepts: ["evo_tradeoffs"]
+    child_concepts: []
+    related_concepts: ["evo_parental_investment", "evo_mating_effort", "evo_parenting_effort"]
+    real_world_examples: ["A hard-to-fake sacrifice signals dedication."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Costly signaling from one decontextualized behavior."]
+    common_misconceptions: ["Costly signaling is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_cooperation"
+    label: "Cooperation and conflict"
+    domain: "evo_evolutionary_psychology"
+    definition: "Evolutionary accounts of helping, reciprocity, competition, and group life."
+    aliases: []
+    parent_concepts: ["evo_evolutionary_psychology"]
+    child_concepts: ["evo_reciprocal_altruism", "evo_kin_selection", "evo_cooperation_evo", "evo_cheater_detection", "evo_coalitional_psychology"]
+    related_concepts: ["evo_foundations", "evo_tradeoffs", "evo_mating"]
+    real_world_examples: ["Repeated interaction can support cooperation."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Cooperation and conflict from one decontextualized behavior."]
+    common_misconceptions: ["Cooperation and conflict is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_reciprocal_altruism"
+    label: "Reciprocal altruism"
+    domain: "evo_evolutionary_psychology"
+    definition: "Helping that can be favored when benefits are returned across repeated interaction."
+    aliases: []
+    parent_concepts: ["evo_cooperation"]
+    child_concepts: []
+    related_concepts: ["evo_kin_selection", "evo_cooperation_evo", "evo_cheater_detection"]
+    real_world_examples: ["Partners exchange support over time."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Reciprocal altruism from one decontextualized behavior."]
+    common_misconceptions: ["Reciprocal altruism is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_kin_selection"
+    label: "Kin selection"
+    domain: "evo_evolutionary_psychology"
+    definition: "Selection favoring behavior benefiting genetic relatives under relevant cost-benefit conditions."
+    aliases: []
+    parent_concepts: ["evo_cooperation"]
+    child_concepts: []
+    related_concepts: ["evo_reciprocal_altruism", "evo_cooperation_evo", "evo_cheater_detection"]
+    real_world_examples: ["Alarm behavior protects close kin."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Kin selection from one decontextualized behavior."]
+    common_misconceptions: ["Kin selection is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_cooperation_evo"
+    label: "Cooperation"
+    domain: "evo_evolutionary_psychology"
+    definition: "Joint action producing mutual or shared benefit."
+    aliases: []
+    parent_concepts: ["evo_cooperation"]
+    child_concepts: []
+    related_concepts: ["evo_reciprocal_altruism", "evo_kin_selection", "evo_cheater_detection"]
+    real_world_examples: ["Hunters coordinate effort."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Cooperation from one decontextualized behavior."]
+    common_misconceptions: ["Cooperation is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_cheater_detection"
+    label: "Cheater detection"
+    domain: "evo_evolutionary_psychology"
+    definition: "Proposed sensitivity to violations of social exchange rules."
+    aliases: []
+    parent_concepts: ["evo_cooperation"]
+    child_concepts: []
+    related_concepts: ["evo_reciprocal_altruism", "evo_kin_selection", "evo_cooperation_evo"]
+    real_world_examples: ["A group notices someone taking benefits without contributing."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Cheater detection from one decontextualized behavior."]
+    common_misconceptions: ["Cheater detection is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_coalitional_psychology"
+    label: "Coalitional psychology"
+    domain: "evo_evolutionary_psychology"
+    definition: "Processes related to alliance formation, loyalty, and intergroup competition."
+    aliases: []
+    parent_concepts: ["evo_cooperation"]
+    child_concepts: []
+    related_concepts: ["evo_reciprocal_altruism", "evo_kin_selection", "evo_cooperation_evo"]
+    real_world_examples: ["People track who supports whom."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Coalitional psychology from one decontextualized behavior."]
+    common_misconceptions: ["Coalitional psychology is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_mating"
+    label: "Mate choice and relationships"
+    domain: "evo_evolutionary_psychology"
+    definition: "Evolutionary hypotheses about attraction, mating, jealousy, and retention."
+    aliases: []
+    parent_concepts: ["evo_evolutionary_psychology"]
+    child_concepts: ["evo_mate_preferences", "evo_assortative_mating", "evo_intrasexual_competition", "evo_jealousy_evo", "evo_mate_retention"]
+    related_concepts: ["evo_foundations", "evo_tradeoffs", "evo_cooperation"]
+    real_world_examples: ["Preferences reflect multiple biological and cultural influences."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Mate choice and relationships from one decontextualized behavior."]
+    common_misconceptions: ["Mate choice and relationships is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_mate_preferences"
+    label: "Mate preferences"
+    domain: "evo_evolutionary_psychology"
+    definition: "Desired partner characteristics shaped by individual, cultural, and possibly evolved influences."
+    aliases: []
+    parent_concepts: ["evo_mating"]
+    child_concepts: []
+    related_concepts: ["evo_assortative_mating", "evo_intrasexual_competition", "evo_jealousy_evo"]
+    real_world_examples: ["People prioritize kindness, reliability, or attractiveness differently."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Mate preferences from one decontextualized behavior."]
+    common_misconceptions: ["Mate preferences is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_assortative_mating"
+    label: "Assortative mating"
+    domain: "evo_evolutionary_psychology"
+    definition: "Nonrandom pairing based on similarity or other correlated traits."
+    aliases: []
+    parent_concepts: ["evo_mating"]
+    child_concepts: []
+    related_concepts: ["evo_mate_preferences", "evo_intrasexual_competition", "evo_jealousy_evo"]
+    real_world_examples: ["Partners often share education levels."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Assortative mating from one decontextualized behavior."]
+    common_misconceptions: ["Assortative mating is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_intrasexual_competition"
+    label: "Intrasexual competition"
+    domain: "evo_evolutionary_psychology"
+    definition: "Competition with same-sex rivals over mating opportunities."
+    aliases: []
+    parent_concepts: ["evo_mating"]
+    child_concepts: []
+    related_concepts: ["evo_mate_preferences", "evo_assortative_mating", "evo_jealousy_evo"]
+    real_world_examples: ["Rivals display status or attractiveness."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Intrasexual competition from one decontextualized behavior."]
+    common_misconceptions: ["Intrasexual competition is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_jealousy_evo"
+    label: "Jealousy as an evolved response"
+    domain: "evo_evolutionary_psychology"
+    definition: "Hypothesis that jealousy responds to relationship threats; expression is culturally shaped."
+    aliases: []
+    parent_concepts: ["evo_mating"]
+    child_concepts: []
+    related_concepts: ["evo_mate_preferences", "evo_assortative_mating", "evo_intrasexual_competition"]
+    real_world_examples: ["Perceived rival attention triggers vigilance."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Jealousy as an evolved response from one decontextualized behavior."]
+    common_misconceptions: ["Jealousy as an evolved response is not a diagnosis or a complete explanation of a person."]
+  - id: "evo_mate_retention"
+    label: "Mate retention behavior"
+    domain: "evo_evolutionary_psychology"
+    definition: "Actions aimed at maintaining a mating relationship, ranging from caring to coercive; coercion is never justified."
+    aliases: []
+    parent_concepts: ["evo_mating"]
+    child_concepts: []
+    related_concepts: ["evo_mate_preferences", "evo_assortative_mating", "evo_intrasexual_competition"]
+    real_world_examples: ["A partner invests in affection and reliability."]
+    book_refs: ["book_evo_1", "book_evo_2"]
+    research_refs: ["res_evo_1", "res_evo_2"]
+    warnings: ["Evolutionary explanations require testable evidence and do not justify behavior, imply genetic determinism, or prove adaptation.", "Do not infer Mate retention behavior from one decontextualized behavior."]
+    common_misconceptions: ["Mate retention behavior is not a diagnosis or a complete explanation of a person."]
+

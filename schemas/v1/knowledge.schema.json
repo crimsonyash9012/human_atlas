@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.humanatlas.ai/v1/knowledge.schema.json",
+  "title": "Human Atlas Knowledge",
+  "$ref": "bundle.schema.json#/$defs/Knowledge"
+}
+

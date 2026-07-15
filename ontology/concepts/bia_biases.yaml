@@ -1,0 +1,330 @@
+ontology:
+  version: "1.0.0"
+  domain: "bia_biases"
+concepts:
+  - id: "bia_biases"
+    label: "Biases"
+    domain: "bia_biases"
+    definition: "Systematic tendencies in attention, memory, judgment, or interpretation that can produce predictable departures from a stated standard."
+    aliases: []
+    parent_concepts: []
+    child_concepts: ["bia_information_sampling", "bia_belief_update", "bia_self_social_bias", "bia_choice_evaluation"]
+    related_concepts: ["dec_decision_making", "bec_behavioral_economics", "soc_social_psychology"]
+    real_world_examples: ["A vivid recent story weighs more heavily than base-rate information."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Biases from a single decontextualized behavior."]
+    common_misconceptions: ["Biases is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_information_sampling"
+    label: "Information sampling biases"
+    domain: "bia_biases"
+    definition: "Biases arising from what information is sought, noticed, or recalled."
+    aliases: []
+    parent_concepts: ["bia_biases"]
+    child_concepts: ["bia_confirmation_bias", "bia_availability_heuristic", "bia_attentional_bias", "bia_selection_bias", "bia_survivorship_bias"]
+    related_concepts: ["bia_belief_update", "bia_self_social_bias", "bia_choice_evaluation"]
+    real_world_examples: ["A decision relies on memorable cases rather than representative data."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Information sampling biases from a single decontextualized behavior."]
+    common_misconceptions: ["Information sampling biases is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_confirmation_bias"
+    label: "Confirmation bias"
+    domain: "bia_biases"
+    definition: "Tendency to seek, interpret, or remember information in ways that favor an existing belief."
+    aliases: []
+    parent_concepts: ["bia_information_sampling"]
+    child_concepts: []
+    related_concepts: ["bia_availability_heuristic", "bia_attentional_bias", "bia_selection_bias"]
+    real_world_examples: ["A person reads only reviews supporting a planned purchase."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Confirmation bias from a single decontextualized behavior."]
+    common_misconceptions: ["Confirmation bias is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_availability_heuristic"
+    label: "Availability heuristic"
+    domain: "bia_biases"
+    definition: "Judging likelihood or frequency by how easily examples come to mind."
+    aliases: []
+    parent_concepts: ["bia_information_sampling"]
+    child_concepts: []
+    related_concepts: ["bia_confirmation_bias", "bia_attentional_bias", "bia_selection_bias"]
+    real_world_examples: ["News coverage makes a rare accident seem common."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Availability heuristic from a single decontextualized behavior."]
+    common_misconceptions: ["Availability heuristic is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_attentional_bias"
+    label: "Attentional bias"
+    domain: "bia_biases"
+    definition: "Disproportionate attention to certain stimuli or information."
+    aliases: []
+    parent_concepts: ["bia_information_sampling"]
+    child_concepts: []
+    related_concepts: ["bia_confirmation_bias", "bia_availability_heuristic", "bia_selection_bias"]
+    real_world_examples: ["A worried person notices threat-related words quickly."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Attentional bias from a single decontextualized behavior."]
+    common_misconceptions: ["Attentional bias is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_selection_bias"
+    label: "Selection bias"
+    domain: "bia_biases"
+    definition: "Distortion caused when observed cases are not representative of the target population."
+    aliases: []
+    parent_concepts: ["bia_information_sampling"]
+    child_concepts: []
+    related_concepts: ["bia_confirmation_bias", "bia_availability_heuristic", "bia_attentional_bias"]
+    real_world_examples: ["Surveying only active users overstates satisfaction."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Selection bias from a single decontextualized behavior."]
+    common_misconceptions: ["Selection bias is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_survivorship_bias"
+    label: "Survivorship bias"
+    domain: "bia_biases"
+    definition: "Focusing on visible successes while missing failures that disappeared from observation."
+    aliases: []
+    parent_concepts: ["bia_information_sampling"]
+    child_concepts: []
+    related_concepts: ["bia_confirmation_bias", "bia_availability_heuristic", "bia_attentional_bias"]
+    real_world_examples: ["Studying only successful startups obscures common failure paths."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Survivorship bias from a single decontextualized behavior."]
+    common_misconceptions: ["Survivorship bias is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_belief_update"
+    label: "Belief-updating biases"
+    domain: "bia_biases"
+    definition: "Tendencies that distort how prior beliefs change with evidence."
+    aliases: []
+    parent_concepts: ["bia_biases"]
+    child_concepts: ["bia_anchoring_bias", "bia_belief_perseverance", "bia_backfire_effect", "bia_conservatism_bias", "bia_hindsight_bias"]
+    related_concepts: ["bia_information_sampling", "bia_self_social_bias", "bia_choice_evaluation"]
+    real_world_examples: ["New evidence receives too little or too much weight."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Belief-updating biases from a single decontextualized behavior."]
+    common_misconceptions: ["Belief-updating biases is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_anchoring_bias"
+    label: "Anchoring bias"
+    domain: "bia_biases"
+    definition: "Insufficient adjustment away from an initial value or reference point."
+    aliases: []
+    parent_concepts: ["bia_belief_update"]
+    child_concepts: []
+    related_concepts: ["bia_belief_perseverance", "bia_backfire_effect", "bia_conservatism_bias"]
+    real_world_examples: ["The first salary number shapes later estimates."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Anchoring bias from a single decontextualized behavior."]
+    common_misconceptions: ["Anchoring bias is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_belief_perseverance"
+    label: "Belief perseverance"
+    domain: "bia_biases"
+    definition: "Persistence of a belief after its original evidence is weakened or discredited."
+    aliases: []
+    parent_concepts: ["bia_belief_update"]
+    child_concepts: []
+    related_concepts: ["bia_anchoring_bias", "bia_backfire_effect", "bia_conservatism_bias"]
+    real_world_examples: ["A first impression remains after correction."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Belief perseverance from a single decontextualized behavior."]
+    common_misconceptions: ["Belief perseverance is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_backfire_effect"
+    label: "Backfire effect"
+    domain: "bia_biases"
+    definition: "A possible strengthening of a belief after challenge under some conditions; not a universal response."
+    aliases: []
+    parent_concepts: ["bia_belief_update"]
+    child_concepts: []
+    related_concepts: ["bia_anchoring_bias", "bia_belief_perseverance", "bia_conservatism_bias"]
+    real_world_examples: ["A threatening correction increases commitment in a subset of cases."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Backfire effect from a single decontextualized behavior."]
+    common_misconceptions: ["Backfire effect is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_conservatism_bias"
+    label: "Conservatism bias"
+    domain: "bia_biases"
+    definition: "Updating beliefs too little in response to new evidence."
+    aliases: []
+    parent_concepts: ["bia_belief_update"]
+    child_concepts: []
+    related_concepts: ["bia_anchoring_bias", "bia_belief_perseverance", "bia_backfire_effect"]
+    real_world_examples: ["A forecast changes only slightly after important data."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Conservatism bias from a single decontextualized behavior."]
+    common_misconceptions: ["Conservatism bias is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_hindsight_bias"
+    label: "Hindsight bias"
+    domain: "bia_biases"
+    definition: "After learning an outcome, perceiving it as more predictable than it was."
+    aliases: []
+    parent_concepts: ["bia_belief_update"]
+    child_concepts: []
+    related_concepts: ["bia_anchoring_bias", "bia_belief_perseverance", "bia_backfire_effect"]
+    real_world_examples: ["After a launch fails, observers say failure was obvious."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Hindsight bias from a single decontextualized behavior."]
+    common_misconceptions: ["Hindsight bias is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_self_social_bias"
+    label: "Self and social biases"
+    domain: "bia_biases"
+    definition: "Biases in explaining behavior and evaluating self or groups."
+    aliases: []
+    parent_concepts: ["bia_biases"]
+    child_concepts: ["bia_fundamental_attribution_error", "bia_self_serving_bias", "bia_actor_observer_bias", "bia_in_group_bias", "bia_halo_effect"]
+    related_concepts: ["bia_information_sampling", "bia_belief_update", "bia_choice_evaluation"]
+    real_world_examples: ["Context is weighed differently for self and others."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Self and social biases from a single decontextualized behavior."]
+    common_misconceptions: ["Self and social biases is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_fundamental_attribution_error"
+    label: "Fundamental attribution error"
+    domain: "bia_biases"
+    definition: "Tendency to overemphasize disposition and underweight situation when explaining others' behavior."
+    aliases: []
+    parent_concepts: ["bia_self_social_bias"]
+    child_concepts: []
+    related_concepts: ["bia_self_serving_bias", "bia_actor_observer_bias", "bia_in_group_bias"]
+    real_world_examples: ["A late colleague is called careless without considering transit failure."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Fundamental attribution error from a single decontextualized behavior."]
+    common_misconceptions: ["Fundamental attribution error is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_self_serving_bias"
+    label: "Self-serving bias"
+    domain: "bia_biases"
+    definition: "Tendency to attribute positive outcomes more to oneself and negative outcomes more to external factors."
+    aliases: []
+    parent_concepts: ["bia_self_social_bias"]
+    child_concepts: []
+    related_concepts: ["bia_fundamental_attribution_error", "bia_actor_observer_bias", "bia_in_group_bias"]
+    real_world_examples: ["Success is credited to skill; failure to bad luck."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Self-serving bias from a single decontextualized behavior."]
+    common_misconceptions: ["Self-serving bias is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_actor_observer_bias"
+    label: "Actor–observer bias"
+    domain: "bia_biases"
+    definition: "Tendency to explain one's own actions situationally and others' actions dispositionally."
+    aliases: []
+    parent_concepts: ["bia_self_social_bias"]
+    child_concepts: []
+    related_concepts: ["bia_fundamental_attribution_error", "bia_self_serving_bias", "bia_in_group_bias"]
+    real_world_examples: ["My interruption was urgent; yours shows rudeness."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Actor–observer bias from a single decontextualized behavior."]
+    common_misconceptions: ["Actor–observer bias is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_in_group_bias"
+    label: "In-group bias"
+    domain: "bia_biases"
+    definition: "Preferential evaluation or treatment of one's own group."
+    aliases: []
+    parent_concepts: ["bia_self_social_bias"]
+    child_concepts: []
+    related_concepts: ["bia_fundamental_attribution_error", "bia_self_serving_bias", "bia_actor_observer_bias"]
+    real_world_examples: ["Ambiguous actions are judged more charitably for teammates."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer In-group bias from a single decontextualized behavior."]
+    common_misconceptions: ["In-group bias is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_halo_effect"
+    label: "Halo effect"
+    domain: "bia_biases"
+    definition: "A salient positive impression influences judgments of unrelated qualities."
+    aliases: []
+    parent_concepts: ["bia_self_social_bias"]
+    child_concepts: []
+    related_concepts: ["bia_fundamental_attribution_error", "bia_self_serving_bias", "bia_actor_observer_bias"]
+    real_world_examples: ["Attractiveness inflates ratings of competence."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Halo effect from a single decontextualized behavior."]
+    common_misconceptions: ["Halo effect is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_choice_evaluation"
+    label: "Choice and evaluation biases"
+    domain: "bia_biases"
+    definition: "Biases affecting how options, outcomes, and past choices are evaluated."
+    aliases: []
+    parent_concepts: ["bia_biases"]
+    child_concepts: ["bia_status_quo_bias", "bia_sunk_cost_fallacy", "bia_endowment_effect", "bia_negativity_bias", "bia_optimism_bias"]
+    related_concepts: ["bia_information_sampling", "bia_belief_update", "bia_self_social_bias"]
+    real_world_examples: ["Ownership or prior investment changes value judgments."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Choice and evaluation biases from a single decontextualized behavior."]
+    common_misconceptions: ["Choice and evaluation biases is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_status_quo_bias"
+    label: "Status quo bias"
+    domain: "bia_biases"
+    definition: "Disproportionate preference for the current or default state."
+    aliases: []
+    parent_concepts: ["bia_choice_evaluation"]
+    child_concepts: []
+    related_concepts: ["bia_sunk_cost_fallacy", "bia_endowment_effect", "bia_negativity_bias"]
+    real_world_examples: ["Employees retain a default plan despite alternatives."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Status quo bias from a single decontextualized behavior."]
+    common_misconceptions: ["Status quo bias is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_sunk_cost_fallacy"
+    label: "Sunk-cost effect"
+    domain: "bia_biases"
+    definition: "Continuing because of irrecoverable past investment rather than future value."
+    aliases: []
+    parent_concepts: ["bia_choice_evaluation"]
+    child_concepts: []
+    related_concepts: ["bia_status_quo_bias", "bia_endowment_effect", "bia_negativity_bias"]
+    real_world_examples: ["A failing project continues because much was already spent."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Sunk-cost effect from a single decontextualized behavior."]
+    common_misconceptions: ["Sunk-cost effect is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_endowment_effect"
+    label: "Endowment effect"
+    domain: "bia_biases"
+    definition: "Valuing an item more after ownership than before ownership."
+    aliases: []
+    parent_concepts: ["bia_choice_evaluation"]
+    child_concepts: []
+    related_concepts: ["bia_status_quo_bias", "bia_sunk_cost_fallacy", "bia_negativity_bias"]
+    real_world_examples: ["A seller demands more than they would have paid."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Endowment effect from a single decontextualized behavior."]
+    common_misconceptions: ["Endowment effect is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_negativity_bias"
+    label: "Negativity bias"
+    domain: "bia_biases"
+    definition: "Negative information often has greater impact than comparable positive information."
+    aliases: []
+    parent_concepts: ["bia_choice_evaluation"]
+    child_concepts: []
+    related_concepts: ["bia_status_quo_bias", "bia_sunk_cost_fallacy", "bia_endowment_effect"]
+    real_world_examples: ["One criticism outweighs several compliments."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Negativity bias from a single decontextualized behavior."]
+    common_misconceptions: ["Negativity bias is not a diagnosis or a complete explanation of a person."]
+  - id: "bia_optimism_bias"
+    label: "Optimism bias"
+    domain: "bia_biases"
+    definition: "Tendency to expect more favorable personal outcomes than evidence warrants."
+    aliases: []
+    parent_concepts: ["bia_choice_evaluation"]
+    child_concepts: []
+    related_concepts: ["bia_status_quo_bias", "bia_sunk_cost_fallacy", "bia_endowment_effect"]
+    real_world_examples: ["A schedule assumes no delays despite past overruns."]
+    book_refs: ["book_bia_1", "book_bia_2"]
+    research_refs: ["res_bia_1", "res_bia_2"]
+    warnings: ["A bias label describes a possible process, not proof that a person is irrational or uniquely flawed.", "Do not infer Optimism bias from a single decontextualized behavior."]
+    common_misconceptions: ["Optimism bias is not a diagnosis or a complete explanation of a person."]
+

@@ -1,0 +1,329 @@
+ontology:
+  version: "1.0.0"
+  domain: "soc_social_psychology"
+concepts:
+  - id: "soc_social_psychology"
+    label: "Social Psychology"
+    domain: "soc_social_psychology"
+    definition: "Study of how people's thoughts, feelings, and behavior are influenced by actual, imagined, or implied others."
+    aliases: []
+    parent_concepts: []
+    child_concepts: ["soc_influence", "soc_identity_groups", "soc_attribution", "soc_group_dynamics"]
+    related_concepts: ["rel_relationships", "bia_biases", "evo_evolutionary_psychology"]
+    real_world_examples: ["A group norm changes what an individual says publicly."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Social Psychology from one decontextualized behavior."]
+    common_misconceptions: ["Social Psychology is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_influence"
+    label: "Social influence"
+    domain: "soc_social_psychology"
+    definition: "Ways others and groups shape judgment and behavior."
+    aliases: []
+    parent_concepts: ["soc_social_psychology"]
+    child_concepts: ["soc_conformity", "soc_compliance", "soc_obedience", "soc_normative_influence", "soc_informational_influence"]
+    related_concepts: ["soc_identity_groups", "soc_attribution", "soc_group_dynamics"]
+    real_world_examples: ["A public answer shifts toward a group consensus."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Social influence from one decontextualized behavior."]
+    common_misconceptions: ["Social influence is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_conformity"
+    label: "Conformity"
+    domain: "soc_social_psychology"
+    definition: "Changing behavior or expressed belief toward a group norm."
+    aliases: []
+    parent_concepts: ["soc_influence"]
+    child_concepts: []
+    related_concepts: ["soc_compliance", "soc_obedience", "soc_normative_influence"]
+    real_world_examples: ["A person echoes a unanimous group."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Conformity from one decontextualized behavior."]
+    common_misconceptions: ["Conformity is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_compliance"
+    label: "Compliance"
+    domain: "soc_social_psychology"
+    definition: "Changing behavior in response to a request without necessarily changing belief."
+    aliases: []
+    parent_concepts: ["soc_influence"]
+    child_concepts: []
+    related_concepts: ["soc_conformity", "soc_obedience", "soc_normative_influence"]
+    real_world_examples: ["Someone signs after a direct request."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Compliance from one decontextualized behavior."]
+    common_misconceptions: ["Compliance is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_obedience"
+    label: "Obedience"
+    domain: "soc_social_psychology"
+    definition: "Following a directive from perceived legitimate authority."
+    aliases: []
+    parent_concepts: ["soc_influence"]
+    child_concepts: []
+    related_concepts: ["soc_conformity", "soc_compliance", "soc_normative_influence"]
+    real_world_examples: ["An employee follows a supervisor's order."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Obedience from one decontextualized behavior."]
+    common_misconceptions: ["Obedience is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_normative_influence"
+    label: "Normative influence"
+    domain: "soc_social_psychology"
+    definition: "Conforming to gain acceptance or avoid rejection."
+    aliases: []
+    parent_concepts: ["soc_influence"]
+    child_concepts: []
+    related_concepts: ["soc_conformity", "soc_compliance", "soc_obedience"]
+    real_world_examples: ["A newcomer adopts group dress."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Normative influence from one decontextualized behavior."]
+    common_misconceptions: ["Normative influence is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_informational_influence"
+    label: "Informational influence"
+    domain: "soc_social_psychology"
+    definition: "Using others as evidence about reality under uncertainty."
+    aliases: []
+    parent_concepts: ["soc_influence"]
+    child_concepts: []
+    related_concepts: ["soc_conformity", "soc_compliance", "soc_obedience"]
+    real_world_examples: ["People follow locals during an evacuation."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Informational influence from one decontextualized behavior."]
+    common_misconceptions: ["Informational influence is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_identity_groups"
+    label: "Identity and groups"
+    domain: "soc_social_psychology"
+    definition: "Processes connecting self-definition to group membership."
+    aliases: []
+    parent_concepts: ["soc_social_psychology"]
+    child_concepts: ["soc_social_identity", "soc_self_categorization", "soc_in_group_favoritism", "soc_stereotype", "soc_prejudice"]
+    related_concepts: ["soc_influence", "soc_attribution", "soc_group_dynamics"]
+    real_world_examples: ["Team membership changes evaluation of events."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Identity and groups from one decontextualized behavior."]
+    common_misconceptions: ["Identity and groups is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_social_identity"
+    label: "Social identity"
+    domain: "soc_social_psychology"
+    definition: "Part of self-concept derived from group memberships."
+    aliases: []
+    parent_concepts: ["soc_identity_groups"]
+    child_concepts: []
+    related_concepts: ["soc_self_categorization", "soc_in_group_favoritism", "soc_stereotype"]
+    real_world_examples: ["Someone identifies strongly with a profession."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Social identity from one decontextualized behavior."]
+    common_misconceptions: ["Social identity is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_self_categorization"
+    label: "Self-categorization"
+    domain: "soc_social_psychology"
+    definition: "Classifying self and others as group members in context."
+    aliases: []
+    parent_concepts: ["soc_identity_groups"]
+    child_concepts: []
+    related_concepts: ["soc_social_identity", "soc_in_group_favoritism", "soc_stereotype"]
+    real_world_examples: ["A shared rival makes team identity salient."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Self-categorization from one decontextualized behavior."]
+    common_misconceptions: ["Self-categorization is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_in_group_favoritism"
+    label: "In-group favoritism"
+    domain: "soc_social_psychology"
+    definition: "Preferential judgment or treatment of one's own group."
+    aliases: []
+    parent_concepts: ["soc_identity_groups"]
+    child_concepts: []
+    related_concepts: ["soc_social_identity", "soc_self_categorization", "soc_stereotype"]
+    real_world_examples: ["Ambiguity is judged kindly for teammates."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer In-group favoritism from one decontextualized behavior."]
+    common_misconceptions: ["In-group favoritism is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_stereotype"
+    label: "Stereotype"
+    domain: "soc_social_psychology"
+    definition: "Generalized belief about members of a social category."
+    aliases: []
+    parent_concepts: ["soc_identity_groups"]
+    child_concepts: []
+    related_concepts: ["soc_social_identity", "soc_self_categorization", "soc_in_group_favoritism"]
+    real_world_examples: ["A job candidate is judged through a group assumption."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Stereotype from one decontextualized behavior."]
+    common_misconceptions: ["Stereotype is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_prejudice"
+    label: "Prejudice"
+    domain: "soc_social_psychology"
+    definition: "Evaluative attitude toward a person based on group membership."
+    aliases: []
+    parent_concepts: ["soc_identity_groups"]
+    child_concepts: []
+    related_concepts: ["soc_social_identity", "soc_self_categorization", "soc_in_group_favoritism"]
+    real_world_examples: ["A group is disliked without individual knowledge."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Prejudice from one decontextualized behavior."]
+    common_misconceptions: ["Prejudice is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_attribution"
+    label: "Social perception and attribution"
+    domain: "soc_social_psychology"
+    definition: "How people infer causes, traits, and intentions from behavior."
+    aliases: []
+    parent_concepts: ["soc_social_psychology"]
+    child_concepts: ["soc_attribution_inference", "soc_dispositional_attribution", "soc_situational_attribution", "soc_correspondence_bias", "soc_self_fulfilling_prophecy"]
+    related_concepts: ["soc_influence", "soc_identity_groups", "soc_group_dynamics"]
+    real_world_examples: ["A late arrival is explained by character or traffic."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Social perception and attribution from one decontextualized behavior."]
+    common_misconceptions: ["Social perception and attribution is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_attribution_inference"
+    label: "Attribution"
+    domain: "soc_social_psychology"
+    definition: "Inference about causes of behavior or events."
+    aliases: []
+    parent_concepts: ["soc_attribution"]
+    child_concepts: []
+    related_concepts: ["soc_dispositional_attribution", "soc_situational_attribution", "soc_correspondence_bias"]
+    real_world_examples: ["A failure is attributed to effort or difficulty."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Attribution from one decontextualized behavior."]
+    common_misconceptions: ["Attribution is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_dispositional_attribution"
+    label: "Dispositional attribution"
+    domain: "soc_social_psychology"
+    definition: "Explanation emphasizing a person's traits or intentions."
+    aliases: []
+    parent_concepts: ["soc_attribution"]
+    child_concepts: []
+    related_concepts: ["soc_attribution_inference", "soc_situational_attribution", "soc_correspondence_bias"]
+    real_world_examples: ["Silence is interpreted as aloofness."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Dispositional attribution from one decontextualized behavior."]
+    common_misconceptions: ["Dispositional attribution is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_situational_attribution"
+    label: "Situational attribution"
+    domain: "soc_social_psychology"
+    definition: "Explanation emphasizing context or external constraints."
+    aliases: []
+    parent_concepts: ["soc_attribution"]
+    child_concepts: []
+    related_concepts: ["soc_attribution_inference", "soc_dispositional_attribution", "soc_correspondence_bias"]
+    real_world_examples: ["Silence is explained by exhaustion."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Situational attribution from one decontextualized behavior."]
+    common_misconceptions: ["Situational attribution is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_correspondence_bias"
+    label: "Correspondence bias"
+    domain: "soc_social_psychology"
+    definition: "Overinferring disposition from behavior despite situational pressure."
+    aliases: []
+    parent_concepts: ["soc_attribution"]
+    child_concepts: []
+    related_concepts: ["soc_attribution_inference", "soc_dispositional_attribution", "soc_situational_attribution"]
+    real_world_examples: ["A forced speech is treated as true attitude."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Correspondence bias from one decontextualized behavior."]
+    common_misconceptions: ["Correspondence bias is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_self_fulfilling_prophecy"
+    label: "Self-fulfilling prophecy"
+    domain: "soc_social_psychology"
+    definition: "Expectation elicits behavior that helps produce the expected outcome."
+    aliases: []
+    parent_concepts: ["soc_attribution"]
+    child_concepts: []
+    related_concepts: ["soc_attribution_inference", "soc_dispositional_attribution", "soc_situational_attribution"]
+    real_world_examples: ["Distrust creates coldness that invites distance."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Self-fulfilling prophecy from one decontextualized behavior."]
+    common_misconceptions: ["Self-fulfilling prophecy is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_group_dynamics"
+    label: "Group dynamics"
+    domain: "soc_social_psychology"
+    definition: "Processes emerging from interaction within groups."
+    aliases: []
+    parent_concepts: ["soc_social_psychology"]
+    child_concepts: ["soc_social_facilitation", "soc_social_loafing", "soc_group_polarization", "soc_groupthink", "soc_bystander_effect"]
+    related_concepts: ["soc_influence", "soc_identity_groups", "soc_attribution"]
+    real_world_examples: ["Responsibility diffuses in a crowd."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Group dynamics from one decontextualized behavior."]
+    common_misconceptions: ["Group dynamics is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_social_facilitation"
+    label: "Social facilitation"
+    domain: "soc_social_psychology"
+    definition: "Presence of others improves dominant responses and may impair difficult performance."
+    aliases: []
+    parent_concepts: ["soc_group_dynamics"]
+    child_concepts: []
+    related_concepts: ["soc_social_loafing", "soc_group_polarization", "soc_groupthink"]
+    real_world_examples: ["A practiced task speeds up before an audience."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Social facilitation from one decontextualized behavior."]
+    common_misconceptions: ["Social facilitation is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_social_loafing"
+    label: "Social loafing"
+    domain: "soc_social_psychology"
+    definition: "Reduced individual effort when contributions are less identifiable."
+    aliases: []
+    parent_concepts: ["soc_group_dynamics"]
+    child_concepts: []
+    related_concepts: ["soc_social_facilitation", "soc_group_polarization", "soc_groupthink"]
+    real_world_examples: ["Some members work less on a pooled task."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Social loafing from one decontextualized behavior."]
+    common_misconceptions: ["Social loafing is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_group_polarization"
+    label: "Group polarization"
+    domain: "soc_social_psychology"
+    definition: "Discussion shifts members toward a more extreme average tendency."
+    aliases: []
+    parent_concepts: ["soc_group_dynamics"]
+    child_concepts: []
+    related_concepts: ["soc_social_facilitation", "soc_social_loafing", "soc_groupthink"]
+    real_world_examples: ["A cautious group becomes more cautious."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Group polarization from one decontextualized behavior."]
+    common_misconceptions: ["Group polarization is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_groupthink"
+    label: "Groupthink"
+    domain: "soc_social_psychology"
+    definition: "Defective consensus seeking under cohesion and pressure."
+    aliases: []
+    parent_concepts: ["soc_group_dynamics"]
+    child_concepts: []
+    related_concepts: ["soc_social_facilitation", "soc_social_loafing", "soc_group_polarization"]
+    real_world_examples: ["A team suppresses doubts to preserve unity."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Groupthink from one decontextualized behavior."]
+    common_misconceptions: ["Groupthink is not a diagnosis or a complete explanation of a person."]
+  - id: "soc_bystander_effect"
+    label: "Bystander effect"
+    domain: "soc_social_psychology"
+    definition: "Helping may decrease as perceived responsibility diffuses among witnesses."
+    aliases: []
+    parent_concepts: ["soc_group_dynamics"]
+    child_concepts: []
+    related_concepts: ["soc_social_facilitation", "soc_social_loafing", "soc_group_polarization"]
+    real_world_examples: ["Each witness waits for someone else to act."]
+    book_refs: ["book_soc_1", "book_soc_2"]
+    research_refs: ["res_soc_1", "res_soc_2"]
+    warnings: ["Social effects are probabilistic and depend on culture, power, identity, and context.", "Do not infer Bystander effect from one decontextualized behavior."]
+    common_misconceptions: ["Bystander effect is not a diagnosis or a complete explanation of a person."]

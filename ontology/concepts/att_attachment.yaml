@@ -1,0 +1,330 @@
+ontology:
+  version: "1.0.0"
+  domain: "att_attachment"
+concepts:
+  - id: "att_attachment"
+    label: "Attachment"
+    domain: "att_attachment"
+    definition: "Processes through which people seek, maintain, and interpret emotional security in close relationships."
+    aliases: []
+    parent_concepts: []
+    child_concepts: ["att_foundations", "att_patterns", "att_dynamics", "att_assessment_context"]
+    related_concepts: ["rel_relationships", "emo_emotions", "tra_trauma"]
+    real_world_examples: ["A person seeks contact with a trusted partner after a frightening event."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Attachment from a single decontextualized behavior."]
+    common_misconceptions: ["Attachment is not a diagnosis or a complete explanation of a person."]
+  - id: "att_foundations"
+    label: "Attachment foundations"
+    domain: "att_attachment"
+    definition: "Core functions and organizing ideas in attachment theory."
+    aliases: []
+    parent_concepts: ["att_attachment"]
+    child_concepts: ["att_attachment_system", "att_safe_haven", "att_secure_base", "att_proximity_seeking", "att_separation_distress"]
+    related_concepts: ["att_patterns", "att_dynamics", "att_assessment_context"]
+    real_world_examples: ["A child uses a caregiver as a base for exploring."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Attachment foundations from a single decontextualized behavior."]
+    common_misconceptions: ["Attachment foundations is not a diagnosis or a complete explanation of a person."]
+  - id: "att_attachment_system"
+    label: "Attachment system"
+    domain: "att_attachment"
+    definition: "A motivational system that organizes proximity seeking under perceived threat."
+    aliases: ["bonding system"]
+    parent_concepts: ["att_foundations"]
+    child_concepts: []
+    related_concepts: ["att_safe_haven", "att_secure_base", "att_proximity_seeking"]
+    real_world_examples: ["Someone calls a trusted person when frightened."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Attachment system from a single decontextualized behavior."]
+    common_misconceptions: ["Attachment system is not a diagnosis or a complete explanation of a person."]
+  - id: "att_safe_haven"
+    label: "Safe haven"
+    domain: "att_attachment"
+    definition: "Use of an attachment figure for comfort and regulation during distress."
+    aliases: []
+    parent_concepts: ["att_foundations"]
+    child_concepts: []
+    related_concepts: ["att_attachment_system", "att_secure_base", "att_proximity_seeking"]
+    real_world_examples: ["A partner provides reassurance after bad news."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Safe haven from a single decontextualized behavior."]
+    common_misconceptions: ["Safe haven is not a diagnosis or a complete explanation of a person."]
+  - id: "att_secure_base"
+    label: "Secure base"
+    domain: "att_attachment"
+    definition: "A relationship function that supports exploration while preserving access to support."
+    aliases: []
+    parent_concepts: ["att_foundations"]
+    child_concepts: []
+    related_concepts: ["att_attachment_system", "att_safe_haven", "att_proximity_seeking"]
+    real_world_examples: ["A child explores a playground and checks back with a caregiver."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Secure base from a single decontextualized behavior."]
+    common_misconceptions: ["Secure base is not a diagnosis or a complete explanation of a person."]
+  - id: "att_proximity_seeking"
+    label: "Proximity seeking"
+    domain: "att_attachment"
+    definition: "Behavior aimed at increasing closeness to an attachment figure."
+    aliases: []
+    parent_concepts: ["att_foundations"]
+    child_concepts: []
+    related_concepts: ["att_attachment_system", "att_safe_haven", "att_secure_base"]
+    real_world_examples: ["A person moves nearer to a partner during uncertainty."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Proximity seeking from a single decontextualized behavior."]
+    common_misconceptions: ["Proximity seeking is not a diagnosis or a complete explanation of a person."]
+  - id: "att_separation_distress"
+    label: "Separation distress"
+    domain: "att_attachment"
+    definition: "Distress associated with unwanted distance from an attachment figure."
+    aliases: []
+    parent_concepts: ["att_foundations"]
+    child_concepts: []
+    related_concepts: ["att_attachment_system", "att_safe_haven", "att_secure_base"]
+    real_world_examples: ["A child protests when a caregiver leaves unexpectedly."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Separation distress from a single decontextualized behavior."]
+    common_misconceptions: ["Separation distress is not a diagnosis or a complete explanation of a person."]
+  - id: "att_patterns"
+    label: "Attachment patterns"
+    domain: "att_attachment"
+    definition: "Recurring strategies for seeking security and responding to availability."
+    aliases: []
+    parent_concepts: ["att_attachment"]
+    child_concepts: ["att_secure_attachment", "att_anxious_attachment", "att_avoidant_attachment", "att_fearful_avoidant_attachment", "att_disorganized_attachment"]
+    related_concepts: ["att_foundations", "att_dynamics", "att_assessment_context"]
+    real_world_examples: ["Two partners differ in how they respond to delayed messages."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Attachment patterns from a single decontextualized behavior."]
+    common_misconceptions: ["Attachment patterns is not a diagnosis or a complete explanation of a person."]
+  - id: "att_secure_attachment"
+    label: "Secure attachment"
+    domain: "att_attachment"
+    definition: "A pattern involving relative comfort with closeness, support seeking, and autonomy."
+    aliases: ["security"]
+    parent_concepts: ["att_patterns"]
+    child_concepts: []
+    related_concepts: ["att_anxious_attachment", "att_avoidant_attachment", "att_fearful_avoidant_attachment"]
+    real_world_examples: ["A person asks for reassurance and later returns to independent activity."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Secure attachment from a single decontextualized behavior."]
+    common_misconceptions: ["Secure attachment is not a diagnosis or a complete explanation of a person."]
+  - id: "att_anxious_attachment"
+    label: "Anxious attachment"
+    domain: "att_attachment"
+    definition: "A pattern marked by heightened concern about availability or rejection."
+    aliases: ["preoccupied attachment"]
+    parent_concepts: ["att_patterns"]
+    child_concepts: []
+    related_concepts: ["att_secure_attachment", "att_avoidant_attachment", "att_fearful_avoidant_attachment"]
+    real_world_examples: ["A delayed reply triggers repeated checking and reassurance seeking."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Anxious attachment from a single decontextualized behavior."]
+    common_misconceptions: ["Anxious attachment is not a diagnosis or a complete explanation of a person."]
+  - id: "att_avoidant_attachment"
+    label: "Avoidant attachment"
+    domain: "att_attachment"
+    definition: "A pattern marked by minimizing attachment needs or discomfort with dependence."
+    aliases: ["dismissive attachment"]
+    parent_concepts: ["att_patterns"]
+    child_concepts: []
+    related_concepts: ["att_secure_attachment", "att_anxious_attachment", "att_fearful_avoidant_attachment"]
+    real_world_examples: ["A person withdraws when a relationship becomes emotionally close."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Avoidant attachment from a single decontextualized behavior."]
+    common_misconceptions: ["Avoidant attachment is not a diagnosis or a complete explanation of a person."]
+  - id: "att_fearful_avoidant_attachment"
+    label: "Fearful-avoidant attachment"
+    domain: "att_attachment"
+    definition: "A pattern combining desire for closeness with fear or distrust of it."
+    aliases: ["disorganized adult attachment"]
+    parent_concepts: ["att_patterns"]
+    child_concepts: []
+    related_concepts: ["att_secure_attachment", "att_anxious_attachment", "att_avoidant_attachment"]
+    real_world_examples: ["Someone alternates between intense approach and abrupt distance."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Fearful-avoidant attachment from a single decontextualized behavior."]
+    common_misconceptions: ["Fearful-avoidant attachment is not a diagnosis or a complete explanation of a person."]
+  - id: "att_disorganized_attachment"
+    label: "Disorganized attachment"
+    domain: "att_attachment"
+    definition: "An attachment pattern in which proximity strategies are contradictory, disrupted, or difficult to organize."
+    aliases: []
+    parent_concepts: ["att_patterns"]
+    child_concepts: []
+    related_concepts: ["att_secure_attachment", "att_anxious_attachment", "att_avoidant_attachment"]
+    real_world_examples: ["A child approaches a caregiver and then freezes or turns away."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Disorganized attachment from a single decontextualized behavior."]
+    common_misconceptions: ["Disorganized attachment is not a diagnosis or a complete explanation of a person."]
+  - id: "att_dynamics"
+    label: "Attachment dynamics"
+    domain: "att_attachment"
+    definition: "Processes that activate, regulate, and update attachment responses."
+    aliases: []
+    parent_concepts: ["att_attachment"]
+    child_concepts: ["att_attachment_activation", "att_hyperactivation", "att_deactivation", "att_internal_working_model", "att_attachment_repair"]
+    related_concepts: ["att_foundations", "att_patterns", "att_assessment_context"]
+    real_world_examples: ["Conflict changes how available a partner feels."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Attachment dynamics from a single decontextualized behavior."]
+    common_misconceptions: ["Attachment dynamics is not a diagnosis or a complete explanation of a person."]
+  - id: "att_attachment_activation"
+    label: "Attachment activation"
+    domain: "att_attachment"
+    definition: "Increased operation of the attachment system under threat, loss, or uncertainty."
+    aliases: []
+    parent_concepts: ["att_dynamics"]
+    child_concepts: []
+    related_concepts: ["att_hyperactivation", "att_deactivation", "att_internal_working_model"]
+    real_world_examples: ["A medical scare intensifies the urge to contact a partner."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Attachment activation from a single decontextualized behavior."]
+    common_misconceptions: ["Attachment activation is not a diagnosis or a complete explanation of a person."]
+  - id: "att_hyperactivation"
+    label: "Hyperactivating strategy"
+    domain: "att_attachment"
+    definition: "Amplification of threat monitoring and proximity seeking when security feels uncertain."
+    aliases: ["attachment hyperactivation"]
+    parent_concepts: ["att_dynamics"]
+    child_concepts: []
+    related_concepts: ["att_attachment_activation", "att_deactivation", "att_internal_working_model"]
+    real_world_examples: ["Repeated messages are sent after ambiguous silence."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Hyperactivating strategy from a single decontextualized behavior."]
+    common_misconceptions: ["Hyperactivating strategy is not a diagnosis or a complete explanation of a person."]
+  - id: "att_deactivation"
+    label: "Deactivating strategy"
+    domain: "att_attachment"
+    definition: "Suppression of attachment needs, vulnerability, or proximity seeking."
+    aliases: ["attachment deactivation"]
+    parent_concepts: ["att_dynamics"]
+    child_concepts: []
+    related_concepts: ["att_attachment_activation", "att_hyperactivation", "att_internal_working_model"]
+    real_world_examples: ["A person insists they need no support after a painful breakup."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Deactivating strategy from a single decontextualized behavior."]
+    common_misconceptions: ["Deactivating strategy is not a diagnosis or a complete explanation of a person."]
+  - id: "att_internal_working_model"
+    label: "Internal working model"
+    domain: "att_attachment"
+    definition: "A revisable expectation about self, others, and relationships shaped by prior attachment experience."
+    aliases: []
+    parent_concepts: ["att_dynamics"]
+    child_concepts: []
+    related_concepts: ["att_attachment_activation", "att_hyperactivation", "att_deactivation"]
+    real_world_examples: ["Someone expects support requests to be welcomed or rejected."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Internal working model from a single decontextualized behavior."]
+    common_misconceptions: ["Internal working model is not a diagnosis or a complete explanation of a person."]
+  - id: "att_attachment_repair"
+    label: "Attachment repair"
+    domain: "att_attachment"
+    definition: "Restoration of felt security after disconnection, misattunement, or conflict."
+    aliases: []
+    parent_concepts: ["att_dynamics"]
+    child_concepts: []
+    related_concepts: ["att_attachment_activation", "att_hyperactivation", "att_deactivation"]
+    real_world_examples: ["Partners acknowledge hurt and re-establish reliable contact."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Attachment repair from a single decontextualized behavior."]
+    common_misconceptions: ["Attachment repair is not a diagnosis or a complete explanation of a person."]
+  - id: "att_assessment_context"
+    label: "Attachment assessment and context"
+    domain: "att_attachment"
+    definition: "Ways attachment patterns are observed and understood across situations and development."
+    aliases: []
+    parent_concepts: ["att_attachment"]
+    child_concepts: ["att_strange_situation", "att_adult_attachment_interview", "att_relationship_specific_attachment", "att_earned_security", "att_attachment_change"]
+    related_concepts: ["att_foundations", "att_patterns", "att_dynamics"]
+    real_world_examples: ["The same person may respond differently across relationships."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Attachment assessment and context from a single decontextualized behavior."]
+    common_misconceptions: ["Attachment assessment and context is not a diagnosis or a complete explanation of a person."]
+  - id: "att_strange_situation"
+    label: "Strange Situation Procedure"
+    domain: "att_attachment"
+    definition: "A structured observational procedure for infant-caregiver attachment behavior during separations and reunions."
+    aliases: []
+    parent_concepts: ["att_assessment_context"]
+    child_concepts: []
+    related_concepts: ["att_adult_attachment_interview", "att_relationship_specific_attachment", "att_earned_security"]
+    real_world_examples: ["Researchers observe reunion behavior after a caregiver briefly leaves."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Strange Situation Procedure from a single decontextualized behavior."]
+    common_misconceptions: ["Strange Situation Procedure is not a diagnosis or a complete explanation of a person."]
+  - id: "att_adult_attachment_interview"
+    label: "Adult Attachment Interview"
+    domain: "att_attachment"
+    definition: "A structured interview assessing coherence in discussing early attachment experiences."
+    aliases: ["AAI"]
+    parent_concepts: ["att_assessment_context"]
+    child_concepts: []
+    related_concepts: ["att_strange_situation", "att_relationship_specific_attachment", "att_earned_security"]
+    real_world_examples: ["An interview examines how consistently a person narrates caregiving history."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Adult Attachment Interview from a single decontextualized behavior."]
+    common_misconceptions: ["Adult Attachment Interview is not a diagnosis or a complete explanation of a person."]
+  - id: "att_relationship_specific_attachment"
+    label: "Relationship-specific attachment"
+    domain: "att_attachment"
+    definition: "Attachment expectations that vary across particular relationships."
+    aliases: []
+    parent_concepts: ["att_assessment_context"]
+    child_concepts: []
+    related_concepts: ["att_strange_situation", "att_adult_attachment_interview", "att_earned_security"]
+    real_world_examples: ["A person feels secure with friends but anxious with a romantic partner."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Relationship-specific attachment from a single decontextualized behavior."]
+    common_misconceptions: ["Relationship-specific attachment is not a diagnosis or a complete explanation of a person."]
+  - id: "att_earned_security"
+    label: "Earned security"
+    domain: "att_attachment"
+    definition: "Relatively secure functioning developed despite significant adverse early experiences."
+    aliases: []
+    parent_concepts: ["att_assessment_context"]
+    child_concepts: []
+    related_concepts: ["att_strange_situation", "att_adult_attachment_interview", "att_relationship_specific_attachment"]
+    real_world_examples: ["A person builds trust through later reliable relationships and reflection."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Earned security from a single decontextualized behavior."]
+    common_misconceptions: ["Earned security is not a diagnosis or a complete explanation of a person."]
+  - id: "att_attachment_change"
+    label: "Attachment change"
+    domain: "att_attachment"
+    definition: "Revision of attachment expectations through relationships, context, development, or deliberate work."
+    aliases: []
+    parent_concepts: ["att_assessment_context"]
+    child_concepts: []
+    related_concepts: ["att_strange_situation", "att_adult_attachment_interview", "att_relationship_specific_attachment"]
+    real_world_examples: ["Repeated dependable responses gradually reduce fear of abandonment."]
+    book_refs: ["book_att_1", "book_att_2"]
+    research_refs: ["res_att_1", "res_att_2"]
+    warnings: ["Attachment concepts describe relationship patterns, not diagnoses or fixed identities.", "Do not infer Attachment change from a single decontextualized behavior."]
+    common_misconceptions: ["Attachment change is not a diagnosis or a complete explanation of a person."]
+

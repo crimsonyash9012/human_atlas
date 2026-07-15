@@ -1,0 +1,25 @@
+{
+  "name": "human-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Repository-wide delivery commands for Human Atlas",
+  "engines": {
+    "node": "24.12.x"
+  },
+  "scripts": {
+    "ci:install": "npm ci --prefix server && npm ci --prefix webapp",
+    "typecheck": "npm run typecheck:server && npm run typecheck:web",
+    "typecheck:server": "npm --prefix server run typecheck",
+    "typecheck:web": "npm --prefix webapp run typecheck",
+    "lint": "npm --prefix webapp run lint",
+    "test": "npm run test:server && npm --prefix webapp run test",
+    "test:server": "npm --prefix server run test",
+    "test:web:artifact": "node --test webapp/tests/rendered-html.test.mjs",
+    "build": "npm run build:server && npm run build:web",
+    "build:server": "npm --prefix server run build",
+    "build:web": "npm --prefix webapp run build",
+    "db:validate": "node database/postgresql/validate-migrations.mjs",
+    "audit:dependencies": "npm --prefix server audit --audit-level=high && npm --prefix webapp audit --audit-level=high",
+    "check": "npm run typecheck && npm run lint && npm run test:server && npm run db:validate && npm run build && npm run test:web:artifact"
+  }
+}

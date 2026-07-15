@@ -1,0 +1,15 @@
+node_modules
+dist
+coverage
+test
+.env
+.env.*
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+.git
+.gitignore
+Dockerfile*

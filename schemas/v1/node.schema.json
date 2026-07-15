@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.humanatlas.ai/v1/node.schema.json",
+  "title": "Human Atlas Node",
+  "$ref": "bundle.schema.json#/$defs/Node"
+}
+

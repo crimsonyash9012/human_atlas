@@ -1,0 +1,330 @@
+ontology:
+  version: "1.0.0"
+  domain: "mdl_mental_models"
+concepts:
+  - id: "mdl_mental_models"
+    label: "Mental Models"
+    domain: "mdl_mental_models"
+    definition: "Internal representations and structured lenses used to understand systems, predict outcomes, and guide action."
+    aliases: []
+    parent_concepts: []
+    child_concepts: ["mdl_representation", "mdl_systems", "mdl_reasoning_tools", "mdl_comparison_forecast"]
+    related_concepts: ["dec_decision_making", "lea_learning", "bia_biases"]
+    real_world_examples: ["A team maps feedback loops before changing a policy."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Mental Models from one decontextualized behavior."]
+    common_misconceptions: ["Mental Models is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_representation"
+    label: "Representation and abstraction"
+    domain: "mdl_mental_models"
+    definition: "Ways complex reality is simplified into usable structure."
+    aliases: []
+    parent_concepts: ["mdl_mental_models"]
+    child_concepts: ["mdl_mental_model", "mdl_abstraction", "mdl_map_territory", "mdl_model_uncertainty", "mdl_model_revision"]
+    related_concepts: ["mdl_systems", "mdl_reasoning_tools", "mdl_comparison_forecast"]
+    real_world_examples: ["A map preserves routes while omitting detail."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Representation and abstraction from one decontextualized behavior."]
+    common_misconceptions: ["Representation and abstraction is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_mental_model"
+    label: "Mental model"
+    domain: "mdl_mental_models"
+    definition: "Internal representation used to simulate how something works."
+    aliases: []
+    parent_concepts: ["mdl_representation"]
+    child_concepts: []
+    related_concepts: ["mdl_abstraction", "mdl_map_territory", "mdl_model_uncertainty"]
+    real_world_examples: ["A driver predicts how braking affects motion."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Mental model from one decontextualized behavior."]
+    common_misconceptions: ["Mental model is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_abstraction"
+    label: "Abstraction"
+    domain: "mdl_mental_models"
+    definition: "Selective representation of important features while omitting detail."
+    aliases: []
+    parent_concepts: ["mdl_representation"]
+    child_concepts: []
+    related_concepts: ["mdl_mental_model", "mdl_map_territory", "mdl_model_uncertainty"]
+    real_world_examples: ["A budget summarizes many transactions."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Abstraction from one decontextualized behavior."]
+    common_misconceptions: ["Abstraction is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_map_territory"
+    label: "Map–territory distinction"
+    domain: "mdl_mental_models"
+    definition: "Recognition that a representation is not the reality it depicts."
+    aliases: []
+    parent_concepts: ["mdl_representation"]
+    child_concepts: []
+    related_concepts: ["mdl_mental_model", "mdl_abstraction", "mdl_model_uncertainty"]
+    real_world_examples: ["A performance metric misses unmeasured quality."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Map–territory distinction from one decontextualized behavior."]
+    common_misconceptions: ["Map–territory distinction is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_model_uncertainty"
+    label: "Model uncertainty"
+    domain: "mdl_mental_models"
+    definition: "Uncertainty about which representation or assumptions are appropriate."
+    aliases: []
+    parent_concepts: ["mdl_representation"]
+    child_concepts: []
+    related_concepts: ["mdl_mental_model", "mdl_abstraction", "mdl_map_territory"]
+    real_world_examples: ["Several market models fit sparse data."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Model uncertainty from one decontextualized behavior."]
+    common_misconceptions: ["Model uncertainty is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_model_revision"
+    label: "Model revision"
+    domain: "mdl_mental_models"
+    definition: "Updating a representation when evidence or prediction fails."
+    aliases: []
+    parent_concepts: ["mdl_representation"]
+    child_concepts: []
+    related_concepts: ["mdl_mental_model", "mdl_abstraction", "mdl_map_territory"]
+    real_world_examples: ["A forecast model changes after repeated misses."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Model revision from one decontextualized behavior."]
+    common_misconceptions: ["Model revision is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_systems"
+    label: "Systems thinking models"
+    domain: "mdl_mental_models"
+    definition: "Lenses for relationships, dynamics, and change over time."
+    aliases: []
+    parent_concepts: ["mdl_mental_models"]
+    child_concepts: ["mdl_feedback_loop_mdl", "mdl_reinforcing_loop", "mdl_balancing_loop", "mdl_stock_and_flow", "mdl_leverage_point"]
+    related_concepts: ["mdl_representation", "mdl_reasoning_tools", "mdl_comparison_forecast"]
+    real_world_examples: ["An intervention produces delayed side effects."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Systems thinking models from one decontextualized behavior."]
+    common_misconceptions: ["Systems thinking models is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_feedback_loop_mdl"
+    label: "Feedback loop"
+    domain: "mdl_mental_models"
+    definition: "Circular causation in which outputs influence future inputs."
+    aliases: []
+    parent_concepts: ["mdl_systems"]
+    child_concepts: []
+    related_concepts: ["mdl_reinforcing_loop", "mdl_balancing_loop", "mdl_stock_and_flow"]
+    real_world_examples: ["Success brings resources that support more success."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Feedback loop from one decontextualized behavior."]
+    common_misconceptions: ["Feedback loop is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_reinforcing_loop"
+    label: "Reinforcing loop"
+    domain: "mdl_mental_models"
+    definition: "Feedback that amplifies change in a direction."
+    aliases: []
+    parent_concepts: ["mdl_systems"]
+    child_concepts: []
+    related_concepts: ["mdl_feedback_loop_mdl", "mdl_balancing_loop", "mdl_stock_and_flow"]
+    real_world_examples: ["Word of mouth accelerates growth."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Reinforcing loop from one decontextualized behavior."]
+    common_misconceptions: ["Reinforcing loop is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_balancing_loop"
+    label: "Balancing loop"
+    domain: "mdl_mental_models"
+    definition: "Feedback that counteracts deviation and seeks stability."
+    aliases: []
+    parent_concepts: ["mdl_systems"]
+    child_concepts: []
+    related_concepts: ["mdl_feedback_loop_mdl", "mdl_reinforcing_loop", "mdl_stock_and_flow"]
+    real_world_examples: ["A thermostat corrects temperature."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Balancing loop from one decontextualized behavior."]
+    common_misconceptions: ["Balancing loop is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_stock_and_flow"
+    label: "Stock and flow"
+    domain: "mdl_mental_models"
+    definition: "Accumulated quantity and rates that increase or decrease it."
+    aliases: []
+    parent_concepts: ["mdl_systems"]
+    child_concepts: []
+    related_concepts: ["mdl_feedback_loop_mdl", "mdl_reinforcing_loop", "mdl_balancing_loop"]
+    real_world_examples: ["Savings depend on deposits and withdrawals."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Stock and flow from one decontextualized behavior."]
+    common_misconceptions: ["Stock and flow is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_leverage_point"
+    label: "Leverage point"
+    domain: "mdl_mental_models"
+    definition: "Place where a small well-chosen change can alter system behavior."
+    aliases: []
+    parent_concepts: ["mdl_systems"]
+    child_concepts: []
+    related_concepts: ["mdl_feedback_loop_mdl", "mdl_reinforcing_loop", "mdl_balancing_loop"]
+    real_world_examples: ["Changing incentives shifts repeated decisions."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Leverage point from one decontextualized behavior."]
+    common_misconceptions: ["Leverage point is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_reasoning_tools"
+    label: "Reasoning tools"
+    domain: "mdl_mental_models"
+    definition: "Models for analyzing causes, consequences, and uncertainty."
+    aliases: []
+    parent_concepts: ["mdl_mental_models"]
+    child_concepts: ["mdl_first_principles", "mdl_second_order_thinking", "mdl_inversion", "mdl_opportunity_cost", "mdl_margin_of_safety"]
+    related_concepts: ["mdl_representation", "mdl_systems", "mdl_comparison_forecast"]
+    real_world_examples: ["A decision is tested from multiple perspectives."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Reasoning tools from one decontextualized behavior."]
+    common_misconceptions: ["Reasoning tools is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_first_principles"
+    label: "First-principles reasoning"
+    domain: "mdl_mental_models"
+    definition: "Breaking a problem into foundational constraints and facts before rebuilding an explanation."
+    aliases: []
+    parent_concepts: ["mdl_reasoning_tools"]
+    child_concepts: []
+    related_concepts: ["mdl_second_order_thinking", "mdl_inversion", "mdl_opportunity_cost"]
+    real_world_examples: ["A product cost is decomposed into physical inputs."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer First-principles reasoning from one decontextualized behavior."]
+    common_misconceptions: ["First-principles reasoning is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_second_order_thinking"
+    label: "Second-order thinking"
+    domain: "mdl_mental_models"
+    definition: "Considering consequences beyond immediate effects."
+    aliases: []
+    parent_concepts: ["mdl_reasoning_tools"]
+    child_concepts: []
+    related_concepts: ["mdl_first_principles", "mdl_inversion", "mdl_opportunity_cost"]
+    real_world_examples: ["A discount may train customers to wait."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Second-order thinking from one decontextualized behavior."]
+    common_misconceptions: ["Second-order thinking is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_inversion"
+    label: "Inversion"
+    domain: "mdl_mental_models"
+    definition: "Approaching a goal by identifying and avoiding failure conditions."
+    aliases: []
+    parent_concepts: ["mdl_reasoning_tools"]
+    child_concepts: []
+    related_concepts: ["mdl_first_principles", "mdl_second_order_thinking", "mdl_opportunity_cost"]
+    real_world_examples: ["A team asks how the launch could fail."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Inversion from one decontextualized behavior."]
+    common_misconceptions: ["Inversion is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_opportunity_cost"
+    label: "Opportunity cost"
+    domain: "mdl_mental_models"
+    definition: "Value of the best alternative forgone by a choice."
+    aliases: []
+    parent_concepts: ["mdl_reasoning_tools"]
+    child_concepts: []
+    related_concepts: ["mdl_first_principles", "mdl_second_order_thinking", "mdl_inversion"]
+    real_world_examples: ["Time on one project cannot fund another."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Opportunity cost from one decontextualized behavior."]
+    common_misconceptions: ["Opportunity cost is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_margin_of_safety"
+    label: "Margin of safety"
+    domain: "mdl_mental_models"
+    definition: "Buffer protecting against uncertainty and estimation error."
+    aliases: []
+    parent_concepts: ["mdl_reasoning_tools"]
+    child_concepts: []
+    related_concepts: ["mdl_first_principles", "mdl_second_order_thinking", "mdl_inversion"]
+    real_world_examples: ["A schedule includes contingency time."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Margin of safety from one decontextualized behavior."]
+    common_misconceptions: ["Margin of safety is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_comparison_forecast"
+    label: "Comparison and forecasting models"
+    domain: "mdl_mental_models"
+    definition: "Models using analogies, base rates, and explicit predictions."
+    aliases: []
+    parent_concepts: ["mdl_mental_models"]
+    child_concepts: ["mdl_base_rate_thinking", "mdl_reference_class_forecasting", "mdl_bayesian_updating", "mdl_expected_value", "mdl_analogical_reasoning"]
+    related_concepts: ["mdl_representation", "mdl_systems", "mdl_reasoning_tools"]
+    real_world_examples: ["A project forecast starts with similar past projects."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Comparison and forecasting models from one decontextualized behavior."]
+    common_misconceptions: ["Comparison and forecasting models is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_base_rate_thinking"
+    label: "Base-rate thinking"
+    domain: "mdl_mental_models"
+    definition: "Using relevant class frequencies before case-specific adjustment."
+    aliases: []
+    parent_concepts: ["mdl_comparison_forecast"]
+    child_concepts: []
+    related_concepts: ["mdl_reference_class_forecasting", "mdl_bayesian_updating", "mdl_expected_value"]
+    real_world_examples: ["Startup survival rates anchor a forecast."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Base-rate thinking from one decontextualized behavior."]
+    common_misconceptions: ["Base-rate thinking is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_reference_class_forecasting"
+    label: "Reference-class forecasting"
+    domain: "mdl_mental_models"
+    definition: "Predicting from outcomes of comparable cases rather than only an internal plan."
+    aliases: []
+    parent_concepts: ["mdl_comparison_forecast"]
+    child_concepts: []
+    related_concepts: ["mdl_base_rate_thinking", "mdl_bayesian_updating", "mdl_expected_value"]
+    real_world_examples: ["Past infrastructure projects inform duration."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Reference-class forecasting from one decontextualized behavior."]
+    common_misconceptions: ["Reference-class forecasting is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_bayesian_updating"
+    label: "Bayesian updating"
+    domain: "mdl_mental_models"
+    definition: "Revising belief by combining prior support with evidence likelihood."
+    aliases: []
+    parent_concepts: ["mdl_comparison_forecast"]
+    child_concepts: []
+    related_concepts: ["mdl_base_rate_thinking", "mdl_reference_class_forecasting", "mdl_expected_value"]
+    real_world_examples: ["A diagnosis estimate changes after a test."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Bayesian updating from one decontextualized behavior."]
+    common_misconceptions: ["Bayesian updating is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_expected_value"
+    label: "Expected value"
+    domain: "mdl_mental_models"
+    definition: "Probability-weighted average of possible outcomes."
+    aliases: []
+    parent_concepts: ["mdl_comparison_forecast"]
+    child_concepts: []
+    related_concepts: ["mdl_base_rate_thinking", "mdl_reference_class_forecasting", "mdl_bayesian_updating"]
+    real_world_examples: ["A risky option is compared across payoffs."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Expected value from one decontextualized behavior."]
+    common_misconceptions: ["Expected value is not a diagnosis or a complete explanation of a person."]
+  - id: "mdl_analogical_reasoning"
+    label: "Analogical reasoning"
+    domain: "mdl_mental_models"
+    definition: "Mapping relational structure from a known case to a new one."
+    aliases: []
+    parent_concepts: ["mdl_comparison_forecast"]
+    child_concepts: []
+    related_concepts: ["mdl_base_rate_thinking", "mdl_reference_class_forecasting", "mdl_bayesian_updating"]
+    real_world_examples: ["A biological network informs organizational design."]
+    book_refs: ["book_mdl_1", "book_mdl_2"]
+    research_refs: ["res_mdl_1", "res_mdl_2"]
+    warnings: ["Mental models simplify reality; they should be tested, combined, and revised rather than treated as universal laws.", "Do not infer Analogical reasoning from one decontextualized behavior."]
+    common_misconceptions: ["Analogical reasoning is not a diagnosis or a complete explanation of a person."]
+

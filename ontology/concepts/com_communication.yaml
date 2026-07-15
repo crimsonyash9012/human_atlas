@@ -1,0 +1,330 @@
+ontology:
+  version: "1.0.0"
+  domain: "com_communication"
+concepts:
+  - id: "com_communication"
+    label: "Communication"
+    domain: "com_communication"
+    definition: "Processes through which people create, transmit, interpret, and negotiate meaning."
+    aliases: []
+    parent_concepts: []
+    child_concepts: ["com_message_processes", "com_pragmatics", "com_interpersonal_styles", "com_listening_nonverbal"]
+    related_concepts: ["rel_relationships", "neg_negotiation", "psu_persuasion"]
+    real_world_examples: ["Two colleagues clarify what a deadline request actually means."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Communication from a single decontextualized behavior."]
+    common_misconceptions: ["Communication is not a diagnosis or a complete explanation of a person."]
+  - id: "com_message_processes"
+    label: "Message processes"
+    domain: "com_communication"
+    definition: "How messages are encoded, expressed, received, and interpreted."
+    aliases: []
+    parent_concepts: ["com_communication"]
+    child_concepts: ["com_encoding", "com_decoding", "com_feedback_loop", "com_noise", "com_common_ground"]
+    related_concepts: ["com_pragmatics", "com_interpersonal_styles", "com_listening_nonverbal"]
+    real_world_examples: ["A listener distinguishes literal wording from implied meaning."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Message processes from a single decontextualized behavior."]
+    common_misconceptions: ["Message processes is not a diagnosis or a complete explanation of a person."]
+  - id: "com_encoding"
+    label: "Message encoding"
+    domain: "com_communication"
+    definition: "Selection of words, signals, and structure to express an intended meaning."
+    aliases: []
+    parent_concepts: ["com_message_processes"]
+    child_concepts: []
+    related_concepts: ["com_decoding", "com_feedback_loop", "com_noise"]
+    real_world_examples: ["A manager frames feedback with specific examples."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Message encoding from a single decontextualized behavior."]
+    common_misconceptions: ["Message encoding is not a diagnosis or a complete explanation of a person."]
+  - id: "com_decoding"
+    label: "Message decoding"
+    domain: "com_communication"
+    definition: "Interpretation of verbal and nonverbal signals by a receiver."
+    aliases: []
+    parent_concepts: ["com_message_processes"]
+    child_concepts: []
+    related_concepts: ["com_encoding", "com_feedback_loop", "com_noise"]
+    real_world_examples: ["A listener interprets a pause as uncertainty."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Message decoding from a single decontextualized behavior."]
+    common_misconceptions: ["Message decoding is not a diagnosis or a complete explanation of a person."]
+  - id: "com_feedback_loop"
+    label: "Feedback loop"
+    domain: "com_communication"
+    definition: "Receiver response that helps participants adjust shared understanding."
+    aliases: []
+    parent_concepts: ["com_message_processes"]
+    child_concepts: []
+    related_concepts: ["com_encoding", "com_decoding", "com_noise"]
+    real_world_examples: ["A speaker rephrases after seeing confusion."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Feedback loop from a single decontextualized behavior."]
+    common_misconceptions: ["Feedback loop is not a diagnosis or a complete explanation of a person."]
+  - id: "com_noise"
+    label: "Communication noise"
+    domain: "com_communication"
+    definition: "Any physical, semantic, emotional, or contextual factor that disrupts meaning."
+    aliases: []
+    parent_concepts: ["com_message_processes"]
+    child_concepts: []
+    related_concepts: ["com_encoding", "com_decoding", "com_feedback_loop"]
+    real_world_examples: ["Stress causes neutral wording to sound hostile."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Communication noise from a single decontextualized behavior."]
+    common_misconceptions: ["Communication noise is not a diagnosis or a complete explanation of a person."]
+  - id: "com_common_ground"
+    label: "Common ground"
+    domain: "com_communication"
+    definition: "Knowledge and assumptions participants mutually treat as shared."
+    aliases: []
+    parent_concepts: ["com_message_processes"]
+    child_concepts: []
+    related_concepts: ["com_encoding", "com_decoding", "com_feedback_loop"]
+    real_world_examples: ["Friends understand an abbreviated reference to a past event."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Common ground from a single decontextualized behavior."]
+    common_misconceptions: ["Common ground is not a diagnosis or a complete explanation of a person."]
+  - id: "com_pragmatics"
+    label: "Pragmatics and conversation"
+    domain: "com_communication"
+    definition: "How context and social rules shape meaning beyond literal sentences."
+    aliases: []
+    parent_concepts: ["com_communication"]
+    child_concepts: ["com_cooperative_principle", "com_conversational_implicature", "com_speech_act", "com_turn_taking", "com_repair_sequence"]
+    related_concepts: ["com_message_processes", "com_interpersonal_styles", "com_listening_nonverbal"]
+    real_world_examples: ["A request phrased as a question is understood as a request."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Pragmatics and conversation from a single decontextualized behavior."]
+    common_misconceptions: ["Pragmatics and conversation is not a diagnosis or a complete explanation of a person."]
+  - id: "com_cooperative_principle"
+    label: "Cooperative principle"
+    domain: "com_communication"
+    definition: "Expectation that conversational contributions are appropriately informative, truthful, relevant, and clear."
+    aliases: []
+    parent_concepts: ["com_pragmatics"]
+    child_concepts: []
+    related_concepts: ["com_conversational_implicature", "com_speech_act", "com_turn_taking"]
+    real_world_examples: ["A listener assumes an apparently irrelevant remark has a purpose."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Cooperative principle from a single decontextualized behavior."]
+    common_misconceptions: ["Cooperative principle is not a diagnosis or a complete explanation of a person."]
+  - id: "com_conversational_implicature"
+    label: "Conversational implicature"
+    domain: "com_communication"
+    definition: "Meaning inferred from context rather than explicitly stated."
+    aliases: []
+    parent_concepts: ["com_pragmatics"]
+    child_concepts: []
+    related_concepts: ["com_cooperative_principle", "com_speech_act", "com_turn_taking"]
+    real_world_examples: ["“Some people finished” may imply not everyone finished."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Conversational implicature from a single decontextualized behavior."]
+    common_misconceptions: ["Conversational implicature is not a diagnosis or a complete explanation of a person."]
+  - id: "com_speech_act"
+    label: "Speech act"
+    domain: "com_communication"
+    definition: "An utterance understood as performing an action such as requesting, promising, or apologizing."
+    aliases: []
+    parent_concepts: ["com_pragmatics"]
+    child_concepts: []
+    related_concepts: ["com_cooperative_principle", "com_conversational_implicature", "com_turn_taking"]
+    real_world_examples: ["“I promise” creates a commitment."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Speech act from a single decontextualized behavior."]
+    common_misconceptions: ["Speech act is not a diagnosis or a complete explanation of a person."]
+  - id: "com_turn_taking"
+    label: "Turn-taking"
+    domain: "com_communication"
+    definition: "Coordination of who speaks and when in interaction."
+    aliases: []
+    parent_concepts: ["com_pragmatics"]
+    child_concepts: []
+    related_concepts: ["com_cooperative_principle", "com_conversational_implicature", "com_speech_act"]
+    real_world_examples: ["A pause signals that another person may begin."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Turn-taking from a single decontextualized behavior."]
+    common_misconceptions: ["Turn-taking is not a diagnosis or a complete explanation of a person."]
+  - id: "com_repair_sequence"
+    label: "Conversational repair"
+    domain: "com_communication"
+    definition: "Action used to resolve hearing, wording, or understanding trouble."
+    aliases: []
+    parent_concepts: ["com_pragmatics"]
+    child_concepts: []
+    related_concepts: ["com_cooperative_principle", "com_conversational_implicature", "com_speech_act"]
+    real_world_examples: ["“Do you mean Friday this week?” repairs ambiguity."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Conversational repair from a single decontextualized behavior."]
+    common_misconceptions: ["Conversational repair is not a diagnosis or a complete explanation of a person."]
+  - id: "com_interpersonal_styles"
+    label: "Interpersonal communication styles"
+    domain: "com_communication"
+    definition: "Recurring ways of expressing needs, disagreement, and boundaries."
+    aliases: []
+    parent_concepts: ["com_communication"]
+    child_concepts: ["com_assertive_communication", "com_passive_communication", "com_aggressive_communication", "com_passive_aggression", "com_metacommunication"]
+    related_concepts: ["com_message_processes", "com_pragmatics", "com_listening_nonverbal"]
+    real_world_examples: ["Two people differ in directness during conflict."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Interpersonal communication styles from a single decontextualized behavior."]
+    common_misconceptions: ["Interpersonal communication styles is not a diagnosis or a complete explanation of a person."]
+  - id: "com_assertive_communication"
+    label: "Assertive communication"
+    domain: "com_communication"
+    definition: "Direct, respectful expression of needs, views, and boundaries."
+    aliases: []
+    parent_concepts: ["com_interpersonal_styles"]
+    child_concepts: []
+    related_concepts: ["com_passive_communication", "com_aggressive_communication", "com_passive_aggression"]
+    real_world_examples: ["A person says no while acknowledging the request."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Assertive communication from a single decontextualized behavior."]
+    common_misconceptions: ["Assertive communication is not a diagnosis or a complete explanation of a person."]
+  - id: "com_passive_communication"
+    label: "Passive communication"
+    domain: "com_communication"
+    definition: "Indirect or inhibited expression that may obscure one's needs or disagreement."
+    aliases: []
+    parent_concepts: ["com_interpersonal_styles"]
+    child_concepts: []
+    related_concepts: ["com_assertive_communication", "com_aggressive_communication", "com_passive_aggression"]
+    real_world_examples: ["Someone agrees publicly despite privately objecting."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Passive communication from a single decontextualized behavior."]
+    common_misconceptions: ["Passive communication is not a diagnosis or a complete explanation of a person."]
+  - id: "com_aggressive_communication"
+    label: "Aggressive communication"
+    domain: "com_communication"
+    definition: "Expression that pressures, attacks, or disregards another person's boundaries."
+    aliases: []
+    parent_concepts: ["com_interpersonal_styles"]
+    child_concepts: []
+    related_concepts: ["com_assertive_communication", "com_passive_communication", "com_passive_aggression"]
+    real_world_examples: ["A speaker uses threats to force agreement."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Aggressive communication from a single decontextualized behavior."]
+    common_misconceptions: ["Aggressive communication is not a diagnosis or a complete explanation of a person."]
+  - id: "com_passive_aggression"
+    label: "Passive-aggressive communication"
+    domain: "com_communication"
+    definition: "Indirect expression of hostility or resistance rather than open discussion."
+    aliases: []
+    parent_concepts: ["com_interpersonal_styles"]
+    child_concepts: []
+    related_concepts: ["com_assertive_communication", "com_passive_communication", "com_aggressive_communication"]
+    real_world_examples: ["A person repeatedly delays a task to express resentment."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Passive-aggressive communication from a single decontextualized behavior."]
+    common_misconceptions: ["Passive-aggressive communication is not a diagnosis or a complete explanation of a person."]
+  - id: "com_metacommunication"
+    label: "Metacommunication"
+    domain: "com_communication"
+    definition: "Communication about how participants are communicating or interpreting the interaction."
+    aliases: []
+    parent_concepts: ["com_interpersonal_styles"]
+    child_concepts: []
+    related_concepts: ["com_assertive_communication", "com_passive_communication", "com_aggressive_communication"]
+    real_world_examples: ["“When you pause, I assume you're angry; is that right?”"]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Metacommunication from a single decontextualized behavior."]
+    common_misconceptions: ["Metacommunication is not a diagnosis or a complete explanation of a person."]
+  - id: "com_listening_nonverbal"
+    label: "Listening and nonverbal communication"
+    domain: "com_communication"
+    definition: "Processes for attending to meaning and interpreting nonverbal behavior."
+    aliases: []
+    parent_concepts: ["com_communication"]
+    child_concepts: ["com_active_listening", "com_reflective_listening", "com_nonverbal_communication", "com_paralanguage", "com_expectancy_violation"]
+    related_concepts: ["com_message_processes", "com_pragmatics", "com_interpersonal_styles"]
+    real_world_examples: ["A listener reflects content before offering advice."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Listening and nonverbal communication from a single decontextualized behavior."]
+    common_misconceptions: ["Listening and nonverbal communication is not a diagnosis or a complete explanation of a person."]
+  - id: "com_active_listening"
+    label: "Active listening"
+    domain: "com_communication"
+    definition: "Attentive listening that checks understanding and communicates engagement."
+    aliases: []
+    parent_concepts: ["com_listening_nonverbal"]
+    child_concepts: []
+    related_concepts: ["com_reflective_listening", "com_nonverbal_communication", "com_paralanguage"]
+    real_world_examples: ["A listener paraphrases and asks whether they understood correctly."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Active listening from a single decontextualized behavior."]
+    common_misconceptions: ["Active listening is not a diagnosis or a complete explanation of a person."]
+  - id: "com_reflective_listening"
+    label: "Reflective listening"
+    domain: "com_communication"
+    definition: "Restating perceived content or feeling to invite confirmation or correction."
+    aliases: []
+    parent_concepts: ["com_listening_nonverbal"]
+    child_concepts: []
+    related_concepts: ["com_active_listening", "com_nonverbal_communication", "com_paralanguage"]
+    real_world_examples: ["“It sounds like the uncertainty is exhausting.”"]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Reflective listening from a single decontextualized behavior."]
+    common_misconceptions: ["Reflective listening is not a diagnosis or a complete explanation of a person."]
+  - id: "com_nonverbal_communication"
+    label: "Nonverbal communication"
+    domain: "com_communication"
+    definition: "Meaning conveyed through gaze, posture, gesture, expression, space, and vocal qualities."
+    aliases: []
+    parent_concepts: ["com_listening_nonverbal"]
+    child_concepts: []
+    related_concepts: ["com_active_listening", "com_reflective_listening", "com_paralanguage"]
+    real_world_examples: ["A softened tone changes how direct words are received."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Nonverbal communication from a single decontextualized behavior."]
+    common_misconceptions: ["Nonverbal communication is not a diagnosis or a complete explanation of a person."]
+  - id: "com_paralanguage"
+    label: "Paralanguage"
+    domain: "com_communication"
+    definition: "Vocal features other than words, such as pace, volume, pitch, and pauses."
+    aliases: []
+    parent_concepts: ["com_listening_nonverbal"]
+    child_concepts: []
+    related_concepts: ["com_active_listening", "com_reflective_listening", "com_nonverbal_communication"]
+    real_world_examples: ["A rapid pace conveys urgency."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Paralanguage from a single decontextualized behavior."]
+    common_misconceptions: ["Paralanguage is not a diagnosis or a complete explanation of a person."]
+  - id: "com_expectancy_violation"
+    label: "Expectancy violation"
+    domain: "com_communication"
+    definition: "A noticeable departure from expected communication behavior that affects interpretation."
+    aliases: []
+    parent_concepts: ["com_listening_nonverbal"]
+    child_concepts: []
+    related_concepts: ["com_active_listening", "com_reflective_listening", "com_nonverbal_communication"]
+    real_world_examples: ["An unusually long silence changes the meaning of a meeting."]
+    book_refs: ["book_com_1", "book_com_2"]
+    research_refs: ["res_com_1", "res_com_2"]
+    warnings: ["Communication concepts do not reveal hidden intent; context, culture, power, and medium matter.", "Do not infer Expectancy violation from a single decontextualized behavior."]
+    common_misconceptions: ["Expectancy violation is not a diagnosis or a complete explanation of a person."]
+

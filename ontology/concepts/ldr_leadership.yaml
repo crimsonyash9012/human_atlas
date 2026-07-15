@@ -1,0 +1,330 @@
+ontology:
+  version: "1.0.0"
+  domain: "ldr_leadership"
+concepts:
+  - id: "ldr_leadership"
+    label: "Leadership"
+    domain: "ldr_leadership"
+    definition: "Processes through which people influence collective direction, coordination, motivation, and adaptation."
+    aliases: []
+    parent_concepts: []
+    child_concepts: ["ldr_approaches", "ldr_power", "ldr_team_climate", "ldr_practice"]
+    related_concepts: ["soc_social_psychology", "com_communication", "neg_negotiation"]
+    real_world_examples: ["A leader clarifies purpose and creates conditions for candid team learning."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Leadership from one decontextualized behavior."]
+    common_misconceptions: ["Leadership is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_approaches"
+    label: "Leadership approaches"
+    domain: "ldr_leadership"
+    definition: "Recurring ways leaders influence and coordinate people."
+    aliases: []
+    parent_concepts: ["ldr_leadership"]
+    child_concepts: ["ldr_transformational_leadership", "ldr_transactional_leadership", "ldr_servant_leadership", "ldr_authentic_leadership", "ldr_adaptive_leadership"]
+    related_concepts: ["ldr_power", "ldr_team_climate", "ldr_practice"]
+    real_world_examples: ["A leader uses vision, exchange, or service depending on context."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Leadership approaches from one decontextualized behavior."]
+    common_misconceptions: ["Leadership approaches is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_transformational_leadership"
+    label: "Transformational leadership"
+    domain: "ldr_leadership"
+    definition: "Influence through vision, meaning, development, and change."
+    aliases: []
+    parent_concepts: ["ldr_approaches"]
+    child_concepts: []
+    related_concepts: ["ldr_transactional_leadership", "ldr_servant_leadership", "ldr_authentic_leadership"]
+    real_world_examples: ["A leader connects work to a compelling purpose."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Transformational leadership from one decontextualized behavior."]
+    common_misconceptions: ["Transformational leadership is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_transactional_leadership"
+    label: "Transactional leadership"
+    domain: "ldr_leadership"
+    definition: "Influence through clarified expectations, rewards, and corrective action."
+    aliases: []
+    parent_concepts: ["ldr_approaches"]
+    child_concepts: []
+    related_concepts: ["ldr_transformational_leadership", "ldr_servant_leadership", "ldr_authentic_leadership"]
+    real_world_examples: ["Targets and incentives are explicitly linked."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Transactional leadership from one decontextualized behavior."]
+    common_misconceptions: ["Transactional leadership is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_servant_leadership"
+    label: "Servant leadership"
+    domain: "ldr_leadership"
+    definition: "Approach prioritizing follower growth, service, and stewardship."
+    aliases: []
+    parent_concepts: ["ldr_approaches"]
+    child_concepts: []
+    related_concepts: ["ldr_transformational_leadership", "ldr_transactional_leadership", "ldr_authentic_leadership"]
+    real_world_examples: ["A manager removes obstacles and develops others."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Servant leadership from one decontextualized behavior."]
+    common_misconceptions: ["Servant leadership is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_authentic_leadership"
+    label: "Authentic leadership"
+    domain: "ldr_leadership"
+    definition: "Approach emphasizing self-awareness, relational transparency, and values-consistent action."
+    aliases: []
+    parent_concepts: ["ldr_approaches"]
+    child_concepts: []
+    related_concepts: ["ldr_transformational_leadership", "ldr_transactional_leadership", "ldr_servant_leadership"]
+    real_world_examples: ["A leader admits uncertainty and explains tradeoffs."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Authentic leadership from one decontextualized behavior."]
+    common_misconceptions: ["Authentic leadership is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_adaptive_leadership"
+    label: "Adaptive leadership"
+    domain: "ldr_leadership"
+    definition: "Mobilizing people to address complex challenges requiring learning and change."
+    aliases: []
+    parent_concepts: ["ldr_approaches"]
+    child_concepts: []
+    related_concepts: ["ldr_transformational_leadership", "ldr_transactional_leadership", "ldr_servant_leadership"]
+    real_world_examples: ["A team experiments when no technical answer exists."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Adaptive leadership from one decontextualized behavior."]
+    common_misconceptions: ["Adaptive leadership is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_power"
+    label: "Power and influence"
+    domain: "ldr_leadership"
+    definition: "Resources and tactics through which leadership influence operates."
+    aliases: []
+    parent_concepts: ["ldr_leadership"]
+    child_concepts: ["ldr_legitimate_power", "ldr_expert_power", "ldr_referent_power", "ldr_reward_power", "ldr_coercive_power"]
+    related_concepts: ["ldr_approaches", "ldr_team_climate", "ldr_practice"]
+    real_world_examples: ["Expertise or role authority changes whose advice is followed."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Power and influence from one decontextualized behavior."]
+    common_misconceptions: ["Power and influence is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_legitimate_power"
+    label: "Legitimate power"
+    domain: "ldr_leadership"
+    definition: "Influence based on accepted role authority."
+    aliases: []
+    parent_concepts: ["ldr_power"]
+    child_concepts: []
+    related_concepts: ["ldr_expert_power", "ldr_referent_power", "ldr_reward_power"]
+    real_world_examples: ["A judge directs courtroom procedure."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Legitimate power from one decontextualized behavior."]
+    common_misconceptions: ["Legitimate power is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_expert_power"
+    label: "Expert power"
+    domain: "ldr_leadership"
+    definition: "Influence based on valued knowledge or skill."
+    aliases: []
+    parent_concepts: ["ldr_power"]
+    child_concepts: []
+    related_concepts: ["ldr_legitimate_power", "ldr_referent_power", "ldr_reward_power"]
+    real_world_examples: ["Engineers follow a security specialist's guidance."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Expert power from one decontextualized behavior."]
+    common_misconceptions: ["Expert power is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_referent_power"
+    label: "Referent power"
+    domain: "ldr_leadership"
+    definition: "Influence based on identification, respect, or admiration."
+    aliases: []
+    parent_concepts: ["ldr_power"]
+    child_concepts: []
+    related_concepts: ["ldr_legitimate_power", "ldr_expert_power", "ldr_reward_power"]
+    real_world_examples: ["A respected peer inspires adoption."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Referent power from one decontextualized behavior."]
+    common_misconceptions: ["Referent power is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_reward_power"
+    label: "Reward power"
+    domain: "ldr_leadership"
+    definition: "Influence through control of valued outcomes."
+    aliases: []
+    parent_concepts: ["ldr_power"]
+    child_concepts: []
+    related_concepts: ["ldr_legitimate_power", "ldr_expert_power", "ldr_referent_power"]
+    real_world_examples: ["A manager allocates bonuses."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Reward power from one decontextualized behavior."]
+    common_misconceptions: ["Reward power is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_coercive_power"
+    label: "Coercive power"
+    domain: "ldr_leadership"
+    definition: "Influence through threatened penalties; high misuse risk."
+    aliases: []
+    parent_concepts: ["ldr_power"]
+    child_concepts: []
+    related_concepts: ["ldr_legitimate_power", "ldr_expert_power", "ldr_referent_power"]
+    real_world_examples: ["A supervisor threatens undesirable assignments."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Coercive power from one decontextualized behavior."]
+    common_misconceptions: ["Coercive power is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_team_climate"
+    label: "Team climate"
+    domain: "ldr_leadership"
+    definition: "Shared conditions shaping voice, learning, coordination, and trust."
+    aliases: []
+    parent_concepts: ["ldr_leadership"]
+    child_concepts: ["ldr_psychological_safety", "ldr_leader_member_exchange", "ldr_team_cohesion", "ldr_shared_mental_model", "ldr_voice_behavior"]
+    related_concepts: ["ldr_approaches", "ldr_power", "ldr_practice"]
+    real_world_examples: ["People speak up when mistakes can be discussed safely."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Team climate from one decontextualized behavior."]
+    common_misconceptions: ["Team climate is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_psychological_safety"
+    label: "Psychological safety"
+    domain: "ldr_leadership"
+    definition: "Shared belief that interpersonal risk taking is safe in a team."
+    aliases: []
+    parent_concepts: ["ldr_team_climate"]
+    child_concepts: []
+    related_concepts: ["ldr_leader_member_exchange", "ldr_team_cohesion", "ldr_shared_mental_model"]
+    real_world_examples: ["A junior member questions a plan."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Psychological safety from one decontextualized behavior."]
+    common_misconceptions: ["Psychological safety is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_leader_member_exchange"
+    label: "Leader–member exchange"
+    domain: "ldr_leadership"
+    definition: "Quality of the working relationship between leader and individual follower."
+    aliases: []
+    parent_concepts: ["ldr_team_climate"]
+    child_concepts: []
+    related_concepts: ["ldr_psychological_safety", "ldr_team_cohesion", "ldr_shared_mental_model"]
+    real_world_examples: ["Trust enables candid feedback."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Leader–member exchange from one decontextualized behavior."]
+    common_misconceptions: ["Leader–member exchange is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_team_cohesion"
+    label: "Team cohesion"
+    domain: "ldr_leadership"
+    definition: "Forces binding members to a team and its task."
+    aliases: []
+    parent_concepts: ["ldr_team_climate"]
+    child_concepts: []
+    related_concepts: ["ldr_psychological_safety", "ldr_leader_member_exchange", "ldr_shared_mental_model"]
+    real_world_examples: ["Members support one another under pressure."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Team cohesion from one decontextualized behavior."]
+    common_misconceptions: ["Team cohesion is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_shared_mental_model"
+    label: "Shared mental model"
+    domain: "ldr_leadership"
+    definition: "Overlapping understanding of tasks, roles, and coordination."
+    aliases: []
+    parent_concepts: ["ldr_team_climate"]
+    child_concepts: []
+    related_concepts: ["ldr_psychological_safety", "ldr_leader_member_exchange", "ldr_team_cohesion"]
+    real_world_examples: ["A surgical team anticipates handoffs."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Shared mental model from one decontextualized behavior."]
+    common_misconceptions: ["Shared mental model is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_voice_behavior"
+    label: "Employee voice"
+    domain: "ldr_leadership"
+    definition: "Constructive communication of concerns or ideas intended to improve work."
+    aliases: []
+    parent_concepts: ["ldr_team_climate"]
+    child_concepts: []
+    related_concepts: ["ldr_psychological_safety", "ldr_leader_member_exchange", "ldr_team_cohesion"]
+    real_world_examples: ["An employee flags a hidden risk."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Employee voice from one decontextualized behavior."]
+    common_misconceptions: ["Employee voice is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_practice"
+    label: "Leadership practice"
+    domain: "ldr_leadership"
+    definition: "Behavior supporting direction, execution, development, and accountability."
+    aliases: []
+    parent_concepts: ["ldr_leadership"]
+    child_concepts: ["ldr_vision_setting", "ldr_delegation", "ldr_coaching_leadership", "ldr_accountability", "ldr_ethical_leadership"]
+    related_concepts: ["ldr_approaches", "ldr_power", "ldr_team_climate"]
+    real_world_examples: ["A leader sets priorities and learns from outcomes."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Leadership practice from one decontextualized behavior."]
+    common_misconceptions: ["Leadership practice is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_vision_setting"
+    label: "Vision setting"
+    domain: "ldr_leadership"
+    definition: "Articulating a credible and meaningful future direction."
+    aliases: []
+    parent_concepts: ["ldr_practice"]
+    child_concepts: []
+    related_concepts: ["ldr_delegation", "ldr_coaching_leadership", "ldr_accountability"]
+    real_world_examples: ["A leader explains what success should look like."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Vision setting from one decontextualized behavior."]
+    common_misconceptions: ["Vision setting is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_delegation"
+    label: "Delegation"
+    domain: "ldr_leadership"
+    definition: "Assigning responsibility and authority while retaining appropriate accountability."
+    aliases: []
+    parent_concepts: ["ldr_practice"]
+    child_concepts: []
+    related_concepts: ["ldr_vision_setting", "ldr_coaching_leadership", "ldr_accountability"]
+    real_world_examples: ["A manager transfers ownership with clear boundaries."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Delegation from one decontextualized behavior."]
+    common_misconceptions: ["Delegation is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_coaching_leadership"
+    label: "Leadership coaching"
+    domain: "ldr_leadership"
+    definition: "Developing capability through questions, feedback, and practice."
+    aliases: []
+    parent_concepts: ["ldr_practice"]
+    child_concepts: []
+    related_concepts: ["ldr_vision_setting", "ldr_delegation", "ldr_accountability"]
+    real_world_examples: ["A manager helps an employee plan growth."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Leadership coaching from one decontextualized behavior."]
+    common_misconceptions: ["Leadership coaching is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_accountability"
+    label: "Accountability"
+    domain: "ldr_leadership"
+    definition: "Clear answerability for commitments, conduct, and results."
+    aliases: []
+    parent_concepts: ["ldr_practice"]
+    child_concepts: []
+    related_concepts: ["ldr_vision_setting", "ldr_delegation", "ldr_coaching_leadership"]
+    real_world_examples: ["Owners review promises and outcomes."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Accountability from one decontextualized behavior."]
+    common_misconceptions: ["Accountability is not a diagnosis or a complete explanation of a person."]
+  - id: "ldr_ethical_leadership"
+    label: "Ethical leadership"
+    domain: "ldr_leadership"
+    definition: "Modeling and reinforcing fair, responsible, and principled conduct."
+    aliases: []
+    parent_concepts: ["ldr_practice"]
+    child_concepts: []
+    related_concepts: ["ldr_vision_setting", "ldr_delegation", "ldr_coaching_leadership"]
+    real_world_examples: ["A leader refuses deceptive sales tactics."]
+    book_refs: ["book_ldr_1", "book_ldr_2"]
+    research_refs: ["res_ldr_1", "res_ldr_2"]
+    warnings: ["Leadership labels do not establish moral quality, competence, or causal credit for group outcomes.", "Do not infer Ethical leadership from one decontextualized behavior."]
+    common_misconceptions: ["Ethical leadership is not a diagnosis or a complete explanation of a person."]
+

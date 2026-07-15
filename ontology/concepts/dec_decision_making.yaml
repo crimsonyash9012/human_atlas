@@ -1,0 +1,330 @@
+ontology:
+  version: "1.0.0"
+  domain: "dec_decision_making"
+concepts:
+  - id: "dec_decision_making"
+    label: "Decision Making"
+    domain: "dec_decision_making"
+    definition: "Processes used to identify options, evaluate uncertainty and tradeoffs, choose, act, and learn."
+    aliases: []
+    parent_concepts: []
+    child_concepts: ["dec_structure", "dec_uncertainty", "dec_modes", "dec_quality"]
+    related_concepts: ["bia_biases", "bec_behavioral_economics", "mdl_mental_models"]
+    real_world_examples: ["A person compares jobs using values, risks, and experiments."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Decision Making from one decontextualized behavior."]
+    common_misconceptions: ["Decision Making is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_structure"
+    label: "Decision structure"
+    domain: "dec_decision_making"
+    definition: "Elements defining what is chosen and why."
+    aliases: []
+    parent_concepts: ["dec_decision_making"]
+    child_concepts: ["dec_decision_frame", "dec_objective", "dec_alternative", "dec_constraint", "dec_criterion"]
+    related_concepts: ["dec_uncertainty", "dec_modes", "dec_quality"]
+    real_world_examples: ["A dilemma is separated into objectives and alternatives."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Decision structure from one decontextualized behavior."]
+    common_misconceptions: ["Decision structure is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_decision_frame"
+    label: "Decision frame"
+    domain: "dec_decision_making"
+    definition: "Representation of decision boundaries and outcomes."
+    aliases: []
+    parent_concepts: ["dec_structure"]
+    child_concepts: []
+    related_concepts: ["dec_objective", "dec_alternative", "dec_constraint"]
+    real_world_examples: ["A career choice is framed as learning versus stability."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Decision frame from one decontextualized behavior."]
+    common_misconceptions: ["Decision frame is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_objective"
+    label: "Decision objective"
+    domain: "dec_decision_making"
+    definition: "Outcome or value a decision should advance."
+    aliases: []
+    parent_concepts: ["dec_structure"]
+    child_concepts: []
+    related_concepts: ["dec_decision_frame", "dec_alternative", "dec_constraint"]
+    real_world_examples: ["A move is evaluated by family proximity."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Decision objective from one decontextualized behavior."]
+    common_misconceptions: ["Decision objective is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_alternative"
+    label: "Decision alternative"
+    domain: "dec_decision_making"
+    definition: "Distinct available course of action."
+    aliases: []
+    parent_concepts: ["dec_structure"]
+    child_concepts: []
+    related_concepts: ["dec_decision_frame", "dec_objective", "dec_constraint"]
+    real_world_examples: ["Options include accept, negotiate, or decline."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Decision alternative from one decontextualized behavior."]
+    common_misconceptions: ["Decision alternative is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_constraint"
+    label: "Decision constraint"
+    domain: "dec_decision_making"
+    definition: "Limit restricting feasible alternatives."
+    aliases: []
+    parent_concepts: ["dec_structure"]
+    child_concepts: []
+    related_concepts: ["dec_decision_frame", "dec_objective", "dec_alternative"]
+    real_world_examples: ["Visa eligibility removes locations."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Decision constraint from one decontextualized behavior."]
+    common_misconceptions: ["Decision constraint is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_criterion"
+    label: "Decision criterion"
+    domain: "dec_decision_making"
+    definition: "Standard for comparing alternatives."
+    aliases: []
+    parent_concepts: ["dec_structure"]
+    child_concepts: []
+    related_concepts: ["dec_decision_frame", "dec_objective", "dec_alternative"]
+    real_world_examples: ["Cost, safety, and growth are scored."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Decision criterion from one decontextualized behavior."]
+    common_misconceptions: ["Decision criterion is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_uncertainty"
+    label: "Uncertainty and risk"
+    domain: "dec_decision_making"
+    definition: "Choices whose outcomes are not fully known."
+    aliases: []
+    parent_concepts: ["dec_decision_making"]
+    child_concepts: ["dec_risk", "dec_ambiguity", "dec_expected_utility", "dec_risk_tolerance", "dec_value_of_information"]
+    related_concepts: ["dec_structure", "dec_modes", "dec_quality"]
+    real_world_examples: ["Probabilities and ambiguity are separated."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Uncertainty and risk from one decontextualized behavior."]
+    common_misconceptions: ["Uncertainty and risk is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_risk"
+    label: "Risk"
+    domain: "dec_decision_making"
+    definition: "Uncertainty with estimable outcomes and probabilities."
+    aliases: []
+    parent_concepts: ["dec_uncertainty"]
+    child_concepts: []
+    related_concepts: ["dec_ambiguity", "dec_expected_utility", "dec_risk_tolerance"]
+    real_world_examples: ["An investment has known historical volatility."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Risk from one decontextualized behavior."]
+    common_misconceptions: ["Risk is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_ambiguity"
+    label: "Ambiguity"
+    domain: "dec_decision_making"
+    definition: "Uncertainty with unclear outcomes or probabilities."
+    aliases: []
+    parent_concepts: ["dec_uncertainty"]
+    child_concepts: []
+    related_concepts: ["dec_risk", "dec_expected_utility", "dec_risk_tolerance"]
+    real_world_examples: ["A new market lacks base rates."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Ambiguity from one decontextualized behavior."]
+    common_misconceptions: ["Ambiguity is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_expected_utility"
+    label: "Expected utility"
+    domain: "dec_decision_making"
+    definition: "Probability-weighted evaluation of outcome utility."
+    aliases: []
+    parent_concepts: ["dec_uncertainty"]
+    child_concepts: []
+    related_concepts: ["dec_risk", "dec_ambiguity", "dec_risk_tolerance"]
+    real_world_examples: ["Policies are compared across costs and benefits."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Expected utility from one decontextualized behavior."]
+    common_misconceptions: ["Expected utility is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_risk_tolerance"
+    label: "Risk tolerance"
+    domain: "dec_decision_making"
+    definition: "Variability or loss someone can and will accept."
+    aliases: []
+    parent_concepts: ["dec_uncertainty"]
+    child_concepts: []
+    related_concepts: ["dec_risk", "dec_ambiguity", "dec_expected_utility"]
+    real_world_examples: ["Savings alter feasible career risk."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Risk tolerance from one decontextualized behavior."]
+    common_misconceptions: ["Risk tolerance is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_value_of_information"
+    label: "Value of information"
+    domain: "dec_decision_making"
+    definition: "Expected benefit of learning before deciding."
+    aliases: []
+    parent_concepts: ["dec_uncertainty"]
+    child_concepts: []
+    related_concepts: ["dec_risk", "dec_ambiguity", "dec_expected_utility"]
+    real_world_examples: ["A pilot prevents a costly rollout."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Value of information from one decontextualized behavior."]
+    common_misconceptions: ["Value of information is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_modes"
+    label: "Decision modes"
+    domain: "dec_decision_making"
+    definition: "Different processes for reaching a choice."
+    aliases: []
+    parent_concepts: ["dec_decision_making"]
+    child_concepts: ["dec_deliberative_decision", "dec_intuitive_decision", "dec_recognition_primed_decision", "dec_bounded_rationality", "dec_satisficing"]
+    related_concepts: ["dec_structure", "dec_uncertainty", "dec_quality"]
+    real_world_examples: ["Experience and analysis suit different situations."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Decision modes from one decontextualized behavior."]
+    common_misconceptions: ["Decision modes is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_deliberative_decision"
+    label: "Deliberative decision making"
+    domain: "dec_decision_making"
+    definition: "Effortful comparison of options and tradeoffs."
+    aliases: []
+    parent_concepts: ["dec_modes"]
+    child_concepts: []
+    related_concepts: ["dec_intuitive_decision", "dec_recognition_primed_decision", "dec_bounded_rationality"]
+    real_world_examples: ["A committee scores proposals."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Deliberative decision making from one decontextualized behavior."]
+    common_misconceptions: ["Deliberative decision making is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_intuitive_decision"
+    label: "Intuitive decision making"
+    domain: "dec_decision_making"
+    definition: "Rapid judgment based on learned patterns or affect."
+    aliases: []
+    parent_concepts: ["dec_modes"]
+    child_concepts: []
+    related_concepts: ["dec_deliberative_decision", "dec_recognition_primed_decision", "dec_bounded_rationality"]
+    real_world_examples: ["A nurse notices a subtle warning."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Intuitive decision making from one decontextualized behavior."]
+    common_misconceptions: ["Intuitive decision making is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_recognition_primed_decision"
+    label: "Recognition-primed decision"
+    domain: "dec_decision_making"
+    definition: "Experience-based generation and simulation of a workable action."
+    aliases: []
+    parent_concepts: ["dec_modes"]
+    child_concepts: []
+    related_concepts: ["dec_deliberative_decision", "dec_intuitive_decision", "dec_bounded_rationality"]
+    real_world_examples: ["A firefighter recognizes danger and exits."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Recognition-primed decision from one decontextualized behavior."]
+    common_misconceptions: ["Recognition-primed decision is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_bounded_rationality"
+    label: "Bounded rationality"
+    domain: "dec_decision_making"
+    definition: "Choice constrained by information, time, and cognition."
+    aliases: []
+    parent_concepts: ["dec_modes"]
+    child_concepts: []
+    related_concepts: ["dec_deliberative_decision", "dec_intuitive_decision", "dec_recognition_primed_decision"]
+    real_world_examples: ["A consumer cannot compare every plan."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Bounded rationality from one decontextualized behavior."]
+    common_misconceptions: ["Bounded rationality is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_satisficing"
+    label: "Satisficing"
+    domain: "dec_decision_making"
+    definition: "Choosing the first option meeting an acceptable threshold."
+    aliases: []
+    parent_concepts: ["dec_modes"]
+    child_concepts: []
+    related_concepts: ["dec_deliberative_decision", "dec_intuitive_decision", "dec_recognition_primed_decision"]
+    real_world_examples: ["A job search stops when core needs are met."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Satisficing from one decontextualized behavior."]
+    common_misconceptions: ["Satisficing is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_quality"
+    label: "Decision quality and learning"
+    domain: "dec_decision_making"
+    definition: "Practices for improving process and learning."
+    aliases: []
+    parent_concepts: ["dec_decision_making"]
+    child_concepts: ["dec_decision_quality", "dec_premortem", "dec_decision_journal", "dec_reversibility", "dec_post_decision_review"]
+    related_concepts: ["dec_structure", "dec_uncertainty", "dec_modes"]
+    real_world_examples: ["A journal records assumptions before results."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Decision quality and learning from one decontextualized behavior."]
+    common_misconceptions: ["Decision quality and learning is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_decision_quality"
+    label: "Decision quality"
+    domain: "dec_decision_making"
+    definition: "Process quality given information available at the time."
+    aliases: []
+    parent_concepts: ["dec_quality"]
+    child_concepts: []
+    related_concepts: ["dec_premortem", "dec_decision_journal", "dec_reversibility"]
+    real_world_examples: ["A sound choice can have a bad result."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Decision quality from one decontextualized behavior."]
+    common_misconceptions: ["Decision quality is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_premortem"
+    label: "Premortem"
+    domain: "dec_decision_making"
+    definition: "Imagining failure to identify overlooked risks."
+    aliases: []
+    parent_concepts: ["dec_quality"]
+    child_concepts: []
+    related_concepts: ["dec_decision_quality", "dec_decision_journal", "dec_reversibility"]
+    real_world_examples: ["A team assumes launch failure and lists causes."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Premortem from one decontextualized behavior."]
+    common_misconceptions: ["Premortem is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_decision_journal"
+    label: "Decision journal"
+    domain: "dec_decision_making"
+    definition: "Record of assumptions, forecasts, and reasoning."
+    aliases: []
+    parent_concepts: ["dec_quality"]
+    child_concepts: []
+    related_concepts: ["dec_decision_quality", "dec_premortem", "dec_reversibility"]
+    real_world_examples: ["A founder logs why a strategy was chosen."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Decision journal from one decontextualized behavior."]
+    common_misconceptions: ["Decision journal is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_reversibility"
+    label: "Decision reversibility"
+    domain: "dec_decision_making"
+    definition: "Degree a choice can be undone at acceptable cost."
+    aliases: []
+    parent_concepts: ["dec_quality"]
+    child_concepts: []
+    related_concepts: ["dec_decision_quality", "dec_premortem", "dec_decision_journal"]
+    real_world_examples: ["A trial is more reversible than a permanent move."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Decision reversibility from one decontextualized behavior."]
+    common_misconceptions: ["Decision reversibility is not a diagnosis or a complete explanation of a person."]
+  - id: "dec_post_decision_review"
+    label: "Post-decision review"
+    domain: "dec_decision_making"
+    definition: "Comparison of assumptions, process, and outcomes."
+    aliases: []
+    parent_concepts: ["dec_quality"]
+    child_concepts: []
+    related_concepts: ["dec_decision_quality", "dec_premortem", "dec_decision_journal"]
+    real_world_examples: ["A team separates forecast from execution error."]
+    book_refs: ["book_dec_1", "book_dec_2"]
+    research_refs: ["res_dec_1", "res_dec_2"]
+    warnings: ["Decision tools structure thinking but cannot eliminate uncertainty.", "Do not infer Post-decision review from one decontextualized behavior."]
+    common_misconceptions: ["Post-decision review is not a diagnosis or a complete explanation of a person."]
+

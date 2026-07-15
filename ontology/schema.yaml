@@ -1,0 +1,44 @@
+ontology_schema:
+  version: "1.0.0"
+  required_concept_fields:
+    - id
+    - label
+    - domain
+    - definition
+    - aliases
+    - parent_concepts
+    - child_concepts
+    - related_concepts
+    - real_world_examples
+    - book_refs
+    - research_refs
+    - warnings
+    - common_misconceptions
+  field_types:
+    id: stable_string
+    label: string
+    domain: concept_id
+    definition: string
+    aliases: string_array
+    parent_concepts: concept_id_array
+    child_concepts: concept_id_array
+    related_concepts: concept_id_array
+    real_world_examples: string_array
+    book_refs: bibliography_id_array
+    research_refs: bibliography_id_array
+    warnings: string_array
+    common_misconceptions: string_array
+  validation_rules:
+    - "Every concept ID is globally unique."
+    - "Every referenced concept and bibliography ID resolves."
+    - "Every parent-child assertion is reciprocal."
+    - "A concept cannot be its own parent, child, or related concept."
+    - "Hierarchy is acyclic."
+    - "Related concepts are symmetric in the compiled artifact."
+    - "Every concept has at least one example, warning, misconception, book reference, and research reference."
+    - "Definitions and examples contain no diagnostic claim about a user."
+  allowed_relation_meanings:
+    parent_concepts: "Broader educational category."
+    child_concepts: "Narrower educational category or construct."
+    related_concepts: "Meaningfully associated construct; no causality implied."
+

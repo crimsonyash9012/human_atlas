@@ -1,0 +1,330 @@
+ontology:
+  version: "1.0.0"
+  domain: "neg_negotiation"
+concepts:
+  - id: "neg_negotiation"
+    label: "Negotiation"
+    domain: "neg_negotiation"
+    definition: "Interactive process through which parties manage differences and seek acceptable agreements."
+    aliases: []
+    parent_concepts: []
+    child_concepts: ["neg_structure", "neg_modes", "neg_process", "neg_barriers_ethics"]
+    related_concepts: ["com_communication", "dec_decision_making", "ldr_leadership"]
+    real_world_examples: ["Two teams exchange priorities and construct a trade."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Negotiation from one decontextualized behavior."]
+    common_misconceptions: ["Negotiation is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_structure"
+    label: "Negotiation structure"
+    domain: "neg_negotiation"
+    definition: "Core elements defining bargaining possibilities and constraints."
+    aliases: []
+    parent_concepts: ["neg_negotiation"]
+    child_concepts: ["neg_position", "neg_interest", "neg_batna", "neg_reservation_value", "neg_zopa"]
+    related_concepts: ["neg_modes", "neg_process", "neg_barriers_ethics"]
+    real_world_examples: ["Each side identifies alternatives, issues, and limits."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Negotiation structure from one decontextualized behavior."]
+    common_misconceptions: ["Negotiation structure is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_position"
+    label: "Negotiation position"
+    domain: "neg_negotiation"
+    definition: "Stated demand or proposed outcome."
+    aliases: []
+    parent_concepts: ["neg_structure"]
+    child_concepts: []
+    related_concepts: ["neg_interest", "neg_batna", "neg_reservation_value"]
+    real_world_examples: ["A seller asks for a specific price."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Negotiation position from one decontextualized behavior."]
+    common_misconceptions: ["Negotiation position is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_interest"
+    label: "Underlying interest"
+    domain: "neg_negotiation"
+    definition: "Need, concern, or objective beneath a stated position."
+    aliases: []
+    parent_concepts: ["neg_structure"]
+    child_concepts: []
+    related_concepts: ["neg_position", "neg_batna", "neg_reservation_value"]
+    real_world_examples: ["Delivery certainty matters more than price."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Underlying interest from one decontextualized behavior."]
+    common_misconceptions: ["Underlying interest is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_batna"
+    label: "BATNA"
+    domain: "neg_negotiation"
+    definition: "Best alternative available if no agreement is reached."
+    aliases: []
+    parent_concepts: ["neg_structure"]
+    child_concepts: []
+    related_concepts: ["neg_position", "neg_interest", "neg_reservation_value"]
+    real_world_examples: ["Another job offer defines the fallback."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer BATNA from one decontextualized behavior."]
+    common_misconceptions: ["BATNA is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_reservation_value"
+    label: "Reservation value"
+    domain: "neg_negotiation"
+    definition: "Worst acceptable deal before preferring the BATNA."
+    aliases: []
+    parent_concepts: ["neg_structure"]
+    child_concepts: []
+    related_concepts: ["neg_position", "neg_interest", "neg_batna"]
+    real_world_examples: ["A buyer sets a maximum price."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Reservation value from one decontextualized behavior."]
+    common_misconceptions: ["Reservation value is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_zopa"
+    label: "Zone of possible agreement"
+    domain: "neg_negotiation"
+    definition: "Range where parties' acceptable outcomes overlap."
+    aliases: []
+    parent_concepts: ["neg_structure"]
+    child_concepts: []
+    related_concepts: ["neg_position", "neg_interest", "neg_batna"]
+    real_world_examples: ["Buyer and seller limits leave a workable interval."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Zone of possible agreement from one decontextualized behavior."]
+    common_misconceptions: ["Zone of possible agreement is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_modes"
+    label: "Negotiation modes"
+    domain: "neg_negotiation"
+    definition: "Different approaches to distributing and creating value."
+    aliases: []
+    parent_concepts: ["neg_negotiation"]
+    child_concepts: ["neg_distributive_bargaining", "neg_integrative_negotiation", "neg_mixed_motive_negotiation", "neg_principled_negotiation", "neg_multi_party_negotiation"]
+    related_concepts: ["neg_structure", "neg_process", "neg_barriers_ethics"]
+    real_world_examples: ["Parties may claim value or search for trades."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Negotiation modes from one decontextualized behavior."]
+    common_misconceptions: ["Negotiation modes is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_distributive_bargaining"
+    label: "Distributive bargaining"
+    domain: "neg_negotiation"
+    definition: "Negotiation over allocation of a largely fixed resource."
+    aliases: []
+    parent_concepts: ["neg_modes"]
+    child_concepts: []
+    related_concepts: ["neg_integrative_negotiation", "neg_mixed_motive_negotiation", "neg_principled_negotiation"]
+    real_world_examples: ["Parties bargain over one price."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Distributive bargaining from one decontextualized behavior."]
+    common_misconceptions: ["Distributive bargaining is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_integrative_negotiation"
+    label: "Integrative negotiation"
+    domain: "neg_negotiation"
+    definition: "Creating value by trading across different priorities."
+    aliases: []
+    parent_concepts: ["neg_modes"]
+    child_concepts: []
+    related_concepts: ["neg_distributive_bargaining", "neg_mixed_motive_negotiation", "neg_principled_negotiation"]
+    real_world_examples: ["Price is exchanged for delivery flexibility."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Integrative negotiation from one decontextualized behavior."]
+    common_misconceptions: ["Integrative negotiation is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_mixed_motive_negotiation"
+    label: "Mixed-motive negotiation"
+    domain: "neg_negotiation"
+    definition: "Situation combining cooperation and competition."
+    aliases: []
+    parent_concepts: ["neg_modes"]
+    child_concepts: []
+    related_concepts: ["neg_distributive_bargaining", "neg_integrative_negotiation", "neg_principled_negotiation"]
+    real_world_examples: ["Partners share information while protecting interests."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Mixed-motive negotiation from one decontextualized behavior."]
+    common_misconceptions: ["Mixed-motive negotiation is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_principled_negotiation"
+    label: "Principled negotiation"
+    domain: "neg_negotiation"
+    definition: "Focusing on interests, options, standards, and alternatives rather than positional pressure."
+    aliases: []
+    parent_concepts: ["neg_modes"]
+    child_concepts: []
+    related_concepts: ["neg_distributive_bargaining", "neg_integrative_negotiation", "neg_mixed_motive_negotiation"]
+    real_world_examples: ["Market data guides a fair price."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Principled negotiation from one decontextualized behavior."]
+    common_misconceptions: ["Principled negotiation is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_multi_party_negotiation"
+    label: "Multiparty negotiation"
+    domain: "neg_negotiation"
+    definition: "Negotiation among three or more parties with coalition and process complexity."
+    aliases: []
+    parent_concepts: ["neg_modes"]
+    child_concepts: []
+    related_concepts: ["neg_distributive_bargaining", "neg_integrative_negotiation", "neg_mixed_motive_negotiation"]
+    real_world_examples: ["Several departments allocate a budget."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Multiparty negotiation from one decontextualized behavior."]
+    common_misconceptions: ["Multiparty negotiation is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_process"
+    label: "Negotiation process"
+    domain: "neg_negotiation"
+    definition: "Communication and sequencing practices used to reach agreement."
+    aliases: []
+    parent_concepts: ["neg_negotiation"]
+    child_concepts: ["neg_active_inquiry", "neg_information_exchange", "neg_anchoring_offer", "neg_concession", "neg_package_offer"]
+    related_concepts: ["neg_structure", "neg_modes", "neg_barriers_ethics"]
+    real_world_examples: ["Questions reveal priorities before offers are made."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Negotiation process from one decontextualized behavior."]
+    common_misconceptions: ["Negotiation process is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_active_inquiry"
+    label: "Active inquiry"
+    domain: "neg_negotiation"
+    definition: "Purposeful questioning to understand interests and constraints."
+    aliases: []
+    parent_concepts: ["neg_process"]
+    child_concepts: []
+    related_concepts: ["neg_information_exchange", "neg_anchoring_offer", "neg_concession"]
+    real_world_examples: ["A buyer asks which delivery dates matter."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Active inquiry from one decontextualized behavior."]
+    common_misconceptions: ["Active inquiry is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_information_exchange"
+    label: "Information exchange"
+    domain: "neg_negotiation"
+    definition: "Selective sharing that helps parties identify agreement possibilities."
+    aliases: []
+    parent_concepts: ["neg_process"]
+    child_concepts: []
+    related_concepts: ["neg_active_inquiry", "neg_anchoring_offer", "neg_concession"]
+    real_world_examples: ["Each side ranks issues without revealing its limit."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Information exchange from one decontextualized behavior."]
+    common_misconceptions: ["Information exchange is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_anchoring_offer"
+    label: "First-offer anchoring"
+    domain: "neg_negotiation"
+    definition: "Initial offer shapes the bargaining reference point."
+    aliases: []
+    parent_concepts: ["neg_process"]
+    child_concepts: []
+    related_concepts: ["neg_active_inquiry", "neg_information_exchange", "neg_concession"]
+    real_world_examples: ["An opening price influences counteroffers."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer First-offer anchoring from one decontextualized behavior."]
+    common_misconceptions: ["First-offer anchoring is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_concession"
+    label: "Concession"
+    domain: "neg_negotiation"
+    definition: "Movement from a position toward the other party."
+    aliases: []
+    parent_concepts: ["neg_process"]
+    child_concepts: []
+    related_concepts: ["neg_active_inquiry", "neg_information_exchange", "neg_anchoring_offer"]
+    real_world_examples: ["A seller reduces price for faster payment."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Concession from one decontextualized behavior."]
+    common_misconceptions: ["Concession is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_package_offer"
+    label: "Package offer"
+    domain: "neg_negotiation"
+    definition: "Proposal combining multiple issues into one trade."
+    aliases: []
+    parent_concepts: ["neg_process"]
+    child_concepts: []
+    related_concepts: ["neg_active_inquiry", "neg_information_exchange", "neg_anchoring_offer"]
+    real_world_examples: ["Salary, start date, and leave are negotiated together."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Package offer from one decontextualized behavior."]
+    common_misconceptions: ["Package offer is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_barriers_ethics"
+    label: "Barriers and ethical safeguards"
+    domain: "neg_negotiation"
+    definition: "Processes that impede agreement or protect fairness and agency."
+    aliases: []
+    parent_concepts: ["neg_negotiation"]
+    child_concepts: ["neg_reactive_devaluation", "neg_fixed_pie_bias", "neg_escalation_of_commitment", "neg_face_saving", "neg_informed_consent_neg"]
+    related_concepts: ["neg_structure", "neg_modes", "neg_process"]
+    real_world_examples: ["A pause prevents pressure from becoming coerced consent."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Barriers and ethical safeguards from one decontextualized behavior."]
+    common_misconceptions: ["Barriers and ethical safeguards is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_reactive_devaluation"
+    label: "Reactive devaluation"
+    domain: "neg_negotiation"
+    definition: "Discounting a proposal because it comes from an adversary."
+    aliases: []
+    parent_concepts: ["neg_barriers_ethics"]
+    child_concepts: []
+    related_concepts: ["neg_fixed_pie_bias", "neg_escalation_of_commitment", "neg_face_saving"]
+    real_world_examples: ["A useful idea seems worse when the rival suggests it."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Reactive devaluation from one decontextualized behavior."]
+    common_misconceptions: ["Reactive devaluation is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_fixed_pie_bias"
+    label: "Fixed-pie bias"
+    domain: "neg_negotiation"
+    definition: "Assuming interests are directly opposed when trades may exist."
+    aliases: []
+    parent_concepts: ["neg_barriers_ethics"]
+    child_concepts: []
+    related_concepts: ["neg_reactive_devaluation", "neg_escalation_of_commitment", "neg_face_saving"]
+    real_world_examples: ["Both sides wrongly assume they value every issue equally."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Fixed-pie bias from one decontextualized behavior."]
+    common_misconceptions: ["Fixed-pie bias is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_escalation_of_commitment"
+    label: "Escalation of commitment"
+    domain: "neg_negotiation"
+    definition: "Persisting in a failing course because of prior investment or identity."
+    aliases: []
+    parent_concepts: ["neg_barriers_ethics"]
+    child_concepts: []
+    related_concepts: ["neg_reactive_devaluation", "neg_fixed_pie_bias", "neg_face_saving"]
+    real_world_examples: ["A strike continues despite worsening alternatives."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Escalation of commitment from one decontextualized behavior."]
+    common_misconceptions: ["Escalation of commitment is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_face_saving"
+    label: "Face saving"
+    domain: "neg_negotiation"
+    definition: "Protecting dignity and social standing during agreement or retreat."
+    aliases: []
+    parent_concepts: ["neg_barriers_ethics"]
+    child_concepts: []
+    related_concepts: ["neg_reactive_devaluation", "neg_fixed_pie_bias", "neg_escalation_of_commitment"]
+    real_world_examples: ["A proposal lets a party change course without humiliation."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Face saving from one decontextualized behavior."]
+    common_misconceptions: ["Face saving is not a diagnosis or a complete explanation of a person."]
+  - id: "neg_informed_consent_neg"
+    label: "Informed negotiation consent"
+    domain: "neg_negotiation"
+    definition: "Agreement made with adequate information, capacity, and freedom from coercion."
+    aliases: []
+    parent_concepts: ["neg_barriers_ethics"]
+    child_concepts: []
+    related_concepts: ["neg_reactive_devaluation", "neg_fixed_pie_bias", "neg_escalation_of_commitment"]
+    real_world_examples: ["A party receives time to review terms."]
+    book_refs: ["book_neg_1", "book_neg_2"]
+    research_refs: ["res_neg_1", "res_neg_2"]
+    warnings: ["Negotiation concepts should support informed agreement, not coercion, deception, or exploitation.", "Do not infer Informed negotiation consent from one decontextualized behavior."]
+    common_misconceptions: ["Informed negotiation consent is not a diagnosis or a complete explanation of a person."]
+

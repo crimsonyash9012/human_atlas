@@ -1,0 +1,330 @@
+ontology:
+  version: "1.0.0"
+  domain: "bec_behavioral_economics"
+concepts:
+  - id: "bec_behavioral_economics"
+    label: "Behavioral Economics"
+    domain: "bec_behavioral_economics"
+    definition: "Study of how psychological processes shape economic judgment, choice, and behavior."
+    aliases: []
+    parent_concepts: []
+    child_concepts: ["bec_value", "bec_time", "bec_choice_architecture", "bec_social_preferences"]
+    related_concepts: ["dec_decision_making", "bia_biases", "psu_persuasion"]
+    real_world_examples: ["A default enrollment rule changes saving while preserving options."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Behavioral Economics from one decontextualized behavior."]
+    common_misconceptions: ["Behavioral Economics is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_value"
+    label: "Value and reference dependence"
+    domain: "bec_behavioral_economics"
+    definition: "How subjective value depends on reference points, ownership, and framing."
+    aliases: []
+    parent_concepts: ["bec_behavioral_economics"]
+    child_concepts: ["bec_prospect_theory", "bec_loss_aversion", "bec_reference_dependence", "bec_diminishing_sensitivity", "bec_endowment_effect_bec"]
+    related_concepts: ["bec_time", "bec_choice_architecture", "bec_social_preferences"]
+    real_world_examples: ["The same outcome feels different as a gain or loss."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Value and reference dependence from one decontextualized behavior."]
+    common_misconceptions: ["Value and reference dependence is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_prospect_theory"
+    label: "Prospect theory"
+    domain: "bec_behavioral_economics"
+    definition: "Model evaluating outcomes as gains or losses relative to a reference point."
+    aliases: []
+    parent_concepts: ["bec_value"]
+    child_concepts: []
+    related_concepts: ["bec_loss_aversion", "bec_reference_dependence", "bec_diminishing_sensitivity"]
+    real_world_examples: ["A potential loss has more impact than an equal gain."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Prospect theory from one decontextualized behavior."]
+    common_misconceptions: ["Prospect theory is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_loss_aversion"
+    label: "Loss aversion"
+    domain: "bec_behavioral_economics"
+    definition: "Tendency for losses to weigh more than equivalent gains in many contexts."
+    aliases: []
+    parent_concepts: ["bec_value"]
+    child_concepts: []
+    related_concepts: ["bec_prospect_theory", "bec_reference_dependence", "bec_diminishing_sensitivity"]
+    real_world_examples: ["Losing ₹500 feels worse than gaining ₹500 feels good."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Loss aversion from one decontextualized behavior."]
+    common_misconceptions: ["Loss aversion is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_reference_dependence"
+    label: "Reference dependence"
+    domain: "bec_behavioral_economics"
+    definition: "Evaluation relative to a comparison point rather than absolute level."
+    aliases: []
+    parent_concepts: ["bec_value"]
+    child_concepts: []
+    related_concepts: ["bec_prospect_theory", "bec_loss_aversion", "bec_diminishing_sensitivity"]
+    real_world_examples: ["A raise disappoints when below expectation."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Reference dependence from one decontextualized behavior."]
+    common_misconceptions: ["Reference dependence is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_diminishing_sensitivity"
+    label: "Diminishing sensitivity"
+    domain: "bec_behavioral_economics"
+    definition: "Marginal psychological impact often decreases farther from a reference point."
+    aliases: []
+    parent_concepts: ["bec_value"]
+    child_concepts: []
+    related_concepts: ["bec_prospect_theory", "bec_loss_aversion", "bec_reference_dependence"]
+    real_world_examples: ["The gap between 10 and 20 feels larger than 1,010 and 1,020."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Diminishing sensitivity from one decontextualized behavior."]
+    common_misconceptions: ["Diminishing sensitivity is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_endowment_effect_bec"
+    label: "Endowment effect"
+    domain: "bec_behavioral_economics"
+    definition: "Higher valuation associated with ownership in some settings."
+    aliases: []
+    parent_concepts: ["bec_value"]
+    child_concepts: []
+    related_concepts: ["bec_prospect_theory", "bec_loss_aversion", "bec_reference_dependence"]
+    real_world_examples: ["Owners demand more to sell than nonowners offer."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Endowment effect from one decontextualized behavior."]
+    common_misconceptions: ["Endowment effect is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_time"
+    label: "Intertemporal choice"
+    domain: "bec_behavioral_economics"
+    definition: "How people trade outcomes available at different times."
+    aliases: []
+    parent_concepts: ["bec_behavioral_economics"]
+    child_concepts: ["bec_delay_discounting", "bec_present_bias", "bec_hyperbolic_discounting", "bec_commitment_device", "bec_time_inconsistency"]
+    related_concepts: ["bec_value", "bec_choice_architecture", "bec_social_preferences"]
+    real_world_examples: ["An immediate smaller reward competes with a later larger reward."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Intertemporal choice from one decontextualized behavior."]
+    common_misconceptions: ["Intertemporal choice is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_delay_discounting"
+    label: "Delay discounting"
+    domain: "bec_behavioral_economics"
+    definition: "Reduction in subjective value as a reward is delayed."
+    aliases: []
+    parent_concepts: ["bec_time"]
+    child_concepts: []
+    related_concepts: ["bec_present_bias", "bec_hyperbolic_discounting", "bec_commitment_device"]
+    real_world_examples: ["₹1,000 today is preferred to ₹1,100 next year."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Delay discounting from one decontextualized behavior."]
+    common_misconceptions: ["Delay discounting is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_present_bias"
+    label: "Present bias"
+    domain: "bec_behavioral_economics"
+    definition: "Extra weight placed on immediate outcomes."
+    aliases: []
+    parent_concepts: ["bec_time"]
+    child_concepts: []
+    related_concepts: ["bec_delay_discounting", "bec_hyperbolic_discounting", "bec_commitment_device"]
+    real_world_examples: ["A person plans to save later but spends today."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Present bias from one decontextualized behavior."]
+    common_misconceptions: ["Present bias is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_hyperbolic_discounting"
+    label: "Hyperbolic discounting"
+    domain: "bec_behavioral_economics"
+    definition: "Discounting pattern that can produce preference reversals near immediacy."
+    aliases: []
+    parent_concepts: ["bec_time"]
+    child_concepts: []
+    related_concepts: ["bec_delay_discounting", "bec_present_bias", "bec_commitment_device"]
+    real_world_examples: ["A future plan changes when temptation becomes immediate."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Hyperbolic discounting from one decontextualized behavior."]
+    common_misconceptions: ["Hyperbolic discounting is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_commitment_device"
+    label: "Commitment device"
+    domain: "bec_behavioral_economics"
+    definition: "Self-imposed constraint protecting a future goal from later temptation."
+    aliases: []
+    parent_concepts: ["bec_time"]
+    child_concepts: []
+    related_concepts: ["bec_delay_discounting", "bec_present_bias", "bec_hyperbolic_discounting"]
+    real_world_examples: ["Automatic transfers move salary into savings."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Commitment device from one decontextualized behavior."]
+    common_misconceptions: ["Commitment device is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_time_inconsistency"
+    label: "Time inconsistency"
+    domain: "bec_behavioral_economics"
+    definition: "Preference changes across time despite unchanged underlying options."
+    aliases: []
+    parent_concepts: ["bec_time"]
+    child_concepts: []
+    related_concepts: ["bec_delay_discounting", "bec_present_bias", "bec_hyperbolic_discounting"]
+    real_world_examples: ["A Monday diet plan is abandoned Friday night."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Time inconsistency from one decontextualized behavior."]
+    common_misconceptions: ["Time inconsistency is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_choice_architecture"
+    label: "Choice architecture"
+    domain: "bec_behavioral_economics"
+    definition: "How presentation and environment shape decisions without removing options."
+    aliases: []
+    parent_concepts: ["bec_behavioral_economics"]
+    child_concepts: ["bec_default_effect", "bec_nudge", "bec_choice_overload", "bec_partitioning_effect", "bec_salience_effect"]
+    related_concepts: ["bec_value", "bec_time", "bec_social_preferences"]
+    real_world_examples: ["Default settings alter participation."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Choice architecture from one decontextualized behavior."]
+    common_misconceptions: ["Choice architecture is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_default_effect"
+    label: "Default effect"
+    domain: "bec_behavioral_economics"
+    definition: "Tendency to retain a preselected option."
+    aliases: []
+    parent_concepts: ["bec_choice_architecture"]
+    child_concepts: []
+    related_concepts: ["bec_nudge", "bec_choice_overload", "bec_partitioning_effect"]
+    real_world_examples: ["Employees remain in an automatic pension plan."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Default effect from one decontextualized behavior."]
+    common_misconceptions: ["Default effect is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_nudge"
+    label: "Nudge"
+    domain: "bec_behavioral_economics"
+    definition: "Choice-environment change intended to influence behavior while preserving options."
+    aliases: []
+    parent_concepts: ["bec_choice_architecture"]
+    child_concepts: []
+    related_concepts: ["bec_default_effect", "bec_choice_overload", "bec_partitioning_effect"]
+    real_world_examples: ["Healthy food is placed at eye level."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Nudge from one decontextualized behavior."]
+    common_misconceptions: ["Nudge is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_choice_overload"
+    label: "Choice overload"
+    domain: "bec_behavioral_economics"
+    definition: "Reduced decision quality or participation when options exceed manageable complexity in some settings."
+    aliases: []
+    parent_concepts: ["bec_choice_architecture"]
+    child_concepts: []
+    related_concepts: ["bec_default_effect", "bec_nudge", "bec_partitioning_effect"]
+    real_world_examples: ["Dozens of plans lead someone to postpone selection."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Choice overload from one decontextualized behavior."]
+    common_misconceptions: ["Choice overload is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_partitioning_effect"
+    label: "Partitioning effect"
+    domain: "bec_behavioral_economics"
+    definition: "Grouping or category structure changes allocation and attention."
+    aliases: []
+    parent_concepts: ["bec_choice_architecture"]
+    child_concepts: []
+    related_concepts: ["bec_default_effect", "bec_nudge", "bec_choice_overload"]
+    real_world_examples: ["Dividing snacks into categories changes variety chosen."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Partitioning effect from one decontextualized behavior."]
+    common_misconceptions: ["Partitioning effect is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_salience_effect"
+    label: "Salience effect"
+    domain: "bec_behavioral_economics"
+    definition: "Disproportionate influence of prominent information."
+    aliases: []
+    parent_concepts: ["bec_choice_architecture"]
+    child_concepts: []
+    related_concepts: ["bec_default_effect", "bec_nudge", "bec_choice_overload"]
+    real_world_examples: ["A highlighted fee receives more attention than hidden recurring costs."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Salience effect from one decontextualized behavior."]
+    common_misconceptions: ["Salience effect is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_social_preferences"
+    label: "Mental accounting and social preferences"
+    domain: "bec_behavioral_economics"
+    definition: "How people categorize resources and respond to fairness or reciprocity."
+    aliases: []
+    parent_concepts: ["bec_behavioral_economics"]
+    child_concepts: ["bec_mental_accounting", "bec_transaction_utility", "bec_fairness_preference", "bec_inequity_aversion", "bec_reciprocity_preference"]
+    related_concepts: ["bec_value", "bec_time", "bec_choice_architecture"]
+    real_world_examples: ["Money is treated differently by labeled account."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Mental accounting and social preferences from one decontextualized behavior."]
+    common_misconceptions: ["Mental accounting and social preferences is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_mental_accounting"
+    label: "Mental accounting"
+    domain: "bec_behavioral_economics"
+    definition: "Informal categorization of money or outcomes into separate accounts."
+    aliases: []
+    parent_concepts: ["bec_social_preferences"]
+    child_concepts: []
+    related_concepts: ["bec_transaction_utility", "bec_fairness_preference", "bec_inequity_aversion"]
+    real_world_examples: ["A refund is spent as bonus money."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Mental accounting from one decontextualized behavior."]
+    common_misconceptions: ["Mental accounting is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_transaction_utility"
+    label: "Transaction utility"
+    domain: "bec_behavioral_economics"
+    definition: "Pleasure or displeasure from perceived deal quality relative to a reference."
+    aliases: []
+    parent_concepts: ["bec_social_preferences"]
+    child_concepts: []
+    related_concepts: ["bec_mental_accounting", "bec_fairness_preference", "bec_inequity_aversion"]
+    real_world_examples: ["A discount feels rewarding independent of usefulness."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Transaction utility from one decontextualized behavior."]
+    common_misconceptions: ["Transaction utility is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_fairness_preference"
+    label: "Fairness preference"
+    domain: "bec_behavioral_economics"
+    definition: "Concern for equitable process or outcomes beyond personal payoff."
+    aliases: []
+    parent_concepts: ["bec_social_preferences"]
+    child_concepts: []
+    related_concepts: ["bec_mental_accounting", "bec_transaction_utility", "bec_inequity_aversion"]
+    real_world_examples: ["A person rejects an unfair split despite losing money."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Fairness preference from one decontextualized behavior."]
+    common_misconceptions: ["Fairness preference is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_inequity_aversion"
+    label: "Inequity aversion"
+    domain: "bec_behavioral_economics"
+    definition: "Dislike of disadvantageous and sometimes advantageous payoff differences."
+    aliases: []
+    parent_concepts: ["bec_social_preferences"]
+    child_concepts: []
+    related_concepts: ["bec_mental_accounting", "bec_transaction_utility", "bec_fairness_preference"]
+    real_world_examples: ["Someone sacrifices a gain to reduce an unfair gap."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Inequity aversion from one decontextualized behavior."]
+    common_misconceptions: ["Inequity aversion is not a diagnosis or a complete explanation of a person."]
+  - id: "bec_reciprocity_preference"
+    label: "Reciprocity preference"
+    domain: "bec_behavioral_economics"
+    definition: "Tendency to reward kindness and punish perceived unkindness."
+    aliases: []
+    parent_concepts: ["bec_social_preferences"]
+    child_concepts: []
+    related_concepts: ["bec_mental_accounting", "bec_transaction_utility", "bec_fairness_preference"]
+    real_world_examples: ["A customer tips more after thoughtful service."]
+    book_refs: ["book_bec_1", "book_bec_2"]
+    research_refs: ["res_bec_1", "res_bec_2"]
+    warnings: ["Effects are probabilistic and context-dependent, not licenses to manipulate.", "Do not infer Reciprocity preference from one decontextualized behavior."]
+    common_misconceptions: ["Reciprocity preference is not a diagnosis or a complete explanation of a person."]
+

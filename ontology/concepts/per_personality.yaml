@@ -1,0 +1,330 @@
+ontology:
+  version: "1.0.0"
+  domain: "per_personality"
+concepts:
+  - id: "per_personality"
+    label: "Personality"
+    domain: "per_personality"
+    definition: "Relatively enduring patterns of thought, feeling, motivation, and behavior that vary across people and situations."
+    aliases: []
+    parent_concepts: []
+    child_concepts: ["per_trait_models", "per_person_situation", "per_self_processes", "per_measurement_limits"]
+    related_concepts: ["mot_motivation", "soc_social_psychology", "emo_emotions"]
+    real_world_examples: ["One person consistently seeks novelty while another prefers routine."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Personality from a single decontextualized behavior."]
+    common_misconceptions: ["Personality is not a diagnosis or a complete explanation of a person."]
+  - id: "per_trait_models"
+    label: "Trait models"
+    domain: "per_personality"
+    definition: "Dimensional frameworks for describing broad individual differences."
+    aliases: []
+    parent_concepts: ["per_personality"]
+    child_concepts: ["per_openness", "per_conscientiousness", "per_extraversion", "per_agreeableness", "per_negative_emotionality"]
+    related_concepts: ["per_person_situation", "per_self_processes", "per_measurement_limits"]
+    real_world_examples: ["A questionnaire summarizes tendencies without defining a whole person."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Trait models from a single decontextualized behavior."]
+    common_misconceptions: ["Trait models is not a diagnosis or a complete explanation of a person."]
+  - id: "per_openness"
+    label: "Openness to experience"
+    domain: "per_personality"
+    definition: "A broad tendency toward curiosity, imagination, and receptivity to novelty."
+    aliases: []
+    parent_concepts: ["per_trait_models"]
+    child_concepts: []
+    related_concepts: ["per_conscientiousness", "per_extraversion", "per_agreeableness"]
+    real_world_examples: ["Someone enjoys unfamiliar ideas and artistic experimentation."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Openness to experience from a single decontextualized behavior."]
+    common_misconceptions: ["Openness to experience is not a diagnosis or a complete explanation of a person."]
+  - id: "per_conscientiousness"
+    label: "Conscientiousness"
+    domain: "per_personality"
+    definition: "A broad tendency toward organization, persistence, and goal-directed self-control."
+    aliases: []
+    parent_concepts: ["per_trait_models"]
+    child_concepts: []
+    related_concepts: ["per_openness", "per_extraversion", "per_agreeableness"]
+    real_world_examples: ["A person plans work and reliably follows deadlines."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Conscientiousness from a single decontextualized behavior."]
+    common_misconceptions: ["Conscientiousness is not a diagnosis or a complete explanation of a person."]
+  - id: "per_extraversion"
+    label: "Extraversion"
+    domain: "per_personality"
+    definition: "A broad tendency toward sociability, assertiveness, activity, and positive affect."
+    aliases: []
+    parent_concepts: ["per_trait_models"]
+    child_concepts: []
+    related_concepts: ["per_openness", "per_conscientiousness", "per_agreeableness"]
+    real_world_examples: ["Someone gains energy from frequent social engagement."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Extraversion from a single decontextualized behavior."]
+    common_misconceptions: ["Extraversion is not a diagnosis or a complete explanation of a person."]
+  - id: "per_agreeableness"
+    label: "Agreeableness"
+    domain: "per_personality"
+    definition: "A broad tendency toward compassion, cooperation, and interpersonal trust."
+    aliases: []
+    parent_concepts: ["per_trait_models"]
+    child_concepts: []
+    related_concepts: ["per_openness", "per_conscientiousness", "per_extraversion"]
+    real_world_examples: ["A person readily considers others' needs during disagreement."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Agreeableness from a single decontextualized behavior."]
+    common_misconceptions: ["Agreeableness is not a diagnosis or a complete explanation of a person."]
+  - id: "per_negative_emotionality"
+    label: "Negative emotionality"
+    domain: "per_personality"
+    definition: "A broad tendency to experience distressing emotions more readily or intensely."
+    aliases: ["neuroticism"]
+    parent_concepts: ["per_trait_models"]
+    child_concepts: []
+    related_concepts: ["per_openness", "per_conscientiousness", "per_extraversion"]
+    real_world_examples: ["Uncertainty often evokes worry and tension."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Negative emotionality from a single decontextualized behavior."]
+    common_misconceptions: ["Negative emotionality is not a diagnosis or a complete explanation of a person."]
+  - id: "per_person_situation"
+    label: "Person and situation"
+    domain: "per_personality"
+    definition: "Concepts explaining how dispositions interact with context and time."
+    aliases: []
+    parent_concepts: ["per_personality"]
+    child_concepts: ["per_trait", "per_state", "per_person_situation_interaction", "per_behavioral_consistency", "per_personality_development"]
+    related_concepts: ["per_trait_models", "per_self_processes", "per_measurement_limits"]
+    real_world_examples: ["A quiet person becomes highly talkative among close friends."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Person and situation from a single decontextualized behavior."]
+    common_misconceptions: ["Person and situation is not a diagnosis or a complete explanation of a person."]
+  - id: "per_trait"
+    label: "Trait"
+    domain: "per_personality"
+    definition: "A relatively stable dimension describing typical patterns across time and situations."
+    aliases: []
+    parent_concepts: ["per_person_situation"]
+    child_concepts: []
+    related_concepts: ["per_state", "per_person_situation_interaction", "per_behavioral_consistency"]
+    real_world_examples: ["A person is usually orderly across home and work."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Trait from a single decontextualized behavior."]
+    common_misconceptions: ["Trait is not a diagnosis or a complete explanation of a person."]
+  - id: "per_state"
+    label: "Psychological state"
+    domain: "per_personality"
+    definition: "A temporary condition shaped by the present situation."
+    aliases: []
+    parent_concepts: ["per_person_situation"]
+    child_concepts: []
+    related_concepts: ["per_trait", "per_person_situation_interaction", "per_behavioral_consistency"]
+    real_world_examples: ["Fatigue makes someone less sociable today."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Psychological state from a single decontextualized behavior."]
+    common_misconceptions: ["Psychological state is not a diagnosis or a complete explanation of a person."]
+  - id: "per_person_situation_interaction"
+    label: "Person–situation interaction"
+    domain: "per_personality"
+    definition: "The joint influence of individual tendencies and situational features on behavior."
+    aliases: []
+    parent_concepts: ["per_person_situation"]
+    child_concepts: []
+    related_concepts: ["per_trait", "per_state", "per_behavioral_consistency"]
+    real_world_examples: ["Assertiveness appears at work but not with family."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Person–situation interaction from a single decontextualized behavior."]
+    common_misconceptions: ["Person–situation interaction is not a diagnosis or a complete explanation of a person."]
+  - id: "per_behavioral_consistency"
+    label: "Behavioral consistency"
+    domain: "per_personality"
+    definition: "Degree to which related behavior recurs across time or situations."
+    aliases: []
+    parent_concepts: ["per_person_situation"]
+    child_concepts: []
+    related_concepts: ["per_trait", "per_state", "per_person_situation_interaction"]
+    real_world_examples: ["A person repeatedly arrives early across different commitments."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Behavioral consistency from a single decontextualized behavior."]
+    common_misconceptions: ["Behavioral consistency is not a diagnosis or a complete explanation of a person."]
+  - id: "per_personality_development"
+    label: "Personality development"
+    domain: "per_personality"
+    definition: "Systematic stability and change in personality across the life course."
+    aliases: []
+    parent_concepts: ["per_person_situation"]
+    child_concepts: []
+    related_concepts: ["per_trait", "per_state", "per_person_situation_interaction"]
+    real_world_examples: ["Conscientiousness increases as responsibilities change."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Personality development from a single decontextualized behavior."]
+    common_misconceptions: ["Personality development is not a diagnosis or a complete explanation of a person."]
+  - id: "per_self_processes"
+    label: "Self-related personality processes"
+    domain: "per_personality"
+    definition: "Ways people organize identity, self-beliefs, and self-evaluation."
+    aliases: []
+    parent_concepts: ["per_personality"]
+    child_concepts: ["per_self_concept", "per_self_esteem", "per_self_efficacy", "per_identity", "per_self_monitoring"]
+    related_concepts: ["per_trait_models", "per_person_situation", "per_measurement_limits"]
+    real_world_examples: ["A setback affects someone differently depending on self-beliefs."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Self-related personality processes from a single decontextualized behavior."]
+    common_misconceptions: ["Self-related personality processes is not a diagnosis or a complete explanation of a person."]
+  - id: "per_self_concept"
+    label: "Self-concept"
+    domain: "per_personality"
+    definition: "A person's organized beliefs and descriptions about who they are."
+    aliases: []
+    parent_concepts: ["per_self_processes"]
+    child_concepts: []
+    related_concepts: ["per_self_esteem", "per_self_efficacy", "per_identity"]
+    real_world_examples: ["Someone sees themselves as dependable and creative."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Self-concept from a single decontextualized behavior."]
+    common_misconceptions: ["Self-concept is not a diagnosis or a complete explanation of a person."]
+  - id: "per_self_esteem"
+    label: "Self-esteem"
+    domain: "per_personality"
+    definition: "A person's evaluative sense of self-worth."
+    aliases: []
+    parent_concepts: ["per_self_processes"]
+    child_concepts: []
+    related_concepts: ["per_self_concept", "per_self_efficacy", "per_identity"]
+    real_world_examples: ["A criticism temporarily lowers how positively someone views themselves."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Self-esteem from a single decontextualized behavior."]
+    common_misconceptions: ["Self-esteem is not a diagnosis or a complete explanation of a person."]
+  - id: "per_self_efficacy"
+    label: "Self-efficacy"
+    domain: "per_personality"
+    definition: "Belief in one's capability to perform actions needed for a particular outcome."
+    aliases: []
+    parent_concepts: ["per_self_processes"]
+    child_concepts: []
+    related_concepts: ["per_self_concept", "per_self_esteem", "per_identity"]
+    real_world_examples: ["Practice increases confidence about giving a presentation."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Self-efficacy from a single decontextualized behavior."]
+    common_misconceptions: ["Self-efficacy is not a diagnosis or a complete explanation of a person."]
+  - id: "per_identity"
+    label: "Identity"
+    domain: "per_personality"
+    definition: "A structured sense of self across roles, values, groups, and continuity over time."
+    aliases: []
+    parent_concepts: ["per_self_processes"]
+    child_concepts: []
+    related_concepts: ["per_self_concept", "per_self_esteem", "per_self_efficacy"]
+    real_world_examples: ["A person integrates being a parent, artist, and community member."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Identity from a single decontextualized behavior."]
+    common_misconceptions: ["Identity is not a diagnosis or a complete explanation of a person."]
+  - id: "per_self_monitoring"
+    label: "Self-monitoring"
+    domain: "per_personality"
+    definition: "Tendency to observe and adapt self-presentation to social cues."
+    aliases: []
+    parent_concepts: ["per_self_processes"]
+    child_concepts: []
+    related_concepts: ["per_self_concept", "per_self_esteem", "per_self_efficacy"]
+    real_world_examples: ["Someone changes conversational style across formal and informal settings."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Self-monitoring from a single decontextualized behavior."]
+    common_misconceptions: ["Self-monitoring is not a diagnosis or a complete explanation of a person."]
+  - id: "per_measurement_limits"
+    label: "Measurement and limits"
+    domain: "per_personality"
+    definition: "Principles for interpreting personality descriptions responsibly."
+    aliases: []
+    parent_concepts: ["per_personality"]
+    child_concepts: ["per_personality_assessment", "per_social_desirability_bias", "per_observer_report", "per_trait_stability", "per_personality_typology"]
+    related_concepts: ["per_trait_models", "per_person_situation", "per_self_processes"]
+    real_world_examples: ["A test score is considered with context and measurement error."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Measurement and limits from a single decontextualized behavior."]
+    common_misconceptions: ["Measurement and limits is not a diagnosis or a complete explanation of a person."]
+  - id: "per_personality_assessment"
+    label: "Personality assessment"
+    domain: "per_personality"
+    definition: "Systematic measurement of personality using reports, observation, or performance methods."
+    aliases: []
+    parent_concepts: ["per_measurement_limits"]
+    child_concepts: []
+    related_concepts: ["per_social_desirability_bias", "per_observer_report", "per_trait_stability"]
+    real_world_examples: ["A validated inventory estimates broad trait levels."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Personality assessment from a single decontextualized behavior."]
+    common_misconceptions: ["Personality assessment is not a diagnosis or a complete explanation of a person."]
+  - id: "per_social_desirability_bias"
+    label: "Social desirability in personality reports"
+    domain: "per_personality"
+    definition: "Tendency to answer in ways viewed favorably rather than fully accurately."
+    aliases: []
+    parent_concepts: ["per_measurement_limits"]
+    child_concepts: []
+    related_concepts: ["per_personality_assessment", "per_observer_report", "per_trait_stability"]
+    real_world_examples: ["A respondent understates rule-breaking on a questionnaire."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Social desirability in personality reports from a single decontextualized behavior."]
+    common_misconceptions: ["Social desirability in personality reports is not a diagnosis or a complete explanation of a person."]
+  - id: "per_observer_report"
+    label: "Observer report"
+    domain: "per_personality"
+    definition: "Personality information supplied by someone who knows or observes the target."
+    aliases: []
+    parent_concepts: ["per_measurement_limits"]
+    child_concepts: []
+    related_concepts: ["per_personality_assessment", "per_social_desirability_bias", "per_trait_stability"]
+    real_world_examples: ["Colleagues independently rate a person's reliability."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Observer report from a single decontextualized behavior."]
+    common_misconceptions: ["Observer report is not a diagnosis or a complete explanation of a person."]
+  - id: "per_trait_stability"
+    label: "Trait stability"
+    domain: "per_personality"
+    definition: "Degree to which relative individual differences persist over time."
+    aliases: []
+    parent_concepts: ["per_measurement_limits"]
+    child_concepts: []
+    related_concepts: ["per_personality_assessment", "per_social_desirability_bias", "per_observer_report"]
+    real_world_examples: ["People's rank order on a trait remains moderately consistent."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Trait stability from a single decontextualized behavior."]
+    common_misconceptions: ["Trait stability is not a diagnosis or a complete explanation of a person."]
+  - id: "per_personality_typology"
+    label: "Personality typology"
+    domain: "per_personality"
+    definition: "A categorical scheme grouping people into types rather than dimensions."
+    aliases: []
+    parent_concepts: ["per_measurement_limits"]
+    child_concepts: []
+    related_concepts: ["per_personality_assessment", "per_social_desirability_bias", "per_observer_report"]
+    real_world_examples: ["A popular test assigns one of several labels."]
+    book_refs: ["book_per_1", "book_per_2"]
+    research_refs: ["res_per_1", "res_per_2"]
+    warnings: ["Traits are dimensional, context-sensitive, and insufficient for diagnosis or prediction of one act.", "Do not infer Personality typology from a single decontextualized behavior."]
+    common_misconceptions: ["Personality typology is not a diagnosis or a complete explanation of a person."]
+
