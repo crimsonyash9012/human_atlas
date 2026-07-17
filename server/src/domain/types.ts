@@ -335,6 +335,12 @@ export interface ExpansionRequest {
   target_node_ids: string[];
   question: string | null;
   idempotency_key?: string;
+  /** Dev/metrics only — never serialized to providers. */
+  _metricsFixtureTag?: string;
+  /** Dev/metrics only — stable fixture document id for unique-document counts. */
+  _metricsSourceDocumentId?: string;
+  /** Dev/metrics only — fixture bytes supplied to the live model as validation context. */
+  _metricsSourceText?: string;
 }
 
 export interface PatchOperation {

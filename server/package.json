@@ -14,7 +14,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --import tsx --test test/*.test.ts",
     "check": "npm run typecheck && npm test",
-    "generate:types": "node scripts/generate-schema-types.mjs"
+    "generate:types": "node scripts/generate-schema-types.mjs",
+    "metrics:collect": "tsx scripts/collect-metrics.ts"
   },
   "dependencies": {
     "@fastify/cors": "^11.0.0",

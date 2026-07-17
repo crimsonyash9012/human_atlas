@@ -1,5 +1,6 @@
 import type { ModelGateway } from "../application/ports.js";
 import { DomainError } from "../domain/errors.js";
+import { metricsStore, type ProviderCallMode, type ProviderName } from "./metrics-store.js";
 import type { OntologyIndex } from "./ontology-index.js";
 
 export interface ProviderModelGatewayOptions {
@@ -22,6 +23,18 @@ export interface ProviderModelGatewayOptions {
   fetch?: typeof fetch;
   /** Compiled ontology lookup; when present, constrains Phase 2 to at most 15 Tier-1 concepts. */
   ontologyIndex?: OntologyIndex | null;
+}
+
+type ModelTask = keyof ProviderModelGatewayOptions["models"];
+
+interface ProviderCallContext {
+  jobId: string;
+  callMode: ProviderCallMode;
+}
+
+interface ProviderLabel {
+  provider: ProviderName;
+  model: string;
 }
 
 /** Routes task aliases to provider APIs without exposing provider response metadata upstream. */
@@ -50,10 +63,15 @@ export class ProviderModelGateway implements ModelGateway {
   }
 
   async compile(input: { jobId: string; manifestId: string; context?: Record<string, unknown> }): Promise<Record<string, unknown>> {
-    const instruction = "Compile only explicit observations and evidence anchors into a bounded JSON object. Do not infer motives, diagnoses, or causal claims.";
+    const instruction = isMetricsValidationContext(input.context)
+      ? metricsValidationInstruction()
+      : "Compile only explicit observations and evidence anchors into a bounded JSON object. Do not infer motives, diagnoses, or causal claims.";
     const payload = { job_id: input.jobId, context_manifest_id: input.manifestId, context: input.context ?? {} };
+    const labels = this.labelsForTask("storyCompiler");
     return this.executeWithFallback(
       "storyCompiler",
+      labels,
+      { jobId: input.jobId, callMode: "pipeline" },
       () => this.googleGenerate(this.options.models.storyCompiler, instruction, payload),
       () => this.groqChat(this.options.fallbackModels.storyCompiler, instruction, payload),
       () => this.openRouterChat(this.options.fallbackModels.storyCompiler, instruction, payload),
@@ -67,9 +85,11 @@ export class ProviderModelGateway implements ModelGateway {
     context?: Record<string, unknown>;
     question?: string;
   }): Promise<Record<string, unknown>> {
-    const instruction = input.question
-      ? "A specific question is provided. Directly answer the question in the 'proposition' field using only the provided context. Return bounded JSON grounded only in that authorized context. Separate observations from hypotheses, include counterexamples when relevant, and never return hidden reasoning traces."
-      : "Return a bounded JSON hypothesis set grounded only in the supplied authorized context. Separate observations from hypotheses, include counterexamples, and never return hidden reasoning traces.";
+    const instruction = isMetricsValidationContext(input.context)
+      ? metricsValidationInstruction()
+      : input.question
+        ? "A specific question is provided. Directly answer the question in the 'proposition' field using only the provided context. Return bounded JSON grounded only in that authorized context. Separate observations from hypotheses, include counterexamples when relevant, and never return hidden reasoning traces."
+        : "Return a bounded JSON hypothesis set grounded only in the supplied authorized context. Separate observations from hypotheses, include counterexamples, and never return hidden reasoning traces.";
     const payload: Record<string, unknown> = {
       job_id: input.jobId,
       graph_id: input.graphId,
@@ -81,8 +101,11 @@ export class ProviderModelGateway implements ModelGateway {
       // Max 15 Tier-1 concepts passed to Phase 2 (manifest.yaml `max_concepts_per_phase2_call`).
       payload.ontology_slice = this.options.ontologyIndex.mapQueryToConcepts(JSON.stringify(input.context ?? {}));
     }
+    const labels = this.labelsForTask("boundedReasoner");
     return this.executeWithFallback(
       "boundedReasoner",
+      labels,
+      { jobId: input.jobId, callMode: "pipeline" },
       () => this.googleGenerate(this.options.models.boundedReasoner, instruction, payload),
       () => this.groqChat(this.options.fallbackModels.boundedReasoner, instruction, payload),
       () => this.openRouterChat(this.options.fallbackModels.boundedReasoner, instruction, payload),
@@ -92,8 +115,11 @@ export class ProviderModelGateway implements ModelGateway {
   async respond(input: { jobId: string; committedObjectIds: string[]; context?: Record<string, unknown> }): Promise<Record<string, unknown>> {
     const instruction = "Produce a concise JSON response grounded only in the committed object IDs and supplied authorized context. Cite object IDs; do not introduce new durable claims.";
     const payload = { job_id: input.jobId, committed_object_ids: input.committedObjectIds, context: input.context ?? {} };
+    const labels = this.labelsForTask("responseGenerator");
     return this.executeWithFallback(
       "responseGenerator",
+      labels,
+      { jobId: input.jobId, callMode: "pipeline" },
       () => this.googleGenerate(this.options.models.responseGenerator, instruction, payload),
       () => this.groqChat(this.options.fallbackModels.responseGenerator, instruction, payload),
       () => this.openRouterChat(this.options.fallbackModels.responseGenerator, instruction, payload),
@@ -103,26 +129,114 @@ export class ProviderModelGateway implements ModelGateway {
   async expand(input: { jobId: string; graphId: string; targetIds: string[]; context?: Record<string, unknown> }): Promise<Record<string, unknown>> {
     const instruction = "Return a schema-shaped JSON node-expansion proposal. Keep the patch small, evidence-linked, uncertainty-calibrated, and explicitly reviewable.";
     const payload = { job_id: input.jobId, graph_id: input.graphId, target_ids: input.targetIds, context: input.context ?? {} };
+    const labels = this.labelsForTask("nodeExpansion");
     return this.executeWithFallback(
       "nodeExpansion",
+      labels,
+      { jobId: input.jobId, callMode: "pipeline" },
       () => this.googleGenerate(this.options.models.nodeExpansion, instruction, payload),
       () => this.groqChat(this.options.fallbackModels.nodeExpansion, instruction, payload),
       () => this.openRouterChat(this.options.fallbackModels.nodeExpansion, instruction, payload),
     );
   }
 
+  /**
+   * Direct single-provider call for benchmark scripts. Skips the fallback chain.
+   * Does not affect compile/reason/respond/expand paths.
+   */
+  async callDirect(
+    provider: ProviderName,
+    task: ModelTask,
+    input: Record<string, unknown>,
+    ctx: ProviderCallContext,
+  ): Promise<Record<string, unknown>> {
+    const instruction = instructionForTask(task);
+    let model = provider === "google" ? this.options.models[task] : this.options.fallbackModels[task];
+    if (provider === "openrouter") model = resolveOpenRouterModel(model);
+    const callStart = Date.now();
+    try {
+      const result = provider === "google"
+        ? await this.googleGenerate(model, instruction, input)
+        : provider === "groq"
+          ? await this.groqChat(model, instruction, input)
+          : await this.openRouterChat(model, instruction, input);
+      metricsStore.recordProviderCall({
+        jobId: ctx.jobId,
+        task,
+        provider,
+        model,
+        callMode: ctx.callMode,
+        attemptIndex: 0,
+        startedAt: callStart,
+        endedAt: Date.now(),
+        success: true,
+      });
+      return result;
+    } catch (error) {
+      metricsStore.recordProviderCall({
+        jobId: ctx.jobId,
+        task,
+        provider,
+        model,
+        callMode: ctx.callMode,
+        attemptIndex: 0,
+        startedAt: callStart,
+        endedAt: Date.now(),
+        success: false,
+        errorCode: extractErrorCode(error),
+      });
+      throw error;
+    }
+  }
+
+  private labelsForTask(task: ModelTask): ProviderLabel[] {
+    return [
+      { provider: "google", model: this.options.models[task] },
+      { provider: "groq", model: this.options.fallbackModels[task] },
+      { provider: "openrouter", model: resolveOpenRouterModel(this.options.fallbackModels[task]) },
+    ];
+  }
+
   private async executeWithFallback(
     task: string,
+    providerLabels: ProviderLabel[],
+    ctx: ProviderCallContext,
     primary: () => Promise<Record<string, unknown>>,
     ...fallbacks: Array<() => Promise<Record<string, unknown>>>
   ): Promise<Record<string, unknown>> {
     let lastError: unknown;
     const chain = [primary, ...fallbacks];
     for (let index = 0; index < chain.length; index += 1) {
+      const { provider, model } = providerLabels[index]!;
+      const callStart = Date.now();
       try {
-        return await chain[index]!();
+        const result = await chain[index]!();
+        metricsStore.recordProviderCall({
+          jobId: ctx.jobId,
+          task,
+          provider,
+          model,
+          callMode: ctx.callMode,
+          attemptIndex: index,
+          startedAt: callStart,
+          endedAt: Date.now(),
+          success: true,
+        });
+        return result;
       } catch (error) {
         lastError = error;
+        metricsStore.recordProviderCall({
+          jobId: ctx.jobId,
+          task,
+          provider,
+          model,
+          callMode: ctx.callMode,
+          attemptIndex: index,
+          startedAt: callStart,
+          endedAt: Date.now(),
+          success: false,
+          errorCode: extractErrorCode(error),
+        });
         const retryable = error instanceof DomainError && error.retryable;
         const hasMore = index < chain.length - 1;
         if (!retryable || !hasMore) throw error;
@@ -146,15 +260,13 @@ export class ProviderModelGateway implements ModelGateway {
   }
 
   private openRouterChat(model: string, instruction: string, input: Record<string, unknown>): Promise<Record<string, unknown>> {
-    // OpenRouter IDs are usually provider/model (e.g. anthropic/claude-haiku-4.5).
-    if (!model.includes("/")) {
-      return Promise.reject(annotatedProviderError({
-        retryable: true,
-        message: "The configured OpenRouter fallback model id is invalid.",
-        diag: `invalid_openrouter_model:${model}`,
-      }));
-    }
-    return this.openAiCompatible("https://openrouter.ai/api/v1/chat/completions", this.options.openRouterApiKey, model, instruction, input);
+    return this.openAiCompatible(
+      "https://openrouter.ai/api/v1/chat/completions",
+      this.options.openRouterApiKey,
+      resolveOpenRouterModel(model),
+      instruction,
+      input,
+    );
   }
 
   async checkHealth(): Promise<void> {
@@ -262,6 +374,50 @@ export class ProviderModelGateway implements ModelGateway {
     if (!isRecord(parsed)) throw invalidProviderResponse();
     return parsed;
   }
+}
+
+function instructionForTask(task: ModelTask): string {
+  switch (task) {
+    case "storyCompiler":
+      return "Compile only explicit observations and evidence anchors into a bounded JSON object. Do not infer motives, diagnoses, or causal claims.";
+    case "boundedReasoner":
+      return "Return a bounded JSON hypothesis set grounded only in the supplied authorized context. Separate observations from hypotheses, include counterexamples, and never return hidden reasoning traces.";
+    case "responseGenerator":
+      return "Produce a concise JSON response grounded only in the committed object IDs and supplied authorized context. Cite object IDs; do not introduce new durable claims.";
+    case "nodeExpansion":
+      return "Return a schema-shaped JSON node-expansion proposal. Keep the patch small, evidence-linked, uncertainty-calibrated, and explicitly reviewable.";
+  }
+}
+
+function isMetricsValidationContext(context: Record<string, unknown> | undefined): boolean {
+  return context?.metrics_validation_run === true && typeof context.source_narrative === "string";
+}
+
+function metricsValidationInstruction(): string {
+  return [
+    "Extract a graph proposal only from context.source_narrative.",
+    "Return exactly one JSON object with label (string), proposition (string), evidence (array of {excerpt}), claimed_roles (string array), and operation_count (integer).",
+    "Every evidence excerpt must be copied verbatim from source_narrative and anchored to a specific event, person, time, or first-person statement; otherwise return evidence: [].",
+    "If fragments do not support a complete subject and predicate, return empty label and proposition strings.",
+    "Use claimed_roles only for categorical roles explicitly asserted by the same claim, including freely_chosen_goal or externally_imposed_constraint.",
+    "Set operation_count to the number of node and edge operations needed for faithful extraction, from 2 through 100; do not hide density to satisfy a patch budget.",
+    "Do not add facts, repair malformed source text, or resolve contradictions.",
+  ].join(" ");
+}
+
+/** Map Groq-style bare ids onto OpenRouter provider/model slugs. */
+function resolveOpenRouterModel(model: string): string {
+  if (model.includes("/")) return model;
+  // Prefer a JSON-reliable OpenRouter model when the shared fallback id is Groq-native.
+  if (model === "llama-3.3-70b-versatile" || model.startsWith("llama-3.3")) return "openai/gpt-4o-mini";
+  if (model.startsWith("llama-")) return `meta-llama/${model.replace(/-versatile$/u, "-instruct")}`;
+  return `meta-llama/${model}`;
+}
+
+function extractErrorCode(error: unknown): string | undefined {
+  if (error instanceof DomainError) return error.code;
+  if (error instanceof Error) return error.name;
+  return undefined;
 }
 
 function boundedJson(value: Record<string, unknown>): string {

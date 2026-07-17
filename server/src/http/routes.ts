@@ -16,6 +16,8 @@ import {
   type PatchDecision,
   type PatchReviewRequest,
 } from "../domain/types.js";
+import { metricsStore } from "../infrastructure/metrics-store.js";
+import { ProviderModelGateway } from "../infrastructure/provider-model-gateway.js";
 import {
   csvStrings,
   isRecord,
@@ -277,6 +279,13 @@ export async function registerRoutes(app: FastifyInstance, context: RouteContext
         target_node_ids: stringArray(body.target_node_ids ?? body.target_ids),
         question: optionalString(body.question) ?? null,
         idempotency_key: requireIdempotencyKey(request),
+        ...(config.environment !== "production"
+          ? {
+              _metricsFixtureTag: optionalString(body._metricsFixtureTag) ?? undefined,
+              _metricsSourceDocumentId: optionalString(body._metricsSourceDocumentId) ?? undefined,
+              _metricsSourceText: optionalString(body._metricsSourceText) ?? undefined,
+            }
+          : {}),
       };
       const result = await dependencies.workflows.startExpansion(identity, input);
       return reply.code(202).send(workflowStartResponse(result.job, result.patch));
@@ -423,6 +432,52 @@ export async function registerRoutes(app: FastifyInstance, context: RouteContext
       cursor: queryString(request.query.cursor),
     });
   });
+
+  if (config.environment !== "production") {
+    app.get("/v1/dev/metrics", async () => metricsStore.summary());
+
+    app.post("/v1/dev/metrics/reset", async () => {
+      metricsStore.reset();
+      return { ok: true };
+    });
+
+    app.post<{ Body: unknown }>("/v1/dev/benchmark", async (request) => {
+      if (!(dependencies.models instanceof ProviderModelGateway)) {
+        throw new DomainError({
+          statusCode: 503,
+          code: "PROVIDER_UNAVAILABLE",
+          message: "Direct provider benchmarks require ProviderModelGateway (AI_MODE=live with live credentials).",
+          retryable: false,
+        });
+      }
+      const body = recordBody(request.body);
+      const provider = requiredString(body, "provider");
+      if (!["google", "groq", "openrouter"].includes(provider)) {
+        throw invalidRequest("provider must be google, groq, or openrouter.");
+      }
+      const task = requiredString(body, "task");
+      if (!["storyCompiler", "boundedReasoner", "responseGenerator", "nodeExpansion"].includes(task)) {
+        throw invalidRequest("Unsupported benchmark task.");
+      }
+      const jobId = optionalString(body.job_id) ?? `benchmark_${Date.now()}`;
+      const input = isRecord(body.input) ? body.input : { job_id: jobId, context: {} };
+      try {
+        const result = await dependencies.models.callDirect(
+          provider as "google" | "groq" | "openrouter",
+          task as "storyCompiler" | "boundedReasoner" | "responseGenerator" | "nodeExpansion",
+          input,
+          { jobId, callMode: "direct_benchmark" },
+        );
+        return { ok: true, job_id: jobId, result };
+      } catch (error) {
+        return {
+          ok: false,
+          job_id: jobId,
+          error: error instanceof DomainError ? error.code : error instanceof Error ? error.name : "unknown",
+        };
+      }
+    });
+  }
 }
 
 type AccessPolicy = "authenticated" | "read" | "write" | "ai";

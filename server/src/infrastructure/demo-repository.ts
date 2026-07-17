@@ -30,6 +30,7 @@ import {
   type VersionRecord,
 } from "../domain/types.js";
 import { createDemoGraphs, DEMO_ACTOR, DEMO_TIME, makeMetadata, makeProvenance } from "./demo-data.js";
+import { metricsStore } from "./metrics-store.js";
 
 export interface GraphSnapshot {
   title: string;
@@ -702,6 +703,17 @@ export class DemoAtlasRepository implements AtlasRepository {
       deferred_operation_ids: remaining,
       rejected_operation_ids: rejected,
     };
+    for (const decision of review.decisions) {
+      const operation = patch.operations.find((candidate) => candidate.operation_id === decision.operation_id);
+      metricsStore.recordPatchDecision({
+        patchId,
+        graphId,
+        operationId: decision.operation_id,
+        decision: decision.decision,
+        targetType: operation?.target_type,
+        applied: applied.includes(decision.operation_id),
+      });
+    }
     this.rememberIdempotent(cacheKey, fingerprint, result);
     return clone(result);
   }

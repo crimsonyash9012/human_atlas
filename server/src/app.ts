@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from "fastify";
 import cors from "@fastify/cors";
-import type { AppDependencies } from "./application/ports.js";
+import type { AppDependencies, ModelGateway } from "./application/ports.js";
 import { loadConfig, type AppConfig } from "./config.js";
 import { DomainError } from "./domain/errors.js";
 import { registerRoutes } from "./http/routes.js";
@@ -14,6 +14,7 @@ import {
 } from "./infrastructure/demo-adapters.js";
 import { DemoAtlasRepository } from "./infrastructure/demo-repository.js";
 import { OntologyIndex } from "./infrastructure/ontology-index.js";
+import { ProviderModelGateway } from "./infrastructure/provider-model-gateway.js";
 import { TemporalWorkflowEngine } from "./infrastructure/temporal-adapter.js";
 
 export interface BuildAppOptions {
@@ -145,8 +146,8 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
 
 export async function createDemoDependencies(config: AppConfig = loadConfig()): Promise<AppDependencies> {
   const atlas = new DemoAtlasRepository(config.demoWorkspaceId);
-  const models = new DeterministicModelGateway();
   const ontologyIndex = await loadOntologyIndex(config);
+  const models = createModelGateway(config, ontologyIndex);
   return {
     runtimeMode: "demo",
     atlas,
@@ -166,8 +167,8 @@ async function createDependencies(config: AppConfig): Promise<AppDependencies> {
     );
   }
   const atlas = new DemoAtlasRepository(config.demoWorkspaceId);
-  const models = new DeterministicModelGateway();
   const ontologyIndex = await loadOntologyIndex(config);
+  const models = createModelGateway(config, ontologyIndex);
   if (config.demoUseTemporal && !config.temporalAddress) {
     throw new Error("DEMO_USE_TEMPORAL=true requires TEMPORAL_ADDRESS.");
   }
@@ -189,6 +190,32 @@ async function createDependencies(config: AppConfig): Promise<AppDependencies> {
     models,
     health: demoHealthChecks(),
   };
+}
+
+/** Prefer live ProviderModelGateway when AI_MODE=live and credentials are present. */
+function createModelGateway(config: AppConfig, ontologyIndex: OntologyIndex | null): ModelGateway {
+  if (config.aiMode !== "live") return new DeterministicModelGateway();
+  const groqApiKey = process.env.GROQ_API_KEY?.trim() ?? "";
+  const openRouterApiKey = process.env.OPENROUTER_API_KEY?.trim() ?? "";
+  const googleApiKey = (process.env.GEMINI_API_KEY ?? process.env.GOOGLE_GENERATIVE_AI_API_KEY)?.trim() ?? "";
+  const requestTimeoutMs = Number.parseInt(process.env.MODEL_REQUEST_TIMEOUT_MS ?? "30000", 10);
+  if (!groqApiKey || !openRouterApiKey || !googleApiKey) {
+    console.warn("[models] AI_MODE=live but provider keys are incomplete; using DeterministicModelGateway.");
+    return new DeterministicModelGateway();
+  }
+  if (!config.modelAliases.storyCompiler || !config.fallbackModelAliases.storyCompiler) {
+    console.warn("[models] AI_MODE=live but model aliases are incomplete; using DeterministicModelGateway.");
+    return new DeterministicModelGateway();
+  }
+  return new ProviderModelGateway({
+    groqApiKey,
+    openRouterApiKey,
+    googleApiKey,
+    models: config.modelAliases,
+    fallbackModels: config.fallbackModelAliases,
+    requestTimeoutMs: Number.isFinite(requestTimeoutMs) ? requestTimeoutMs : 30_000,
+    ontologyIndex,
+  });
 }
 
 /** Loaded once at boot; a missing or malformed compiled ontology degrades gracefully to no mapping. */
