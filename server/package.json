@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@fastify/cors": "^11.0.0",
-    "@temporalio/client": "^1.20.2",
+    "@temporalio/client": "^1.20.3",
     "@types/pg": "^8.20.0",
     "@upstash/redis": "^1.38.0",
     "dotenv": "^16.0.0",
