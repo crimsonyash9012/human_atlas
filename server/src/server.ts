@@ -5,7 +5,7 @@ import { OntologyIndex } from "./infrastructure/ontology-index.js";
 import { PostgresAtlasRepository } from "./infrastructure/postgres-atlas-repository.js";
 import { PostgresIdentityDirectory } from "./infrastructure/postgres-identity-directory.js";
 import { PostgresWorkflowEngine } from "./infrastructure/postgres-workflow-engine.js";
-import { createProductionDependencies } from "./infrastructure/production-dependencies.js";
+import { createProductionDependencies, createProductionObjectStore } from "./infrastructure/production-dependencies.js";
 import { ProviderModelGateway } from "./infrastructure/provider-model-gateway.js";
 
 const config = loadConfig();
@@ -43,13 +43,15 @@ async function buildProductionApp() {
     fallbackModels: config.fallbackModelAliases,
     ontologyIndex,
   });
-  const workflows = new PostgresWorkflowEngine(atlas, models, ontologyIndex);
+  const objects = createProductionObjectStore(config);
+  const workflows = new PostgresWorkflowEngine(atlas, models, ontologyIndex, objects);
   const directory = new PostgresIdentityDirectory(pool);
 
   const dependencies = createProductionDependencies(config, {
     atlas,
     workflows,
     models,
+    objects,
     resolveClerkIdentity: (subject) => directory.resolveClerkIdentity(subject),
     checkCanonicalStore: () => atlas.healthCheck(),
     checkWorkflowEngine: () => workflows.checkHealth(),

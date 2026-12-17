@@ -240,7 +240,11 @@ test("HTTP graph creation stores a source and returns the created atlas", async 
   assert.equal(created.statusCode, 201);
   assert.equal(created.json().graph.title, "Breakup reflection");
   assert.match(created.json().links.graph, /^\/v1\/graphs\//u);
-  assert.equal(created.json().initial_expansion.job.state, "ready_for_review");
+  // The initial analysis is applied to the map straight away.
+  assert.equal(created.json().initial_expansion.job.state, "completed");
+  assert.equal(created.json().initial_expansion.patch.status, "committed");
+  assert.ok(created.json().graph.counts.nodes > 2);
+  assert.match(created.json().graph.summary, /^Demo analysis/u);
 
   const repeated = await app.inject({
     method: "POST",

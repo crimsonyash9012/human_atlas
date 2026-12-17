@@ -22,7 +22,15 @@ export interface ProductionCoreDependencies {
   resolveClerkIdentity: ClerkIdentityResolver;
   checkCanonicalStore: () => Promise<void>;
   checkWorkflowEngine: () => Promise<void>;
+  /** Optional pre-built object store, shared with the workflow engine so it can read stories. */
+  objects?: EncryptedObjectStore;
   close?: () => Promise<void>;
+}
+
+/** The encrypted R2 object store used by production; exposed so the workflow engine can share it. */
+export function createProductionObjectStore(config: AppConfig): EncryptedObjectStore {
+  if (!config.production) throw new Error("createProductionObjectStore requires validated production configuration.");
+  return new EncryptedObjectStore(new R2ObjectStore(config.production.r2), new ApplicationCipher(config.production.encryption));
 }
 
 /**
@@ -35,8 +43,7 @@ export function createProductionDependencies(config: AppConfig, core: Production
   }
   const production = config.production;
   const cache = new UpstashEphemeralStore(production.upstash);
-  const r2 = new R2ObjectStore(production.r2);
-  const objects = new EncryptedObjectStore(r2, new ApplicationCipher(production.encryption));
+  const objects = core.objects ?? createProductionObjectStore(config);
   const identity = new ClerkIdentityProvider({
     ...production.clerk,
     resolveIdentity: core.resolveClerkIdentity,

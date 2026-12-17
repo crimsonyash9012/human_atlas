@@ -1,4 +1,4 @@
-import type { ModelGateway } from "../application/ports.js";
+import type { CompletionInput, CompletionResult, ModelGateway } from "../application/ports.js";
 import { DomainError } from "../domain/errors.js";
 import { metricsStore, type ProviderCallMode, type ProviderName } from "./metrics-store.js";
 import type { OntologyIndex } from "./ontology-index.js";
@@ -37,29 +37,56 @@ interface ProviderLabel {
   model: string;
 }
 
+/** Which provider/model produced a given parsed output object. */
+const lastSuccess = new WeakMap<object, ProviderLabel>();
+
 /** Routes task aliases to provider APIs without exposing provider response metadata upstream. */
 export class ProviderModelGateway implements ModelGateway {
   private readonly options: ProviderModelGatewayOptions;
   private readonly request: typeof fetch;
 
   constructor(options: ProviderModelGatewayOptions) {
-    const required = [
-      options.groqApiKey,
-      options.openRouterApiKey,
-      options.googleApiKey,
-      options.models.storyCompiler,
-      options.models.boundedReasoner,
-      options.models.responseGenerator,
-      options.models.nodeExpansion,
-      options.fallbackModels.storyCompiler,
-      options.fallbackModels.boundedReasoner,
-      options.fallbackModels.responseGenerator,
-      options.fallbackModels.nodeExpansion,
-    ];
-    if (required.some((value) => !value.trim())) throw new Error("Live model gateway credentials and aliases are required.");
     if (!Number.isInteger(options.requestTimeoutMs) || options.requestTimeoutMs < 1_000) throw new Error("Model request timeout is invalid.");
     this.options = options;
     this.request = options.fetch ?? fetch;
+    const tasks: ModelTask[] = ["storyCompiler", "boundedReasoner", "responseGenerator", "nodeExpansion"];
+    if (!tasks.every((task) => this.chainFor(task).length > 0)) {
+      throw new Error("Live model gateway needs at least one provider with an API key and a model id for every task.");
+    }
+  }
+
+  /**
+   * Providers that are actually configured, in preference order. Google uses the primary aliases;
+   * Groq (ids without a slash) and OpenRouter (vendor/model ids) use the fallback aliases.
+   * Missing keys are skipped instead of making every call fail first.
+   */
+  private chainFor(task: ModelTask): Array<ProviderLabel & { call: (instruction: string, payload: Record<string, unknown>, maxTokens?: number) => Promise<Record<string, unknown>> }> {
+    const chain: Array<ProviderLabel & { call: (instruction: string, payload: Record<string, unknown>, maxTokens?: number) => Promise<Record<string, unknown>> }> = [];
+    const primary = this.options.models[task]?.trim() ?? "";
+    const fallback = this.options.fallbackModels[task]?.trim() ?? "";
+    if (this.options.googleApiKey?.trim() && primary) {
+      chain.push({ provider: "google", model: primary, call: (i, p, t) => this.googleGenerate(primary, i, p, t) });
+    }
+    if (this.options.groqApiKey?.trim() && fallback && !fallback.includes("/")) {
+      chain.push({ provider: "groq", model: fallback, call: (i, p, t) => this.groqChat(fallback, i, p, t) });
+    }
+    if (this.options.openRouterApiKey?.trim() && fallback) {
+      const model = resolveOpenRouterModel(fallback);
+      chain.push({ provider: "openrouter", model, call: (i, p, t) => this.openRouterChat(model, i, p, t) });
+    }
+    return chain;
+  }
+
+  private runTask(task: ModelTask, instruction: string, payload: Record<string, unknown>, jobId: string, maxTokens?: number) {
+    const chain = this.chainFor(task);
+    return this.executeWithFallback(task, chain, { jobId, callMode: "pipeline" }, ...chain.map((link) => () => link.call(instruction, payload, maxTokens)));
+  }
+
+  async complete(input: CompletionInput): Promise<CompletionResult> {
+    const task: ModelTask = input.task === "initial_graph" ? "storyCompiler" : input.task === "question" ? "boundedReasoner" : "nodeExpansion";
+    const output = await this.runTask(task, input.system, input.payload, input.jobId, input.maxOutputTokens);
+    const label = lastSuccess.get(output);
+    return { output, provider: label?.provider ?? "unknown", model: label?.model ?? null };
   }
 
   async compile(input: { jobId: string; manifestId: string; context?: Record<string, unknown> }): Promise<Record<string, unknown>> {
@@ -67,15 +94,7 @@ export class ProviderModelGateway implements ModelGateway {
       ? metricsValidationInstruction()
       : "Compile only explicit observations and evidence anchors into a bounded JSON object. Do not infer motives, diagnoses, or causal claims.";
     const payload = { job_id: input.jobId, context_manifest_id: input.manifestId, context: input.context ?? {} };
-    const labels = this.labelsForTask("storyCompiler");
-    return this.executeWithFallback(
-      "storyCompiler",
-      labels,
-      { jobId: input.jobId, callMode: "pipeline" },
-      () => this.googleGenerate(this.options.models.storyCompiler, instruction, payload),
-      () => this.groqChat(this.options.fallbackModels.storyCompiler, instruction, payload),
-      () => this.openRouterChat(this.options.fallbackModels.storyCompiler, instruction, payload),
-    );
+    return this.runTask("storyCompiler", instruction, payload, input.jobId);
   }
 
   async reason(input: {
@@ -101,43 +120,19 @@ export class ProviderModelGateway implements ModelGateway {
       // Max 15 Tier-1 concepts passed to Phase 2 (manifest.yaml `max_concepts_per_phase2_call`).
       payload.ontology_slice = this.options.ontologyIndex.mapQueryToConcepts(JSON.stringify(input.context ?? {}));
     }
-    const labels = this.labelsForTask("boundedReasoner");
-    return this.executeWithFallback(
-      "boundedReasoner",
-      labels,
-      { jobId: input.jobId, callMode: "pipeline" },
-      () => this.googleGenerate(this.options.models.boundedReasoner, instruction, payload),
-      () => this.groqChat(this.options.fallbackModels.boundedReasoner, instruction, payload),
-      () => this.openRouterChat(this.options.fallbackModels.boundedReasoner, instruction, payload),
-    );
+    return this.runTask("boundedReasoner", instruction, payload, input.jobId);
   }
 
   async respond(input: { jobId: string; committedObjectIds: string[]; context?: Record<string, unknown> }): Promise<Record<string, unknown>> {
     const instruction = "Produce a concise JSON response grounded only in the committed object IDs and supplied authorized context. Cite object IDs; do not introduce new durable claims.";
     const payload = { job_id: input.jobId, committed_object_ids: input.committedObjectIds, context: input.context ?? {} };
-    const labels = this.labelsForTask("responseGenerator");
-    return this.executeWithFallback(
-      "responseGenerator",
-      labels,
-      { jobId: input.jobId, callMode: "pipeline" },
-      () => this.googleGenerate(this.options.models.responseGenerator, instruction, payload),
-      () => this.groqChat(this.options.fallbackModels.responseGenerator, instruction, payload),
-      () => this.openRouterChat(this.options.fallbackModels.responseGenerator, instruction, payload),
-    );
+    return this.runTask("responseGenerator", instruction, payload, input.jobId);
   }
 
   async expand(input: { jobId: string; graphId: string; targetIds: string[]; context?: Record<string, unknown> }): Promise<Record<string, unknown>> {
     const instruction = "Return a schema-shaped JSON node-expansion proposal. Keep the patch small, evidence-linked, uncertainty-calibrated, and explicitly reviewable.";
     const payload = { job_id: input.jobId, graph_id: input.graphId, target_ids: input.targetIds, context: input.context ?? {} };
-    const labels = this.labelsForTask("nodeExpansion");
-    return this.executeWithFallback(
-      "nodeExpansion",
-      labels,
-      { jobId: input.jobId, callMode: "pipeline" },
-      () => this.googleGenerate(this.options.models.nodeExpansion, instruction, payload),
-      () => this.groqChat(this.options.fallbackModels.nodeExpansion, instruction, payload),
-      () => this.openRouterChat(this.options.fallbackModels.nodeExpansion, instruction, payload),
-    );
+    return this.runTask("nodeExpansion", instruction, payload, input.jobId);
   }
 
   /**
@@ -189,23 +184,13 @@ export class ProviderModelGateway implements ModelGateway {
     }
   }
 
-  private labelsForTask(task: ModelTask): ProviderLabel[] {
-    return [
-      { provider: "google", model: this.options.models[task] },
-      { provider: "groq", model: this.options.fallbackModels[task] },
-      { provider: "openrouter", model: resolveOpenRouterModel(this.options.fallbackModels[task]) },
-    ];
-  }
-
   private async executeWithFallback(
     task: string,
     providerLabels: ProviderLabel[],
     ctx: ProviderCallContext,
-    primary: () => Promise<Record<string, unknown>>,
-    ...fallbacks: Array<() => Promise<Record<string, unknown>>>
+    ...chain: Array<() => Promise<Record<string, unknown>>>
   ): Promise<Record<string, unknown>> {
     let lastError: unknown;
-    const chain = [primary, ...fallbacks];
     for (let index = 0; index < chain.length; index += 1) {
       const { provider, model } = providerLabels[index]!;
       const callStart = Date.now();
@@ -222,6 +207,7 @@ export class ProviderModelGateway implements ModelGateway {
           endedAt: Date.now(),
           success: true,
         });
+        lastSuccess.set(result, { provider, model });
         return result;
       } catch (error) {
         lastError = error;
@@ -237,9 +223,9 @@ export class ProviderModelGateway implements ModelGateway {
           success: false,
           errorCode: extractErrorCode(error),
         });
-        const retryable = error instanceof DomainError && error.retryable;
-        const hasMore = index < chain.length - 1;
-        if (!retryable || !hasMore) throw error;
+        // Any failure (outage, bad model id, rejected key, malformed JSON) moves on to the next
+        // configured provider: an answer from any of them is better than an error.
+        if (index >= chain.length - 1) throw error;
         const detail = error instanceof Error && error.cause instanceof Error ? error.cause.message : error instanceof Error ? error.message : "unknown";
         console.warn(`[model-gateway] ${task} attempt ${index + 1} failed (${detail}); trying next provider`);
       }
@@ -247,7 +233,7 @@ export class ProviderModelGateway implements ModelGateway {
     throw lastError instanceof Error ? lastError : providerUnavailable();
   }
 
-  private groqChat(model: string, instruction: string, input: Record<string, unknown>): Promise<Record<string, unknown>> {
+  private groqChat(model: string, instruction: string, input: Record<string, unknown>, maxTokens = 4_096): Promise<Record<string, unknown>> {
     // Groq model IDs do not contain a provider slash (e.g. llama-3.3-70b-versatile).
     if (model.includes("/")) {
       return Promise.reject(annotatedProviderError({
@@ -256,16 +242,17 @@ export class ProviderModelGateway implements ModelGateway {
         diag: `invalid_groq_model:${model}`,
       }));
     }
-    return this.openAiCompatible("https://api.groq.com/openai/v1/chat/completions", this.options.groqApiKey, model, instruction, input);
+    return this.openAiCompatible("https://api.groq.com/openai/v1/chat/completions", this.options.groqApiKey, model, instruction, input, maxTokens);
   }
 
-  private openRouterChat(model: string, instruction: string, input: Record<string, unknown>): Promise<Record<string, unknown>> {
+  private openRouterChat(model: string, instruction: string, input: Record<string, unknown>, maxTokens = 4_096): Promise<Record<string, unknown>> {
     return this.openAiCompatible(
       "https://openrouter.ai/api/v1/chat/completions",
       this.options.openRouterApiKey,
       resolveOpenRouterModel(model),
       instruction,
       input,
+      maxTokens,
     );
   }
 
@@ -280,6 +267,7 @@ export class ProviderModelGateway implements ModelGateway {
     model: string,
     instruction: string,
     input: Record<string, unknown>,
+    maxTokens = 4_096,
   ): Promise<Record<string, unknown>> {
     const body = await this.fetchJson(url, {
       authorization: `Bearer ${apiKey}`,
@@ -287,8 +275,8 @@ export class ProviderModelGateway implements ModelGateway {
       accept: "application/json",
     }, {
       model,
-      temperature: 0.1,
-      max_tokens: 4_096,
+      temperature: 0.2,
+      max_tokens: maxTokens,
       response_format: { type: "json_object" },
       messages: [
         { role: "system", content: instruction },
@@ -303,7 +291,7 @@ export class ProviderModelGateway implements ModelGateway {
     return parseModelObject(content);
   }
 
-  private async googleGenerate(model: string, instruction: string, input: Record<string, unknown>): Promise<Record<string, unknown>> {
+  private async googleGenerate(model: string, instruction: string, input: Record<string, unknown>, maxTokens = 4_096): Promise<Record<string, unknown>> {
     const encodedModel = encodeURIComponent(model);
     const body = await this.fetchJson(`https://generativelanguage.googleapis.com/v1beta/models/${encodedModel}:generateContent`, {
       "x-goog-api-key": this.options.googleApiKey,
@@ -313,8 +301,8 @@ export class ProviderModelGateway implements ModelGateway {
       systemInstruction: { parts: [{ text: instruction }] },
       contents: [{ role: "user", parts: [{ text: boundedJson(input) }] }],
       generationConfig: {
-        temperature: 0.1,
-        maxOutputTokens: 4_096,
+        temperature: 0.2,
+        maxOutputTokens: maxTokens,
         responseMimeType: "application/json",
       },
     });

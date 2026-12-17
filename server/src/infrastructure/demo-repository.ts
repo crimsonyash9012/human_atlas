@@ -556,6 +556,10 @@ export class DemoAtlasRepository implements AtlasRepository {
       }
       case "rename_graph": {
         graph.title = boundedTitle(requiredString(command.payload, "title"));
+        // An optional summary travels with the rename (used to store the initial analysis summary).
+        if (typeof command.payload.summary === "string" && command.payload.summary.trim()) {
+          graph.summary = command.payload.summary.trim().slice(0, 1000);
+        }
         changed.push({ resource_type: "graph", resource_id: graph.id, action: "renamed" });
         break;
       }

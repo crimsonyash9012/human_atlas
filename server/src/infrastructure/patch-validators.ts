@@ -114,26 +114,31 @@ export function validateOntology(operations: PatchOperation[]): PhaseResult {
 }
 
 /** Reject patches that exceed the hard operation budget. */
-export function validateBudget(operations: PatchOperation[]): PhaseResult {
-  if (operations.length > PATCH_OPERATION_BUDGET) {
+export function validateBudget(operations: PatchOperation[], budget = PATCH_OPERATION_BUDGET): PhaseResult {
+  if (operations.length > budget) {
     return {
       phase: "budget",
       passed: false,
-      rejectionReason: `Patch proposes ${operations.length} operations; budget ceiling is ${PATCH_OPERATION_BUDGET}.`,
+      rejectionReason: `Patch proposes ${operations.length} operations; budget ceiling is ${budget}.`,
     };
   }
   return { phase: "budget", passed: true };
 }
 
-const PHASE_VALIDATORS = [validateSchema, validateEvidence, validateOntology, validateBudget] as const;
 
 /**
  * Run the four production validator phases in order.
  * Short-circuits after the first failure (matching production semantics).
  */
-export function runPatchValidators(operations: PatchOperation[]): PhaseResult[] {
+export function runPatchValidators(operations: PatchOperation[], options: { budget?: number } = {}): PhaseResult[] {
   const results: PhaseResult[] = [];
-  for (const validate of PHASE_VALIDATORS) {
+  const validators = [
+    validateSchema,
+    validateEvidence,
+    validateOntology,
+    (ops: PatchOperation[]) => validateBudget(ops, options.budget),
+  ];
+  for (const validate of validators) {
     const result = validate(operations);
     results.push(result);
     if (!result.passed) break;

@@ -1,5 +1,7 @@
 import { idempotencyMismatch, invalidRequest, notFound } from "../domain/errors.js";
 import type {
+  CompletionInput,
+  CompletionResult,
   DurableWorkflowEngine,
   EphemeralStore,
   IdentityProvider,
@@ -8,6 +10,7 @@ import type {
 } from "../application/ports.js";
 import type {
   AtlasEdge,
+  AtlasGraph,
   AtlasJob,
   AtlasNode,
   EdgeType,
@@ -23,6 +26,7 @@ import { DemoAtlasRepository } from "./demo-repository.js";
 import { metricsStore } from "./metrics-store.js";
 import type { OntologyIndex } from "./ontology-index.js";
 import { runPatchValidators } from "./patch-validators.js";
+import { INITIAL_GRAPH_OPERATION_BUDGET, buildGroundedOperations, fixtureCompletion } from "./grounded-expansion.js";
 
 export class DemoIdentityProvider implements IdentityProvider {
   constructor(
@@ -124,6 +128,10 @@ export class DeterministicModelGateway implements ModelGateway {
     return { fixture: "grounded_brief", job_id: input.jobId, cited_object_ids: input.committedObjectIds };
   }
 
+  async complete(input: CompletionInput): Promise<CompletionResult> {
+    return fixtureCompletion(input);
+  }
+
   async checkHealth(): Promise<void> {
     // Deterministic in-memory gateway has no external dependency to probe.
   }
@@ -185,6 +193,7 @@ export class DemoWorkflowEngine implements DurableWorkflowEngine {
     private readonly repository: DemoAtlasRepository,
     private readonly models: ModelGateway = new DeterministicModelGateway(),
     private readonly ontologyIndex: OntologyIndex | null = null,
+    private readonly objects: ObjectStore | null = null,
   ) {}
 
   async startExpansion(identity: IdentityContext, input: ExpansionRequest): Promise<{ job: AtlasJob; patch: GraphPatch }> {
@@ -213,68 +222,51 @@ export class DemoWorkflowEngine implements DurableWorkflowEngine {
     const jobId = this.repository.nextDeterministicId("job");
     const patchId = this.repository.nextDeterministicId("patch");
     const manifestId = this.repository.nextDeterministicId("manifest");
-    const proposedNodeId = this.repository.nextDeterministicId("node_proposal");
-    const proposedEdgeId = this.repository.nextDeterministicId("edge_proposal");
     const primaryTarget = graph.nodes.find((node) => node.id === targets[0])!;
     const layer2Skipped = input.expansion_type === "node_detail" || input.expansion_type === "temporal";
-    const metricsContext = input._metricsSourceText
-      ? {
-          metrics_validation_run: true,
-          source_document_id: input._metricsSourceDocumentId ?? null,
-          source_narrative: input._metricsSourceText,
-        }
-      : undefined;
-    const compileResult = await this.models.compile({ jobId, manifestId, context: metricsContext });
-    const reasonResult = !layer2Skipped
-      ? await this.models.reason({
-          jobId,
-          graphId: graph.id,
-          targetIds: targets,
-          context: metricsContext ? { ...metricsContext, compiler_output: compileResult } : undefined,
-        })
-      : null;
-    const aiOutput = reasonResult || compileResult;
-    const node = this.makeProposedNode(identity, input, jobId, proposedNodeId, primaryTarget, aiOutput);
-    const edge = this.makeProposedEdge(identity, graph.id, jobId, proposedEdgeId, proposedNodeId, primaryTarget.id, input.expansion_type === "contrast");
-    const nodeOperationId = this.repository.nextDeterministicId("operation");
-    const edgeOperationId = this.repository.nextDeterministicId("operation");
-    const operations: PatchOperation[] = [
-      {
-        operation_id: nodeOperationId,
-        operation_type: "add",
-        target_type: "node",
-        target_id: null,
-        payload: node as unknown as Record<string, unknown>,
-        depends_on_operation_ids: [],
-        review_requirement: node.node_type === "pattern" || node.node_type === "need_value" ? "individual_required" : "batch_allowed",
-      },
-      {
-        operation_id: edgeOperationId,
-        operation_type: "add",
-        target_type: "edge",
-        target_id: null,
-        payload: edge as unknown as Record<string, unknown>,
-        depends_on_operation_ids: [nodeOperationId],
-        review_requirement: "batch_allowed",
-      },
-    ];
-    const requestedOperationCount = input._metricsSourceText ? extractRequestedOperationCount(aiOutput) : operations.length;
-    for (let index = operations.length; index < requestedOperationCount; index += 1) {
-      const extraNode = structuredClone(node);
-      extraNode.id = this.repository.nextDeterministicId("node_proposal");
-      extraNode.label = truncate(`${node.label || "Unresolved proposal"} ${index}`, 80);
-      operations.push({
-        operation_id: this.repository.nextDeterministicId("operation"),
-        operation_type: "add",
-        target_type: "node",
-        target_id: null,
-        payload: extraNode as unknown as Record<string, unknown>,
-        depends_on_operation_ids: [],
-        review_requirement: "batch_allowed",
+    const operations: PatchOperation[] = [];
+    let generator: { provider: string; model: string | null; version: string } = {
+      provider: "demo",
+      model: "deterministic-3-layer-fixture",
+      version: "demo-3-layer-v1",
+    };
+    let notes: { compiling?: string; reasoning?: string; assembling?: string } = {};
+
+    if (input._metricsSourceText) {
+      // Metrics validation keeps its original, fixture-compatible three-layer path.
+      operations.push(...await this.legacyMetricsOperations(identity, input, graph, targets, primaryTarget, jobId, manifestId, layer2Skipped));
+    } else {
+      const grounded = await buildGroundedOperations({
+        identity,
+        input,
+        graph,
+        target: primaryTarget,
+        jobId,
+        models: this.models,
+        objects: this.objects,
+        ontologyIndex: this.ontologyIndex,
+        nextId: (prefix) => this.repository.nextDeterministicId(prefix),
+        nextTime: () => this.repository.nextDeterministicTime(),
       });
+      operations.push(...grounded.operations);
+      generator = { provider: grounded.provider, model: grounded.model, version: "grounded-analysis-v2" };
+      const where = grounded.model ? `${grounded.provider} (${grounded.model})` : grounded.provider;
+      notes = {
+        compiling: grounded.contextNote,
+        reasoning: grounded.fallbackReason
+          ? `${grounded.fallbackReason} A deterministic, story-anchored fallback was used instead.`
+          : `Analysed by ${where}; every quote was checked against the story.`,
+        assembling: grounded.summary
+          ? `Summary: ${grounded.summary}`
+          : `Assembled ${operations.filter((operation) => operation.target_type === "node").length} proposed node(s) with their relations.`,
+      };
     }
     const createdAt = this.repository.nextDeterministicTime();
-    const validationResults = runPatchValidators(operations);
+    const validationResults = operations.length === 0
+      ? [{ phase: "schema" as const, passed: false, rejectionReason: "The analysis produced no grounded proposals." }]
+      : runPatchValidators(operations, {
+          budget: input.expansion_type === "initial_graph" ? INITIAL_GRAPH_OPERATION_BUDGET : undefined,
+        });
     const validationFailed = validationResults.some((result) => !result.passed);
     for (const result of validationResults) {
       metricsStore.recordValidatorEvent({
@@ -295,14 +287,14 @@ export class DemoWorkflowEngine implements DurableWorkflowEngine {
       created_at: createdAt,
       generator: {
         generator_type: "model",
-        provider: "demo",
-        model: "deterministic-3-layer-fixture",
-        version: "demo-3-layer-v1",
+        provider: generator.provider,
+        model: generator.model,
+        version: generator.version,
         job_id: jobId,
       },
     };
     const failureReason = validationResults.find((result) => !result.passed)?.rejectionReason;
-    const events = this.makeEvents(layer2Skipped, validationFailed, failureReason);
+    const events = this.makeEvents(layer2Skipped, validationFailed, failureReason, notes);
     const job: AtlasJob = {
       id: jobId,
       graph_id: graph.id,
@@ -311,7 +303,7 @@ export class DemoWorkflowEngine implements DurableWorkflowEngine {
       state: validationFailed ? "failed" : "ready_for_review",
       base_graph_version: graph.version,
       patch_id: patch.id,
-      pipeline_version: "demo-3-layer-v1",
+      pipeline_version: generator.version,
       layer_2_skipped: layer2Skipped,
       created_at: events[0]!.occurred_at,
       updated_at: events.at(-1)!.occurred_at,
@@ -343,13 +335,88 @@ export class DemoWorkflowEngine implements DurableWorkflowEngine {
     return job.events.filter((event) => event.sequence > afterSequence);
   }
 
-  private makeEvents(layer2Skipped: boolean, validationFailed = false, failureReason?: string): JobEvent[] {
+  /** The original three-layer path, kept for metrics validation runs and their fixtures. */
+  private async legacyMetricsOperations(
+    identity: IdentityContext,
+    input: ExpansionRequest,
+    graph: AtlasGraph,
+    targets: string[],
+    primaryTarget: AtlasNode,
+    jobId: string,
+    manifestId: string,
+    layer2Skipped: boolean,
+  ): Promise<PatchOperation[]> {
+    const proposedNodeId = this.repository.nextDeterministicId("node_proposal");
+    const proposedEdgeId = this.repository.nextDeterministicId("edge_proposal");
+    const metricsContext = {
+      metrics_validation_run: true,
+      source_document_id: input._metricsSourceDocumentId ?? null,
+      source_narrative: input._metricsSourceText!,
+    };
+    const compileResult = await this.models.compile({ jobId, manifestId, context: metricsContext });
+    const reasonResult = !layer2Skipped
+      ? await this.models.reason({
+          jobId,
+          graphId: graph.id,
+          targetIds: targets,
+          context: { ...metricsContext, compiler_output: compileResult },
+        })
+      : null;
+    const aiOutput = reasonResult || compileResult;
+    const node = this.makeProposedNode(identity, input, jobId, proposedNodeId, primaryTarget, aiOutput);
+    const edge = this.makeProposedEdge(identity, graph.id, jobId, proposedEdgeId, proposedNodeId, primaryTarget.id, input.expansion_type === "contrast");
+    const nodeOperationId = this.repository.nextDeterministicId("operation");
+    const edgeOperationId = this.repository.nextDeterministicId("operation");
+    const operations: PatchOperation[] = [
+      {
+        operation_id: nodeOperationId,
+        operation_type: "add",
+        target_type: "node",
+        target_id: null,
+        payload: node as unknown as Record<string, unknown>,
+        depends_on_operation_ids: [],
+        review_requirement: node.node_type === "pattern" || node.node_type === "need_value" ? "individual_required" : "batch_allowed",
+      },
+      {
+        operation_id: edgeOperationId,
+        operation_type: "add",
+        target_type: "edge",
+        target_id: null,
+        payload: edge as unknown as Record<string, unknown>,
+        depends_on_operation_ids: [nodeOperationId],
+        review_requirement: "batch_allowed",
+      },
+    ];
+    const requestedOperationCount = extractRequestedOperationCount(aiOutput);
+    for (let index = operations.length; index < requestedOperationCount; index += 1) {
+      const extraNode = structuredClone(node);
+      extraNode.id = this.repository.nextDeterministicId("node_proposal");
+      extraNode.label = truncate(`${node.label || "Unresolved proposal"} ${index}`, 80);
+      operations.push({
+        operation_id: this.repository.nextDeterministicId("operation"),
+        operation_type: "add",
+        target_type: "node",
+        target_id: null,
+        payload: extraNode as unknown as Record<string, unknown>,
+        depends_on_operation_ids: [],
+        review_requirement: "batch_allowed",
+      });
+    }
+    return operations;
+  }
+
+  private makeEvents(
+    layer2Skipped: boolean,
+    validationFailed = false,
+    failureReason?: string,
+    notes: { compiling?: string; reasoning?: string; assembling?: string } = {},
+  ): JobEvent[] {
     const definitions: Array<[JobEvent["stage"], string, number]> = [
       ["queued", "The durable workflow was queued.", 0.05],
       ["policy_check", "Consent, scope, and safety policy checks passed.", 0.14],
-      ["compiling", "Layer 1 compiled explicit observations and evidence anchors.", 0.36],
-      ...(layer2Skipped ? [] : [["reasoning", "Layer 2 produced a bounded hypothesis set.", 0.58] as [JobEvent["stage"], string, number]]),
-      ["assembling", "Deterministic assembly created a proposed graph patch.", 0.74],
+      ["compiling", notes.compiling ?? "Layer 1 compiled explicit observations and evidence anchors.", 0.36],
+      ...(layer2Skipped ? [] : [["reasoning", notes.reasoning ?? "Layer 2 produced a bounded hypothesis set.", 0.58] as [JobEvent["stage"], string, number]]),
+      ["assembling", notes.assembling ?? "Deterministic assembly created a proposed graph patch.", 0.74],
       [
         "validating",
         validationFailed
@@ -383,16 +450,6 @@ export class DemoWorkflowEngine implements DurableWorkflowEngine {
     if (modelProposal) {
       proposal.label = typeof modelProposal.label === "string" ? modelProposal.label.trim() : "";
       proposal.proposition = typeof modelProposal.proposition === "string" ? modelProposal.proposition.trim() : "";
-    } else if (aiOutput && !aiOutput.fixture) {
-      const aiText = extractFirstMeaningfulString(aiOutput);
-      if (aiText) {
-        proposal.proposition = aiText;
-        // Question expansions keep the user's question as the node title;
-        // the model answer belongs in the proposition/description body.
-        if (input.expansion_type !== "question") {
-          proposal.label = truncate(aiText, 80);
-        }
-      }
     }
     const modelEvidence = modelProposal ? extractModelEvidence(modelProposal, input._metricsSourceText ?? "") : null;
     const evidence = input._metricsSourceText === undefined
@@ -531,27 +588,6 @@ function stableStringify(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
   if (isRecord(value)) return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(",")}}`;
   return JSON.stringify(value);
-}
-
-export function extractFirstMeaningfulString(obj: unknown): string | null {
-  if (isRecord(obj)) {
-    for (const key of ["proposition", "text", "hypothesis", "observation", "summary", "content", "label", "description", "answer", "response", "result"]) {
-      if (typeof obj[key] === "string" && (obj[key] as string).length > 5) {
-        return obj[key] as string;
-      }
-    }
-    for (const key of Object.keys(obj)) {
-      if (key.endsWith("_id") || key === "id" || key === "fixture") continue;
-      const res = extractFirstMeaningfulString(obj[key]);
-      if (res) return res;
-    }
-  } else if (Array.isArray(obj)) {
-    for (const item of obj) {
-      const res = extractFirstMeaningfulString(item);
-      if (res) return res;
-    }
-  }
-  return null;
 }
 
 function extractModelProposal(value: unknown): Record<string, unknown> | null {

@@ -165,9 +165,37 @@ export async function registerRoutes(app: FastifyInstance, context: RouteContext
       question: null,
       idempotency_key: `${idempotencyKey}:initial_graph`,
     });
+    // The first analysis builds the map itself: its nodes and relations are applied straight away
+    // (the person can still edit, archive or extend any of them). Later expansions and answers
+    // keep the review step.
+    let applied = { job: expansion.job, patch: expansion.patch, graph };
+    if (expansion.patch.status === "proposed" && expansion.patch.operations.length > 0) {
+      const review = await dependencies.atlas.reviewPatch(identity, graph.id, expansion.patch.id, {
+        review_id: `${expansion.patch.id}:auto_apply`,
+        base_graph_version: expansion.patch.base_graph_version,
+        decisions: expansion.patch.operations.map((operation) => ({ operation_id: operation.operation_id, decision: "accept" as const })),
+      }, `${idempotencyKey}:initial_graph:apply`);
+      // Keep the analysis summary as the atlas summary shown on the dashboard.
+      const summary = expansion.job.events
+        .find((event) => event.stage === "assembling" && event.message.startsWith("Summary: "))
+        ?.message.slice("Summary: ".length);
+      if (summary) {
+        await dependencies.atlas.executeCommand(identity, graph.id, {
+          command_id: `${expansion.patch.id}:summary`,
+          base_graph_version: review.committed_graph_version,
+          operation_type: "rename_graph",
+          payload: { title: graph.title, summary },
+        }, `${idempotencyKey}:initial_graph:summary`);
+      }
+      applied = {
+        job: await dependencies.workflows.getJob(identity, expansion.job.id),
+        patch: review.patch,
+        graph: await dependencies.atlas.getGraphMetadata(identity, graph.id),
+      };
+    }
     return reply.code(201).send({
-      ...createGraphResponse(graph),
-      initial_expansion: workflowStartResponse(expansion.job, expansion.patch),
+      ...createGraphResponse(applied.graph),
+      initial_expansion: workflowStartResponse(applied.job, applied.patch),
     });
   });
 

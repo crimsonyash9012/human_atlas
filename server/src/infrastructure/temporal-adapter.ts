@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { Client, Connection, WorkflowIdConflictPolicy } from "@temporalio/client";
-import type { DurableWorkflowEngine, ModelGateway } from "../application/ports.js";
+import type { DurableWorkflowEngine, ModelGateway, ObjectStore } from "../application/ports.js";
 import type { AtlasJob, ExpansionRequest, GraphPatch, IdentityContext, JobEvent } from "../domain/types.js";
 import { DemoWorkflowEngine } from "./demo-adapters.js";
 import { DemoAtlasRepository } from "./demo-repository.js";
@@ -32,10 +32,11 @@ export class TemporalWorkflowEngine implements DurableWorkflowEngine {
     repository: DemoAtlasRepository,
     models: ModelGateway,
     ontologyIndex: OntologyIndex | null = null,
+    objects: ObjectStore | null = null,
   ): Promise<TemporalWorkflowEngine> {
     const connection = await Connection.connect({ address: options.address });
     const client = new Client({ connection, namespace: options.namespace });
-    return new TemporalWorkflowEngine(client, options, new DemoWorkflowEngine(repository, models, ontologyIndex));
+    return new TemporalWorkflowEngine(client, options, new DemoWorkflowEngine(repository, models, ontologyIndex, objects));
   }
 
   async startExpansion(identity: IdentityContext, input: ExpansionRequest): Promise<{ job: AtlasJob; patch: GraphPatch }> {

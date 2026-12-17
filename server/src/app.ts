@@ -148,12 +148,13 @@ export async function createDemoDependencies(config: AppConfig = loadConfig()): 
   const atlas = new DemoAtlasRepository(config.demoWorkspaceId);
   const ontologyIndex = await loadOntologyIndex(config);
   const models = createModelGateway(config, ontologyIndex);
+  const objects = new InMemoryObjectStore();
   return {
     runtimeMode: "demo",
     atlas,
-    workflows: new DemoWorkflowEngine(atlas, models, ontologyIndex),
+    workflows: new DemoWorkflowEngine(atlas, models, ontologyIndex, objects),
     cache: new InMemoryEphemeralStore(),
-    objects: new InMemoryObjectStore(),
+    objects,
     identity: new DemoIdentityProvider(config.demoUserId, config.demoWorkspaceId),
     models,
     health: demoHealthChecks(),
@@ -169,6 +170,7 @@ async function createDependencies(config: AppConfig): Promise<AppDependencies> {
   const atlas = new DemoAtlasRepository(config.demoWorkspaceId);
   const ontologyIndex = await loadOntologyIndex(config);
   const models = createModelGateway(config, ontologyIndex);
+  const objects = new InMemoryObjectStore();
   if (config.demoUseTemporal && !config.temporalAddress) {
     throw new Error("DEMO_USE_TEMPORAL=true requires TEMPORAL_ADDRESS.");
   }
@@ -178,44 +180,43 @@ async function createDependencies(config: AppConfig): Promise<AppDependencies> {
         namespace: config.temporalNamespace,
         taskQueue: config.temporalTaskQueue,
         workflowType: config.temporalWorkflowType,
-      }, atlas, models, ontologyIndex)
-    : new DemoWorkflowEngine(atlas, models, ontologyIndex);
+      }, atlas, models, ontologyIndex, objects)
+    : new DemoWorkflowEngine(atlas, models, ontologyIndex, objects);
   return {
     runtimeMode: "demo",
     atlas,
     workflows,
     cache: new InMemoryEphemeralStore(),
-    objects: new InMemoryObjectStore(),
+    objects,
     identity: new DemoIdentityProvider(config.demoUserId, config.demoWorkspaceId),
     models,
     health: demoHealthChecks(),
   };
 }
 
-/** Prefer live ProviderModelGateway when AI_MODE=live and credentials are present. */
+/**
+ * Live ProviderModelGateway when AI_MODE=live and at least one provider is usable. Any subset of
+ * Gemini, Groq and OpenRouter works; unconfigured providers are left out of the chain.
+ */
 function createModelGateway(config: AppConfig, ontologyIndex: OntologyIndex | null): ModelGateway {
   if (config.aiMode !== "live") return new DeterministicModelGateway();
-  const groqApiKey = process.env.GROQ_API_KEY?.trim() ?? "";
-  const openRouterApiKey = process.env.OPENROUTER_API_KEY?.trim() ?? "";
-  const googleApiKey = (process.env.GEMINI_API_KEY ?? process.env.GOOGLE_GENERATIVE_AI_API_KEY)?.trim() ?? "";
-  const requestTimeoutMs = Number.parseInt(process.env.MODEL_REQUEST_TIMEOUT_MS ?? "30000", 10);
-  if (!groqApiKey || !openRouterApiKey || !googleApiKey) {
-    console.warn("[models] AI_MODE=live but provider keys are incomplete; using DeterministicModelGateway.");
+  const requestTimeoutMs = Number.parseInt(process.env.MODEL_REQUEST_TIMEOUT_MS ?? "60000", 10);
+  try {
+    const gateway = new ProviderModelGateway({
+      groqApiKey: process.env.GROQ_API_KEY?.trim() ?? "",
+      openRouterApiKey: process.env.OPENROUTER_API_KEY?.trim() ?? "",
+      googleApiKey: (process.env.GEMINI_API_KEY ?? process.env.GOOGLE_GENERATIVE_AI_API_KEY)?.trim() ?? "",
+      models: config.modelAliases,
+      fallbackModels: config.fallbackModelAliases,
+      requestTimeoutMs: Number.isFinite(requestTimeoutMs) ? requestTimeoutMs : 60_000,
+      ontologyIndex,
+    });
+    console.log("[models] live AI gateway ready");
+    return gateway;
+  } catch (error) {
+    console.warn(`[models] AI_MODE=live but no usable provider (${error instanceof Error ? error.message : "unknown"}); using DeterministicModelGateway. Answers will be demo fixtures.`);
     return new DeterministicModelGateway();
   }
-  if (!config.modelAliases.storyCompiler || !config.fallbackModelAliases.storyCompiler) {
-    console.warn("[models] AI_MODE=live but model aliases are incomplete; using DeterministicModelGateway.");
-    return new DeterministicModelGateway();
-  }
-  return new ProviderModelGateway({
-    groqApiKey,
-    openRouterApiKey,
-    googleApiKey,
-    models: config.modelAliases,
-    fallbackModels: config.fallbackModelAliases,
-    requestTimeoutMs: Number.isFinite(requestTimeoutMs) ? requestTimeoutMs : 30_000,
-    ontologyIndex,
-  });
 }
 
 /** Loaded once at boot; a missing or malformed compiled ontology degrades gracefully to no mapping. */

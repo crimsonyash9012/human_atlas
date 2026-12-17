@@ -97,8 +97,22 @@ export interface ModelGateway {
   }): Promise<Record<string, unknown>>;
   respond(input: { jobId: string; committedObjectIds: string[]; context?: Record<string, unknown> }): Promise<Record<string, unknown>>;
   expand?(input: { jobId: string; graphId: string; targetIds: string[]; context?: Record<string, unknown> }): Promise<Record<string, unknown>>;
+  /**
+   * One grounded analysis call with a task-specific system prompt (story → graph, node question,
+   * node expansion). Returns the parsed JSON object plus which provider/model produced it.
+   */
+  complete?(input: CompletionInput): Promise<CompletionResult>;
   checkHealth(): Promise<void>;
 }
+
+export interface CompletionInput {
+  jobId: string;
+  task: "initial_graph" | "question" | "expansion";
+  system: string;
+  payload: Record<string, unknown>;
+  maxOutputTokens?: number;
+}
+export interface CompletionResult { output: Record<string, unknown>; provider: string; model: string | null }
 
 export type DependencyName = "canonical_store" | "workflow_engine" | "cache" | "object_store" | "identity" | "model_gateway";
 
