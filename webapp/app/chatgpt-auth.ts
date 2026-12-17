@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { demoAuthBypass } from "../lib/demo-auth";
 
 export type AuthenticatedUser = {
   displayName: string;
@@ -41,7 +42,7 @@ export async function getAuthenticatedUser(): Promise<AuthenticatedUser | null> 
 }
 
 export async function requireAuthUser(returnTo: string): Promise<AuthenticatedUser> {
-  if (process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_DEMO_AUTH_BYPASS === "true") {
+  if (demoAuthBypass) {
     return { displayName: "Demo visitor", email: "demo@local.invalid", fullName: null };
   }
   const user = await getAuthenticatedUser();

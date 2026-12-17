@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { demoAuthBypass } from "./lib/demo-auth";
 
 const protectedPrefixes = ["/atlases", "/settings", "/api/v1/drafts", "/api/v1/exports"];
-const demoAuth = process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_DEMO_AUTH_BYPASS === "true";
 
 function isProtectedPath(pathname: string): boolean {
   return protectedPrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
@@ -13,7 +13,7 @@ function hasClerkSession(request: NextRequest): boolean {
 
 export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (!isProtectedPath(pathname) || (demoAuth && !pathname.startsWith("/api/")) || hasClerkSession(request)) {
+  if (!isProtectedPath(pathname) || (demoAuthBypass && !pathname.startsWith("/api/")) || hasClerkSession(request)) {
     return NextResponse.next();
   }
 

@@ -3,10 +3,24 @@
 import { SignIn, SignUp } from "@clerk/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { demoAuthBypass } from "../lib/demo-auth";
 
-const hasClerk = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+const hasClerk = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) && !demoAuthBypass;
 
 function ClerkNotConfigured({ mode }: { mode: "sign-in" | "sign-up" }) {
+  if (demoAuthBypass) {
+    return (
+      <main className="auth-page">
+        <div className="auth-page__notice">
+          <h1>No sign-in needed</h1>
+          <p>This is a shared demo, so there are no accounts. Everyone sees the same atlases; avoid real personal stories.</p>
+          <Link className="text-link" href="/atlases">
+            Go to your atlases
+          </Link>
+        </div>
+      </main>
+    );
+  }
   return (
     <main className="auth-page">
       <div className="auth-page__notice">

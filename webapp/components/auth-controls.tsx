@@ -4,8 +4,9 @@ import { SignInButton, SignUpButton, UserButton, useAuth } from "@clerk/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-const hasClerk = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
-const demoAuth = process.env.NEXT_PUBLIC_DEMO_AUTH_BYPASS === "true";
+import { demoAuthBypass as demoAuth } from "../lib/demo-auth";
+
+const hasClerk = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) && !demoAuth;
 
 function LandingAuthControlsWithClerk() {
   const [mounted, setMounted] = useState(false);
